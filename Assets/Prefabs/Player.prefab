@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 839744199074796609}
   - component: {fileID: 1168905262308655698}
   - component: {fileID: 2746965034783725819}
+  - component: {fileID: 1620970636533481167}
   m_Layer: 6
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -27,14 +28,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1279575692314155912}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5381342725236863772}
   - {fileID: 832533794742149254}
-  m_Father: {fileID: 1502565653597778672}
+  m_Father: {fileID: 8659066623365634322}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &839744199074796609
 Camera:
@@ -139,6 +140,25 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &1620970636533481167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1279575692314155912}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb60f6366c0a0b855b89aeef712ce146, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HandSway
+  swayTarget: {fileID: 5381342725236863772}
+  positionSway: 0.03
+  rotationSway: 3
+  rollSway: 2
+  followSpeed: 8
+  inputScale: 0.05
+  maxInput: 1
 --- !u!1 &3938090920396090169
 GameObject:
   m_ObjectHideFlags: 0
@@ -170,6 +190,38 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2174637397969621097}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5223707061793572559
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8659066623365634322}
+  m_Layer: 6
+  m_Name: Bobbing
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8659066623365634322
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5223707061793572559}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2174637397969621097}
+  m_Father: {fileID: 1502565653597778672}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7123355942709442893
 GameObject:
   m_ObjectHideFlags: 0
@@ -189,6 +241,7 @@ GameObject:
   - component: {fileID: 7123180922432389386}
   - component: {fileID: 2761665255294648470}
   - component: {fileID: 7031729535945416639}
+  - component: {fileID: 1137614362331433032}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -209,7 +262,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2174637397969621097}
+  - {fileID: 8659066623365634322}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &8752187425047268645
@@ -227,7 +280,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7123355942709442893}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -309,11 +362,13 @@ MonoBehaviour:
   camera: {fileID: 1279575692314155912}
   moveSpeed: 5
   sprintSpeed: 10
+  canSprint: 0
   jumpHeight: 2
   gravity: -9.81
   maxJumps: 1
   crouchHeight: 0.3
   crouchSpeed: 10
+  isSprinting: 0
 --- !u!114 &240337299482149312
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -344,6 +399,11 @@ MonoBehaviour:
   holdPoint: {fileID: 5381342725236863772}
   backpackPoint: {fileID: 832533794742149254}
   lookedAtObject: {fileID: 0}
+  lookedAtItemNameText: {fileID: 0}
+  crosshairImage: {fileID: 0}
+  normalCrosshair: {fileID: 0}
+  oCrosshair: {fileID: 0}
+  xCrosshair: {fileID: 0}
   pickupRange: 3
   interactLayer:
     serializedVersion: 2
@@ -360,8 +420,12 @@ MonoBehaviour:
   outlineLayerName: Outline
   maxHeldItems: 5
   switchDelay: 0.05
-  heldItems: []
   isSwitching: 0
+  heldItems: []
+  amountHeldText: {fileID: 0}
+  maxHeldItemsText: {fileID: 0}
+  heldItemNameText: {fileID: 0}
+  backpackItemNames: []
   throwForce: 10
   robotBuddyShelfPromp: {fileID: 0}
   throwTargetLayers:
@@ -379,18 +443,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ca147276229a8a44929f8e82bcde1de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerUpgrade
-  capacityPrice: 50
-  sprintPrice: 50
-  reachPrice: 50
-  jumpPrice: 50
-  throwToShelfPrice: 500
-  robotBuddyPrice: 1000
+  capacityInitialPrice: 0
+  capacityCurrentPrice: 0
   upgradeCapacity: 0
-  upgradeSprint: 0
+  capacityPriceTxt: {fileID: 0}
+  upgradeCapacitySlider: {fileID: 0}
+  sprintInitialPrice: 0
+  sprintCurrentPrice: 0
+  canSprint: 0
+  sprintPriceTxt: {fileID: 0}
+  upgradeSprintSlider: {fileID: 0}
+  reachInitialPrice: 0
+  reachCurrentPrice: 0
   upgradeReach: 0
+  reachPriceTxt: {fileID: 0}
+  upgradeReachSlider: {fileID: 0}
+  jumpInitialPrice: 0
+  jumpCurrentPrice: 0
   upgradeJump: 0
-  canThrowToShelf: 0
+  jumpPriceTxt: {fileID: 0}
+  upgradeJumpSlider: {fileID: 0}
+  robotBuddyInitialPrice: 0
+  robotBuddyCurrentPrice: 0
   boughtRobotBuddy: 0
+  robotBuddyPriceTxt: {fileID: 0}
+  upgradeRobotBuddySlider: {fileID: 0}
+  totalPointsSpent: 0
+  resetButton: {fileID: 0}
+  resetPrompt: {fileID: 0}
+  confirmResetButton: {fileID: 0}
+  cancelResetButton: {fileID: 0}
+  upgradesMenu: {fileID: 0}
+  closeButton: {fileID: 0}
 --- !u!114 &7123180922432389386
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -403,20 +487,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 961a3394ee389104a8011f920b972afc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSkills
-  playerInteraction: {fileID: 8331208016230216153}
-  currencyManager: {fileID: 0}
   highlightDuration: 10
   skill1Cooldown: 20
+  skill1Level: 0
+  skill1InitialPrice: 0
+  skill1CurrentPrice: 0
   highlightLayerName: Highlight
   shelfHighlightLayerName: ShelfHighlight
-  skill1Level: 0
-  skill1Price: 50
+  skill1Icon: {fileID: 0}
+  skill1CooldownSlider: {fileID: 0}
+  skill1PriceText: {fileID: 0}
+  skill1BuySlider: {fileID: 0}
   skill2Cooldown: 20
   skill2Level: 0
-  skill2Price: 50
+  skill2InitialPrice: 0
+  skill2CurrentPrice: 0
+  skill2Icon: {fileID: 0}
+  skill2CooldownSlider: {fileID: 0}
+  skill2PriceText: {fileID: 0}
+  skill2BuySlider: {fileID: 0}
   skill3Cooldown: 30
   skill3Level: 0
-  skill3Price: 50
+  skill3InitialPrice: 0
+  skill3CurrentPrice: 0
+  skill3Icon: {fileID: 0}
+  skill3CooldownSlider: {fileID: 0}
+  skill3PriceText: {fileID: 0}
+  skill3BuySlider: {fileID: 0}
+  totalPointsSpent: 0
+  resetButton: {fileID: 0}
+  resetPrompt: {fileID: 0}
+  confirmResetButton: {fileID: 0}
+  cancelResetButton: {fileID: 0}
+  skillsMenu: {fileID: 0}
+  closeButton: {fileID: 0}
+  skillUsed: 0
 --- !u!114 &2761665255294648470
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -429,9 +534,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c6aad3158e606c4c8b187844ab08da8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerTutorial
-  tutorialText: {fileID: 0}
   tutorialPanel: {fileID: 0}
   tutorialCount: 1
+  pickUpTutorial: {fileID: 0}
+  placeTutorial: {fileID: 0}
+  throwTutorial: {fileID: 0}
+  changeTutorial: {fileID: 0}
 --- !u!114 &7031729535945416639
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -455,6 +563,21 @@ MonoBehaviour:
   - {fileID: 5305841322806996349}
   - {fileID: 7123180922432389386}
   - {fileID: 8331208016230216153}
+--- !u!114 &1137614362331433032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7123355942709442893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1009d59c18a3ab449ff4c073c94dc35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bobbing
+  cameraHolder: {fileID: 8659066623365634322}
+  bobSpeed: 10
+  bobAmount: 0.075
 --- !u!1 &8256299471216784434
 GameObject:
   m_ObjectHideFlags: 0

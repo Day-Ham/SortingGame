@@ -399,12 +399,14 @@ public class ItemChecker : MonoBehaviour
 
     private void OnShelfComplete()
     {
-        background.material.color = completeColor;
-        displayNameTxt.color = completeColor;
-        PulseCompletedItems();
+        SetItemsPickupEnabled(false);
 
-        if (AudioManager.Instance != null)
-            AudioManager.Instance.Play("Complete");
+        float hopDuration = PulseCompletedItems();
+
+        if (hopDuration > 0f)
+            DOVirtual.DelayedCall(hopDuration, CompleteShelfPresentation);
+        else
+            CompleteShelfPresentation();
 
         if (spawner.items.Count == 0) return;
 
@@ -421,12 +423,60 @@ public class ItemChecker : MonoBehaviour
         }
     }
 
-    private void PulseCompletedItems()
+    private void CompleteShelfPresentation()
     {
-        int pickupLayer = LayerMask.NameToLayer("Pickup");
+        background.material.color = completeColor;
+        displayNameTxt.color = completeColor;
+
+        const float pulseDuration = 0.35f;
+        PulseItemScales(pulseDuration);
+        DOVirtual.DelayedCall(pulseDuration, () => SetItemsPickupEnabled(true));
+
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.Play("Complete");
+    }
+
+    private void PulseItemScales(float duration)
+    {
+        foreach (Item item in heldItems)
+        {
+            if (item == null)
+                continue;
+
+            Transform itemTransform = item.transform;
+            Vector3 originalScale = itemTransform.localScale;
+
+            itemTransform.DOPunchScale(originalScale * 0.2f, duration, 1, 0f)
+                .SetLink(item.gameObject);
+        }
+    }
+
+    private void SetItemsPickupEnabled(bool pickupEnabled)
+    {
+        int layer = pickupEnabled ? LayerMask.NameToLayer("Pickup") : 2;
 
         foreach (Item item in heldItems)
         {
+            if (item == null)
+                continue;
+
+            item.gameObject.layer = layer;
+            item.isFinishPulsing = !pickupEnabled;
+        }
+    }
+
+    private float PulseCompletedItems()
+    {
+        const float hopHeight = 0.1f;
+        const float hopUpTime = 0.12f;
+        const float hopDownTime = 0.12f;
+        const float hopStagger = 0.08f;
+
+        float totalDuration = 0f;
+
+        for (int i = 0; i < heldItems.Count; i++)
+        {
+            Item item = heldItems[i];
             if (item == null)
                 continue;
 
@@ -434,22 +484,32 @@ public class ItemChecker : MonoBehaviour
             Transform itemTransform = obj.transform;
             itemTransform.DOKill();
 
-            obj.layer = 2; // can't be picked up during the punch
-            item.isFinishPulsing = true;
+            Vector3 restPosition = itemTransform.localPosition;
+            Vector3 hopPosition = restPosition + Vector3.up * hopHeight;
+            float bouncePitch = 1f + (0.1f * i);
 
-            Vector3 originalScale = itemTransform.localScale;
-            itemTransform.DOPunchScale(originalScale * 0.2f, 0.35f, 1, 0f)
-                .SetLink(obj)
-                .OnKill(() =>
-                {
-                    if (obj == null)
-                        return;
+            Sequence hop = DOTween.Sequence();
+            hop.AppendInterval(i * hopStagger);
+            hop.Append(itemTransform.DOLocalMove(hopPosition, hopUpTime).SetEase(Ease.OutQuad));
+            hop.Append(itemTransform.DOLocalMove(restPosition, hopDownTime).SetEase(Ease.InQuad));
+            hop.InsertCallback(i * hopStagger, () =>
+            {
+                if (AudioManager.Instance != null)
+                    AudioManager.Instance.Play("Bounce", bouncePitch);
+            });
+            hop.SetLink(obj);
+            hop.OnKill(() =>
+            {
+                if (obj == null)
+                    return;
 
-                    itemTransform.localScale = originalScale;
-                    obj.layer = pickupLayer;
-                    item.isFinishPulsing = false;
-                });
+                itemTransform.localPosition = restPosition;
+            });
+
+            totalDuration = Mathf.Max(totalDuration, (i * hopStagger) + hopUpTime + hopDownTime);
         }
+
+        return totalDuration;
     }
 
     private void AddUpgradePoints()
