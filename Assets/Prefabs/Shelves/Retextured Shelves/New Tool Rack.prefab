@@ -92,8 +92,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 0.15
-  m_fontSizeBase: 0.15
+  m_fontSize: 0.085
+  m_fontSizeBase: 0.085
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -109,7 +109,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -251,7 +251,6 @@ GameObject:
   - component: {fileID: 5725879448836753720}
   - component: {fileID: 8864562925978642419}
   - component: {fileID: 4093631556934522910}
-  - component: {fileID: 1852392633665346547}
   m_Layer: 8
   m_Name: ItemChecker
   m_TagString: Shelf
@@ -325,27 +324,6 @@ MonoBehaviour:
   isPlacingItem: 0
   isAssignedToBuddy: 0
   robotList: []
---- !u!114 &1852392633665346547
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3016152388697816606}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cfcc9ceea0bf419cb3bcaf548c2600d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp-firstpass::ES3AutoSave
-  saveLayer: 0
-  saveTag: 0
-  saveName: 0
-  saveHideFlags: 0
-  saveActive: 0
-  saveChildren: 0
-  saveDestroyed: 0
-  componentsToSave:
-  - {fileID: 4093631556934522910}
 --- !u!1 &3180770195075241164
 GameObject:
   m_ObjectHideFlags: 0
@@ -438,8 +416,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 0.15
-  m_fontSizeBase: 0.15
+  m_fontSize: 0.085
+  m_fontSizeBase: 0.085
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -455,7 +433,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -650,7 +628,6 @@ GameObject:
   - component: {fileID: 6147948624930334209}
   - component: {fileID: 307264620004032589}
   - component: {fileID: 7303956153977232680}
-  - component: {fileID: 1508764141731053189}
   m_Layer: 8
   m_Name: ItemChecker (1)
   m_TagString: Shelf
@@ -724,27 +701,6 @@ MonoBehaviour:
   isPlacingItem: 0
   isAssignedToBuddy: 0
   robotList: []
---- !u!114 &1508764141731053189
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5856216482714095003}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cfcc9ceea0bf419cb3bcaf548c2600d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp-firstpass::ES3AutoSave
-  saveLayer: 0
-  saveTag: 0
-  saveName: 0
-  saveHideFlags: 0
-  saveActive: 0
-  saveChildren: 0
-  saveDestroyed: 0
-  componentsToSave:
-  - {fileID: 7303956153977232680}
 --- !u!1001 &2326197842409723544
 PrefabInstance:
   m_ObjectHideFlags: 0

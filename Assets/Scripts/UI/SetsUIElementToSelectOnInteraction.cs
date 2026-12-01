@@ -100,7 +100,6 @@ public class SetsUIElementToSelectOnInteraction : MonoBehaviour
             if (isSecondarySelected) return;
 
             GameObject selected = GetSelectedUI();
-            Debug.Log("Currently Selected Element: " + selected);
 
             SetsUIElementToSelectOnInteraction prompt = CheckIfAPromptIsActive();
 
