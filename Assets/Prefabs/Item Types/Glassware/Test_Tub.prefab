@@ -188,6 +188,8 @@ MonoBehaviour:
   supportLayers:
     serializedVersion: 2
     m_Bits: 8840
+  IsHeld: 0
+  HeldBy: {fileID: 0}
   isBeingPlaced: 0
   isFinishPulsing: 0
   IsPlaced: 0
@@ -275,6 +277,7 @@ MonoBehaviour:
   componentsToSave:
   - {fileID: 8616472510820601176}
   - {fileID: 8884030824650551103}
+  - {fileID: 2991170879301047796}
 --- !u!1 &5418012587124399469
 GameObject:
   m_ObjectHideFlags: 0

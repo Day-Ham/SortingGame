@@ -293,6 +293,7 @@ MonoBehaviour:
   componentsToSave:
   - {fileID: 2797212104921714553}
   - {fileID: 490876624636567492}
+  - {fileID: 3934630167751160854}
 --- !u!65 &6739186846468788948
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -337,6 +338,11 @@ CapsuleCollider:
   m_Height: 4.9533615
   m_Direction: 1
   m_Center: {x: -0.005685091, y: 1.1496165, z: 0.000042796135}
+--- !u!23 &3934630167751160854 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 95de3e19343734c4ea9e96931d86118b, type: 3}
+  m_PrefabInstance: {fileID: 2403524634461169810}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3260033584652994814
 PrefabInstance:
   m_ObjectHideFlags: 0

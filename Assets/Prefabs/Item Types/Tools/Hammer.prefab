@@ -98,6 +98,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 4972496645503108481}
   m_SourcePrefab: {fileID: 100100000, guid: ef5573d24c733a5499d214639cbf725d, type: 3}
+--- !u!23 &2340945234940802585 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: ef5573d24c733a5499d214639cbf725d, type: 3}
+  m_PrefabInstance: {fileID: 4016402623990639261}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &3474414504435371382 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ef5573d24c733a5499d214639cbf725d, type: 3}
@@ -242,6 +247,7 @@ MonoBehaviour:
   componentsToSave:
   - {fileID: 5795282794692033124}
   - {fileID: 3474414504435371382}
+  - {fileID: 2340945234940802585}
 --- !u!65 &598012800387012060
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -201,6 +201,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2110099964046882497}
   m_SourcePrefab: {fileID: 100100000, guid: b18be97cad3b46e41a1615e899fa491d, type: 3}
+--- !u!23 &5682419852962694141 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: b18be97cad3b46e41a1615e899fa491d, type: 3}
+  m_PrefabInstance: {fileID: 6421454799658196857}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &6187100156716360232 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b18be97cad3b46e41a1615e899fa491d, type: 3}
@@ -369,6 +374,7 @@ MonoBehaviour:
   componentsToSave:
   - {fileID: 6815967565067057298}
   - {fileID: 7976634894312768216}
+  - {fileID: 5682419852962694141}
 --- !u!136 &2110099964046882497
 CapsuleCollider:
   m_ObjectHideFlags: 0
