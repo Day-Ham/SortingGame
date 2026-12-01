@@ -8,7 +8,7 @@ public class RobotBuddySpawner : MonoBehaviour
 
     public void SpawnRobotBuddy()
     {
-        GameObject buddy = Instantiate(robotBuddyPrefab);
+        GameObject buddy = Instantiate(robotBuddyPrefab, transform);
         buddy.transform.SetParent(null);
         buddy.GetComponent<RobotBuddy>().patrolPoints = patrolPoints;
     }

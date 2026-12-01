@@ -22,14 +22,11 @@ public class ItemChecker : MonoBehaviour
     [Header("UI")]
     [SerializeField] private TMP_Text displayNameTxt;
     [SerializeField] private Renderer background;
-    [SerializeField] private Sprite incompleteShelfDisplay;
     [SerializeField] private Color incompleteColor;
-    [SerializeField] private Sprite completeShelfDisplay;
     [SerializeField] private Color completeColor;
 
     [Header("Player")]
     PlayerInteraction player;
-    PlayerUpgrade playerUpgrade;
 
     [Header("Item Spawner")]
     ItemSpawner spawner;
@@ -53,7 +50,6 @@ public class ItemChecker : MonoBehaviour
             background.gameObject.SetActive(false);
 
         player = FindAnyObjectByType<PlayerInteraction>();
-        playerUpgrade = FindAnyObjectByType<PlayerUpgrade>();
        
         if (player == null)
             Debug.Log("Player is not found");
@@ -340,7 +336,9 @@ public class ItemChecker : MonoBehaviour
             currentItem.isBeingPlaced = false;
 
             AddUpgradePoints(); //adds money if first time being placed on shelf
-            currencyAndShelvedManager.UpdateShelvedCount(1);
+
+            if(currencyAndShelvedManager != null)
+                currencyAndShelvedManager.UpdateShelvedCount(1);
 
             Debug.Log("Placed " + currentItem.name + " on the shelf.");
             currentItem = null;
@@ -353,7 +351,8 @@ public class ItemChecker : MonoBehaviour
 
         Item item = heldItems[heldItems.Count - 1];
         heldItems.RemoveAt(heldItems.Count - 1);
-        currencyAndShelvedManager.UpdateShelvedCount(-1);
+        if (currencyAndShelvedManager != null)
+            currencyAndShelvedManager.UpdateShelvedCount(-1);
 
         background.material.color = incompleteColor; 
         displayNameTxt.color = incompleteColor;
@@ -517,7 +516,8 @@ public class ItemChecker : MonoBehaviour
         if (currentItem.IsPlaced) return;
         
         currentItem.IsPlaced = true;
-        currencyAndShelvedManager.ChangeUpgradePoints(1);
+        if (currencyAndShelvedManager != null)
+            currencyAndShelvedManager.ChangeUpgradePoints(1);
 
         if (SteamManager.instance != null)
         {
@@ -530,7 +530,8 @@ public class ItemChecker : MonoBehaviour
         if (item.isComplete) return;
 
         item.isComplete = true;
-        currencyAndShelvedManager.ChangeSkillPoints(1);
+        if (currencyAndShelvedManager != null)
+            currencyAndShelvedManager.ChangeSkillPoints(1);
 
         SteamManager.instance.CompletedShelvesCounter();
     }
@@ -581,8 +582,22 @@ public class ItemChecker : MonoBehaviour
 
             if (ui != null)
             {
-                currencyAndShelvedManager.UpdateShelvedCount(1);
+                if (currencyAndShelvedManager != null)
+                    currencyAndShelvedManager.UpdateShelvedCount(1);
             }
+        }
+
+        bool shelfComplete = heldItems.Count == maxItems;
+        background.gameObject.SetActive(true);
+        if (shelfComplete)
+        {
+            background.material.color = completeColor;
+            displayNameTxt.color = completeColor;
+        }
+        else
+        {
+            background.material.color = incompleteColor;
+            displayNameTxt.color = incompleteColor;
         }
 
         currentItem = null;
