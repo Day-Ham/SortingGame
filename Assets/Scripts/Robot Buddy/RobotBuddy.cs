@@ -50,6 +50,13 @@ public class RobotBuddy : MonoBehaviour
     ItemSpawner itemSpawner;
     PlayerInteraction player;
 
+    [Header("Tractor Beam")]
+    [SerializeField] private GameObject tractorBeamObject;
+    [SerializeField] private Renderer tractorBeamRenderer;
+    [SerializeField] private string beamIntensityProperty = "_BeamIntensity";
+
+    private Material beamMaterial;
+
     private void Awake()
     {
         itemSpawner = FindAnyObjectByType<ItemSpawner>();
@@ -61,6 +68,13 @@ public class RobotBuddy : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         baseOffset = agent.baseOffset;
         robotAudio = GetComponent<RobotAudio>();
+
+        if (tractorBeamRenderer != null)
+        {
+            beamMaterial = tractorBeamRenderer.material;
+        }
+
+        SetTractorBeamActive(false);
     }
 
     private void Update()
@@ -252,6 +266,7 @@ public class RobotBuddy : MonoBehaviour
 
         isPickingUp = true;
         isChasingStolenItem = false;
+        SetTractorBeamActive(true);
 
         if (agent.isOnNavMesh)
             agent.ResetPath();
@@ -283,7 +298,6 @@ public class RobotBuddy : MonoBehaviour
 
             isPickingUp = false;
 
-            
             Debug.Log($"Robot is now holding {obj.name}");
             FindShelf();
         }
@@ -376,6 +390,7 @@ public class RobotBuddy : MonoBehaviour
     private void FinishPlacingItem()
     {
         isPickingUp = false;
+        SetTractorBeamActive(false);
         heldObject = null;
         heldRigidbody = null;
         targetItem = null;
@@ -401,6 +416,7 @@ public class RobotBuddy : MonoBehaviour
         }
 
         isPickingUp = false;
+        SetTractorBeamActive(false);
 
         heldObject = null;
         heldRigidbody = null;
@@ -433,6 +449,7 @@ public class RobotBuddy : MonoBehaviour
 
         isPlacing = false;
         isPickingUp = false;
+        SetTractorBeamActive(false);
         isMovingVertically = false;
         isResetingVertically = true;
         ResetTargetShelf();
@@ -509,6 +526,19 @@ public class RobotBuddy : MonoBehaviour
 
             heldObject.transform.localPosition = Vector3.zero;
             heldObject.transform.localRotation = Quaternion.identity;
+        }
+    }
+
+    private void SetTractorBeamActive(bool active)
+    {
+        if (tractorBeamObject != null)
+        {
+            tractorBeamObject.SetActive(active);
+        }
+
+        if (beamMaterial != null && beamMaterial.HasProperty(beamIntensityProperty))
+        {
+            beamMaterial.SetFloat(beamIntensityProperty, active ? 1f : 0f);
         }
     }
 }
