@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
 using TMPro;
@@ -48,6 +49,14 @@ public class ItemChecker : MonoBehaviour
 
     private GameUIManager ui;
 
+    [Header("Text Scramble")]
+    [SerializeField] private float scrambleDuration = 1.5f;
+    [SerializeField] private float scrambleInterval = 0.05f;
+
+    private const string scrambleCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    private bool isFirstItemPlacement;
+    private Coroutine scrambleCoroutine;
+
     private void Awake()
     {
         if (background != null)
@@ -71,8 +80,6 @@ public class ItemChecker : MonoBehaviour
 
     private void Update()
     {
-        UpdateUI();
-
         if (isPlacingItem)
         {
             MoveToPlaceItem();
@@ -260,7 +267,9 @@ public class ItemChecker : MonoBehaviour
         currentItem.gameObject.SetActive(true);
 
         //Change container information if it is empty
-        if (heldItems.Count == 0)
+        isFirstItemPlacement = heldItems.Count == 0;
+
+        if (isFirstItemPlacement)
         {
             displayName = currentItem.Data.displayName;
             SetMaxItems();
@@ -319,7 +328,19 @@ public class ItemChecker : MonoBehaviour
 
             rb.isKinematic = true;
 
-            UpdateUI();
+            if (isFirstItemPlacement)
+            {
+                if (scrambleCoroutine != null)
+                    StopCoroutine(scrambleCoroutine);
+
+                scrambleCoroutine = StartCoroutine(ScrambleDisplayName());
+
+                isFirstItemPlacement = false;
+            }
+            else
+            {
+                UpdateUI();
+            }
 
             bool shelfComplete = heldItems.Count == maxItems;
             if (shelfComplete)
@@ -670,6 +691,42 @@ public class ItemChecker : MonoBehaviour
 
         isAssignedToBuddy = robotList.Count > 0;
     }
+
+    private IEnumerator ScrambleDisplayName()
+    {
+        float elapsed = 0f;
+        int revealedCharacters = 0;
+
+        displayNameTxt.text = "";
+
+        while (elapsed < scrambleDuration)
+        {
+            elapsed += scrambleInterval;
+
+            float progress = Mathf.Clamp01(elapsed / scrambleDuration);
+            revealedCharacters = Mathf.FloorToInt(Mathf.Lerp(0, displayName.Length, progress));
+            char[] scrambled = new char[displayName.Length];
+
+            for (int i = 0; i < displayName.Length; i++)
+            {
+                if (i < revealedCharacters || char.IsWhiteSpace(displayName[i]))
+                {
+                    scrambled[i] = displayName[i];
+                }
+                else
+                {
+                    scrambled[i] = scrambleCharacters[Random.Range(0, scrambleCharacters.Length)];
+                }
+            }
+
+            displayNameTxt.text = new string(scrambled);
+            yield return new WaitForSeconds(scrambleInterval);
+        }
+        //Actual item name
+        displayNameTxt.text = displayName;
+        scrambleCoroutine = null;
+    }
+
 
     private void OnDrawGizmos()
     {
