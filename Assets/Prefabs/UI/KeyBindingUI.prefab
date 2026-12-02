@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7555199470006480883}
   - component: {fileID: 493432691760648420}
   - component: {fileID: 5449689211324848889}
+  - component: {fileID: 4529847899296444980}
   m_Layer: 5
   m_Name: KeyBindingUI
   m_TagString: Untagged
@@ -170,6 +171,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 681288030508729360}
   m_CullTransparentMesh: 1
+--- !u!114 &4529847899296444980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 681288030508729360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b6ea12783f270a4e8710241d7acbb2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonAudioHandler
 --- !u!1 &3879949679545136106
 GameObject:
   m_ObjectHideFlags: 0

@@ -681,6 +681,7 @@ GameObject:
   - component: {fileID: 7359983048470050169}
   - component: {fileID: 6441370030271919573}
   - component: {fileID: 1005528241775097448}
+  - component: {fileID: 3638526162435561775}
   m_Layer: 14
   m_Name: PauseMenu
   m_TagString: Untagged
@@ -765,3 +766,15 @@ MonoBehaviour:
   eventSystem: {fileID: 0}
   elementToSelect: {fileID: 5985525313512537204}
   prompts: []
+--- !u!114 &3638526162435561775
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7344713937609977092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a96f3db02862190489974cc5b9d4902d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuAudioHandler
