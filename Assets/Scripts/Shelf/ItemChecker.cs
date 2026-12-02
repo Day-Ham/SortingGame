@@ -38,6 +38,10 @@ public class ItemChecker : MonoBehaviour
     public float moveSpeed = 30f;
     public bool isPlacingItem;
 
+    [Header("Completion Hop")]
+    [Range(0f, .25f)]
+    [SerializeField] private float percentage = .25f;
+
     [Header("Robot Buddy")]
     public bool isAssignedToBuddy;
     public List<RobotBuddy> robotList;
@@ -445,8 +449,34 @@ public class ItemChecker : MonoBehaviour
             Transform itemTransform = item.transform;
             Vector3 originalScale = itemTransform.localScale;
 
-            itemTransform.DOPunchScale(originalScale * 0.2f, duration, 1, 0f)
-                .SetLink(item.gameObject);
+            MeshRenderer itemRenderer = item.GetComponent<MeshRenderer>();
+            Material itemMaterial = null;
+
+            if (itemRenderer != null)
+            {
+                Material[] materials = itemRenderer.materials;
+                if (materials.Length > 0 && materials[0] != null && materials[0].HasProperty("_Percentage"))
+                {
+                    itemMaterial = materials[0];
+                    itemMaterial.SetFloat("_Percentage", 0f);
+                }
+            }
+
+            Sequence pulse = DOTween.Sequence();
+            pulse.Insert(0f, itemTransform.DOPunchScale(originalScale * 0.2f, duration, 1, 0f));
+
+            if (itemMaterial != null)
+            {
+                pulse.Insert(0f, itemMaterial.DOFloat(percentage, "_Percentage", duration * 0.5f).SetEase(Ease.OutQuad));
+                pulse.Insert(duration * 0.5f, itemMaterial.DOFloat(0f, "_Percentage", duration * 0.5f).SetEase(Ease.InQuad));
+            }
+
+            pulse.SetLink(item.gameObject);
+            pulse.OnKill(() =>
+            {
+                if (itemMaterial != null)
+                    itemMaterial.SetFloat("_Percentage", 0f);
+            });
         }
     }
 
@@ -483,6 +513,19 @@ public class ItemChecker : MonoBehaviour
             Transform itemTransform = obj.transform;
             itemTransform.DOKill();
 
+            MeshRenderer itemRenderer = obj.GetComponent<MeshRenderer>();
+            Material itemMaterial = null;
+
+            if (itemRenderer != null)
+            {
+                Material[] materials = itemRenderer.materials;
+                if (materials.Length > 0 && materials[0] != null && materials[0].HasProperty("_Percentage"))
+                {
+                    itemMaterial = materials[0];
+                    itemMaterial.SetFloat("_Percentage", 0f);
+                }
+            }
+
             Vector3 restPosition = itemTransform.localPosition;
             Vector3 hopPosition = restPosition + Vector3.up * hopHeight;
             float bouncePitch = 1f + (0.1f * i);
@@ -490,7 +533,11 @@ public class ItemChecker : MonoBehaviour
             Sequence hop = DOTween.Sequence();
             hop.AppendInterval(i * hopStagger);
             hop.Append(itemTransform.DOLocalMove(hopPosition, hopUpTime).SetEase(Ease.OutQuad));
+            if (itemMaterial != null)
+                hop.Join(itemMaterial.DOFloat(percentage, "_Percentage", hopUpTime).SetEase(Ease.OutQuad));
             hop.Append(itemTransform.DOLocalMove(restPosition, hopDownTime).SetEase(Ease.InQuad));
+            if (itemMaterial != null)
+                hop.Join(itemMaterial.DOFloat(0f, "_Percentage", hopDownTime).SetEase(Ease.InQuad));
             hop.InsertCallback(i * hopStagger, () =>
             {
                 if (AudioManager.Instance != null)
@@ -503,6 +550,9 @@ public class ItemChecker : MonoBehaviour
                     return;
 
                 itemTransform.localPosition = restPosition;
+
+                if (itemMaterial != null)
+                    itemMaterial.SetFloat("_Percentage", 0f);
             });
 
             totalDuration = Mathf.Max(totalDuration, (i * hopStagger) + hopUpTime + hopDownTime);
