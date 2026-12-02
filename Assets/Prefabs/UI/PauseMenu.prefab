@@ -149,6 +149,7 @@ GameObject:
   - component: {fileID: 3929789398780015664}
   - component: {fileID: 5774323957048988917}
   - component: {fileID: 7620250924394010313}
+  - component: {fileID: 6827013640230305825}
   m_Layer: 5
   m_Name: QuitBtn
   m_TagString: Untagged
@@ -257,6 +258,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6827013640230305825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 525106240533357339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b6ea12783f270a4e8710241d7acbb2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonAudioHandler
 --- !u!1 &1761127386039036843
 GameObject:
   m_ObjectHideFlags: 0
@@ -269,6 +282,7 @@ GameObject:
   - component: {fileID: 1184204272729682356}
   - component: {fileID: 4442256372833418109}
   - component: {fileID: 7450883932460874142}
+  - component: {fileID: 2047100588545468689}
   m_Layer: 5
   m_Name: Return to Title Screen
   m_TagString: Untagged
@@ -377,6 +391,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2047100588545468689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1761127386039036843}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b6ea12783f270a4e8710241d7acbb2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonAudioHandler
 --- !u!1 &4873023598526164457
 GameObject:
   m_ObjectHideFlags: 0
@@ -389,6 +415,7 @@ GameObject:
   - component: {fileID: 3254383722920963019}
   - component: {fileID: 5117205005386105339}
   - component: {fileID: 9187853471052056935}
+  - component: {fileID: 4483606326445147639}
   m_Layer: 5
   m_Name: SettingsBtn
   m_TagString: Untagged
@@ -497,6 +524,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4483606326445147639
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4873023598526164457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b6ea12783f270a4e8710241d7acbb2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonAudioHandler
 --- !u!1 &6608415624925160616
 GameObject:
   m_ObjectHideFlags: 0
@@ -509,6 +548,7 @@ GameObject:
   - component: {fileID: 2051559109062551810}
   - component: {fileID: 3165342194545334317}
   - component: {fileID: 5985525313512537204}
+  - component: {fileID: 972271615038102779}
   m_Layer: 5
   m_Name: ResumBtn
   m_TagString: Untagged
@@ -617,6 +657,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &972271615038102779
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6608415624925160616}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b6ea12783f270a4e8710241d7acbb2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonAudioHandler
 --- !u!1 &7344713937609977092
 GameObject:
   m_ObjectHideFlags: 0
