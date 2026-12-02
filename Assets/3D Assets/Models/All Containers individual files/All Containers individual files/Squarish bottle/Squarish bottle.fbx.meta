@@ -3,7 +3,17 @@ guid: 0e2d75daf073bb340a5915730534e545
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glass 1
+    second: {fileID: 2100000, guid: 02d09bf221749f641bb49cf03a887b0d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plain bottle cap
+    second: {fileID: 2100000, guid: 3d28e63b2d05b494ea74ef97fd0e6d00, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

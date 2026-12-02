@@ -24,6 +24,22 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _Metallic_Map:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Normal_Map:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SampleTexture2D_ef19b86946b94f4d8708ce91e5a34165_Texture_1_Texture2D:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Smoothness_Map:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _Texture2D:
         m_Texture: {fileID: 2800000, guid: 36d6120efec5f434aa4928231c643656, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -42,9 +58,13 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _Metallic: 0
+    - _Metallic_Strength: 0
     - _Percentage: 0
     - _QueueControl: 0
     - _QueueOffset: 0
+    - _Smoothness: 0
+    - _Smoothness_Strength: 0
     m_Colors:
     - _Color: {r: 7.129739, g: 6.70434, b: 0.3699393, a: 1}
   m_BuildTextureStacks: []
