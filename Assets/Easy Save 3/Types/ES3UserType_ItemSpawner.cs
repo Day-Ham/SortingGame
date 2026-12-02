@@ -4,7 +4,7 @@ using UnityEngine;
 namespace ES3Types
 {
 	[UnityEngine.Scripting.Preserve]
-	[ES3PropertiesAttribute("itemsSpawned", "maxItems")]
+	[ES3PropertiesAttribute("items", "itemsSpawned", "maxItems")]
 	public class ES3UserType_ItemSpawner : ES3ComponentType
 	{
 		public static ES3Type Instance = null;
@@ -16,6 +16,7 @@ namespace ES3Types
 		{
 			var instance = (ItemSpawner)obj;
 			
+			writer.WriteProperty("items", instance.items, ES3Internal.ES3TypeMgr.GetOrCreateES3Type(typeof(System.Collections.Generic.List<ItemSpawnEntry>)));
 			writer.WritePrivateField("itemsSpawned", instance);
 			writer.WritePrivateField("maxItems", instance);
 		}
@@ -28,6 +29,9 @@ namespace ES3Types
 				switch(propertyName)
 				{
 					
+					case "items":
+						instance.items = reader.Read<System.Collections.Generic.List<ItemSpawnEntry>>();
+						break;
 					case "itemsSpawned":
 					instance = (ItemSpawner)reader.SetPrivateField("itemsSpawned", reader.Read<System.Boolean>(), instance);
 					break;
