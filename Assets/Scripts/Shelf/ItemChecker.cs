@@ -439,6 +439,23 @@ public class ItemChecker : MonoBehaviour
             AudioManager.Instance.Play("Complete");
     }
 
+    private List<Material> GetPercentageMaterials(Item item)
+    {
+        HashSet<Material> percentageMaterials = new HashSet<Material>();
+        Renderer[] renderers = item.GetComponentsInChildren<Renderer>(true);
+
+        foreach (Renderer renderer in renderers)
+        {
+            foreach (Material material in renderer.materials)
+            {
+                if (material != null && material.HasProperty("_Percentage"))
+                    percentageMaterials.Add(material);
+            }
+        }
+
+        return new List<Material>(percentageMaterials);
+    }
+
     private void PulseItemScales(float duration)
     {
         foreach (Item item in heldItems)
@@ -449,23 +466,15 @@ public class ItemChecker : MonoBehaviour
             Transform itemTransform = item.transform;
             Vector3 originalScale = itemTransform.localScale;
 
-            MeshRenderer itemRenderer = item.GetComponent<MeshRenderer>();
-            Material itemMaterial = null;
+            List<Material> itemMaterials = GetPercentageMaterials(item);
 
-            if (itemRenderer != null)
-            {
-                Material[] materials = itemRenderer.materials;
-                if (materials.Length > 0 && materials[0] != null && materials[0].HasProperty("_Percentage"))
-                {
-                    itemMaterial = materials[0];
-                    itemMaterial.SetFloat("_Percentage", 0f);
-                }
-            }
+            foreach (Material itemMaterial in itemMaterials)
+                itemMaterial.SetFloat("_Percentage", 0f);
 
             Sequence pulse = DOTween.Sequence();
             pulse.Insert(0f, itemTransform.DOPunchScale(originalScale * 0.2f, duration, 1, 0f));
 
-            if (itemMaterial != null)
+            foreach (Material itemMaterial in itemMaterials)
             {
                 pulse.Insert(0f, itemMaterial.DOFloat(percentage, "_Percentage", duration * 0.5f).SetEase(Ease.OutQuad));
                 pulse.Insert(duration * 0.5f, itemMaterial.DOFloat(0f, "_Percentage", duration * 0.5f).SetEase(Ease.InQuad));
@@ -474,8 +483,11 @@ public class ItemChecker : MonoBehaviour
             pulse.SetLink(item.gameObject);
             pulse.OnKill(() =>
             {
-                if (itemMaterial != null)
-                    itemMaterial.SetFloat("_Percentage", 0f);
+                foreach (Material itemMaterial in itemMaterials)
+                {
+                    if (itemMaterial != null)
+                        itemMaterial.SetFloat("_Percentage", 0f);
+                }
             });
         }
     }
@@ -513,18 +525,10 @@ public class ItemChecker : MonoBehaviour
             Transform itemTransform = obj.transform;
             itemTransform.DOKill();
 
-            MeshRenderer itemRenderer = obj.GetComponent<MeshRenderer>();
-            Material itemMaterial = null;
+            List<Material> itemMaterials = GetPercentageMaterials(item);
 
-            if (itemRenderer != null)
-            {
-                Material[] materials = itemRenderer.materials;
-                if (materials.Length > 0 && materials[0] != null && materials[0].HasProperty("_Percentage"))
-                {
-                    itemMaterial = materials[0];
-                    itemMaterial.SetFloat("_Percentage", 0f);
-                }
-            }
+            foreach (Material itemMaterial in itemMaterials)
+                itemMaterial.SetFloat("_Percentage", 0f);
 
             Vector3 restPosition = itemTransform.localPosition;
             Vector3 hopPosition = restPosition + Vector3.up * hopHeight;
@@ -533,10 +537,10 @@ public class ItemChecker : MonoBehaviour
             Sequence hop = DOTween.Sequence();
             hop.AppendInterval(i * hopStagger);
             hop.Append(itemTransform.DOLocalMove(hopPosition, hopUpTime).SetEase(Ease.OutQuad));
-            if (itemMaterial != null)
+            foreach (Material itemMaterial in itemMaterials)
                 hop.Join(itemMaterial.DOFloat(percentage, "_Percentage", hopUpTime).SetEase(Ease.OutQuad));
             hop.Append(itemTransform.DOLocalMove(restPosition, hopDownTime).SetEase(Ease.InQuad));
-            if (itemMaterial != null)
+            foreach (Material itemMaterial in itemMaterials)
                 hop.Join(itemMaterial.DOFloat(0f, "_Percentage", hopDownTime).SetEase(Ease.InQuad));
             hop.InsertCallback(i * hopStagger, () =>
             {
@@ -551,8 +555,11 @@ public class ItemChecker : MonoBehaviour
 
                 itemTransform.localPosition = restPosition;
 
-                if (itemMaterial != null)
-                    itemMaterial.SetFloat("_Percentage", 0f);
+                foreach (Material itemMaterial in itemMaterials)
+                {
+                    if (itemMaterial != null)
+                        itemMaterial.SetFloat("_Percentage", 0f);
+                }
             });
 
             totalDuration = Mathf.Max(totalDuration, (i * hopStagger) + hopUpTime + hopDownTime);
