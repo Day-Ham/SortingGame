@@ -52,6 +52,8 @@ public class ItemChecker : MonoBehaviour
     [Header("Text Scramble")]
     [SerializeField] private float scrambleDuration = 1.5f;
     [SerializeField] private float scrambleInterval = 0.05f;
+    [SerializeField] private int maxDisplayCharacters = 40;
+    [SerializeField] private int scrambleCharacterCount = 25;
 
     private const string scrambleCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     private bool isFirstItemPlacement;
@@ -611,7 +613,10 @@ public class ItemChecker : MonoBehaviour
         if (currencyAndShelvedManager != null)
             currencyAndShelvedManager.ChangeSkillPoints(1);
 
-        SteamManager.instance.CompletedShelvesCounter();
+        if (SteamManager.instance != null)
+        {
+            SteamManager.instance.CompletedShelvesCounter();
+        }
     }
 
     private void UpdateUI()
@@ -692,37 +697,27 @@ public class ItemChecker : MonoBehaviour
         isAssignedToBuddy = robotList.Count > 0;
     }
 
+
     private IEnumerator ScrambleDisplayName()
     {
         float elapsed = 0f;
-        int revealedCharacters = 0;
-
-        displayNameTxt.text = "";
 
         while (elapsed < scrambleDuration)
         {
-            elapsed += scrambleInterval;
+            char[] scrambled = new char[scrambleCharacterCount];
 
-            float progress = Mathf.Clamp01(elapsed / scrambleDuration);
-            revealedCharacters = Mathf.FloorToInt(Mathf.Lerp(0, displayName.Length, progress));
-            char[] scrambled = new char[displayName.Length];
-
-            for (int i = 0; i < displayName.Length; i++)
+            for (int i = 0; i < scrambled.Length; i++)
             {
-                if (i < revealedCharacters || char.IsWhiteSpace(displayName[i]))
-                {
-                    scrambled[i] = displayName[i];
-                }
-                else
-                {
-                    scrambled[i] = scrambleCharacters[Random.Range(0, scrambleCharacters.Length)];
-                }
+                scrambled[i] = scrambleCharacters[Random.Range(0, scrambleCharacters.Length)];
             }
 
             displayNameTxt.text = new string(scrambled);
+
             yield return new WaitForSeconds(scrambleInterval);
+            elapsed += scrambleInterval;
         }
-        //Actual item name
+
+        // Show the full actual item name
         displayNameTxt.text = displayName;
         scrambleCoroutine = null;
     }
