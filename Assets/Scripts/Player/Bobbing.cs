@@ -40,11 +40,11 @@ public class Bobbing : MonoBehaviour
             float wavesliceY = Mathf.Sin(timer); // Vertical bob (up and down)
             // Mathf.Abs(Mathf.Sin(timer * 2f)) can be used for a more distinct step effect.
 
-            float wavesliceX = Mathf.Cos(timer); // Optional: Horizontal sway
+            //float wavesliceX = Mathf.Cos(timer); // Optional: Horizontal sway
 
             // Create a new local position.
             Vector3 newPosition = new Vector3(
-                startPosition.x + wavesliceX * bobAmount * 0.5f, // Reduced horizontal effect
+                startPosition.x,
                 startPosition.y + wavesliceY * bobAmount,
                 startPosition.z
             );

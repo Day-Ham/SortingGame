@@ -7,8 +7,6 @@ public class RobotBuddyHover : MonoBehaviour
     [SerializeField] private float hoverAmount;
     [SerializeField] private float hoverSpeed;
     [SerializeField] private float tiltAngle;
-    private float tiltAngleX;
-    private float tiltAngleZ;
     [SerializeField] private float tiltSpeed;
 
     private void Start()

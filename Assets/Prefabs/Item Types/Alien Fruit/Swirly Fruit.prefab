@@ -141,6 +141,8 @@ MonoBehaviour:
   supportLayers:
     serializedVersion: 2
     m_Bits: 8840
+  IsHeld: 0
+  HeldBy: {fileID: 0}
   isBeingPlaced: 0
   isFinishPulsing: 0
   IsPlaced: 0
@@ -200,6 +202,7 @@ MonoBehaviour:
   componentsToSave:
   - {fileID: 4560634629896268623}
   - {fileID: 7515140574752761080}
+  - {fileID: 5017410756402147863}
 --- !u!135 &8462796813909986508
 SphereCollider:
   m_ObjectHideFlags: 0

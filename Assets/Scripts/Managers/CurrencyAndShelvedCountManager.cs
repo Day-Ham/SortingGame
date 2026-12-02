@@ -14,11 +14,12 @@ public class CurrencyAndShelvedCountManager : MonoBehaviour
     [SerializeField] private TMP_Text shelvedItemText;
     private int shelvedItemCount;
     [SerializeField] private TMP_Text maxItemText;
-    private int maxItemCount;
+    [SerializeField] private int maxItemCount;
 
     private void Start()
     {
         UpdateUI();
+        maxItemText.text = maxItemCount.ToString("F0");
     }
 
     public void ChangeSkillPoints(int value)
@@ -44,7 +45,7 @@ public class CurrencyAndShelvedCountManager : MonoBehaviour
         shelvedItemCount += count;
         shelvedItemText.text = shelvedItemCount.ToString("F0");
 
-        if (shelvedItemCount == maxItemCount)
+        if (shelvedItemCount == maxItemCount && SteamManager.instance != null)
         {
             SteamManager.instance.CompleteStage(SceneManager.GetActiveScene().buildIndex);
         }

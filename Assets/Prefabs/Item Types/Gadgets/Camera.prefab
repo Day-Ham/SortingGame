@@ -92,6 +92,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 7041970645788795}
   m_SourcePrefab: {fileID: 100100000, guid: 848b44a7486ad4741aca43421e22902c, type: 3}
+--- !u!23 &2336869919266132679 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 848b44a7486ad4741aca43421e22902c, type: 3}
+  m_PrefabInstance: {fileID: 4012618682718342723}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &3469203362513725864 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 848b44a7486ad4741aca43421e22902c, type: 3}
@@ -169,6 +174,8 @@ MonoBehaviour:
   supportLayers:
     serializedVersion: 2
     m_Bits: 8840
+  IsHeld: 0
+  HeldBy: {fileID: 0}
   isBeingPlaced: 0
   isFinishPulsing: 0
   IsPlaced: 0
@@ -233,3 +240,4 @@ MonoBehaviour:
   componentsToSave:
   - {fileID: 3469203362513725864}
   - {fileID: 630718647413583961}
+  - {fileID: 2336869919266132679}

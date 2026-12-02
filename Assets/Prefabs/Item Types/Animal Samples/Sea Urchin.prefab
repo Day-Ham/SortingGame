@@ -193,6 +193,8 @@ MonoBehaviour:
   supportLayers:
     serializedVersion: 2
     m_Bits: 8840
+  IsHeld: 0
+  HeldBy: {fileID: 0}
   isBeingPlaced: 0
   isFinishPulsing: 0
   IsPlaced: 0
@@ -258,3 +260,9 @@ MonoBehaviour:
   componentsToSave:
   - {fileID: 2527754557539682853}
   - {fileID: 2825710706651345664}
+  - {fileID: 3701765087822410058}
+--- !u!23 &3701765087822410058 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 15d5578ded1ed4549a09766a89528975, type: 3}
+  m_PrefabInstance: {fileID: 2638786253519744462}
+  m_PrefabAsset: {fileID: 0}

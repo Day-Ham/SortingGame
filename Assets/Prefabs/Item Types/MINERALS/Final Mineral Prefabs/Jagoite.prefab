@@ -98,6 +98,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 8480620758763158647}
   m_SourcePrefab: {fileID: 100100000, guid: 6fcef46ccd7a2e440a2f4a857531efb6, type: 3}
+--- !u!23 &3410226401668030843 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 6fcef46ccd7a2e440a2f4a857531efb6, type: 3}
+  m_PrefabInstance: {fileID: 4076350822612893183}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &3770483379686555822 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 6fcef46ccd7a2e440a2f4a857531efb6, type: 3}
@@ -189,7 +194,7 @@ MonoBehaviour:
     - {fileID: -7511558181221131132, guid: 6fcef46ccd7a2e440a2f4a857531efb6, type: 3}
     - {fileID: -8679921383154817045, guid: 6fcef46ccd7a2e440a2f4a857531efb6, type: 3}
     - {fileID: 4546561964965042708, guid: 06ecdb6a4fd14ca469ea4094b24f33c5, type: 3}
-    - {fileID: 1588162655597933600, guid: 06ecdb6a4fd14ca469ea4094b24f33c5, type: 3}
+    - {fileID: 0}
     - {fileID: 6395902115261908389, guid: 06ecdb6a4fd14ca469ea4094b24f33c5, type: 3}
     _Values: 2444a4c424b91720bd3c2133e28f992bf2d8c5127c76d818d34e52a38b22f41c2a8b1f2815a718339b68c1822e1d9f51323d09576f711665ecce94a198ee9912733493cfa9690a226430193b9376084a61d08a61b614721c622da1b45e58797f6c8cf0d5667395210f074f5314899e4124cac10c1b88b40cc5966d0be136732989fc6ba1dc74cd20535c7327cd4b3d0a92c27082e36da0122a32f93034a13d57l
 --- !u!114 &-7321627645290488281
@@ -214,6 +219,7 @@ MonoBehaviour:
   componentsToSave:
   - {fileID: 4546561964965042708}
   - {fileID: 1909662340862714655}
+  - {fileID: 3410226401668030843}
 --- !u!136 &3808578573599412858
 CapsuleCollider:
   m_ObjectHideFlags: 0
