@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.EventSystems;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 public class SettingsManager : MonoBehaviour
@@ -122,7 +123,9 @@ public class SettingsManager : MonoBehaviour
     private void SetMasterVolume(float value)
     {
         masterVolume = value;
-        audioMixer.SetFloat("MasterVolume", Mathf.Log10(value) * 20f);
+        float volumeDB = value <= 0.0001f ? -80f : Mathf.Log10(value) * 20f;
+        audioMixer.SetFloat("MasterVolume", volumeDB);
+        
         masterVolumeText.text = $"{Mathf.RoundToInt(value * 100)}%";
         PlayerPrefs.SetFloat(MasterVolumeKey, value);
     }
@@ -130,7 +133,9 @@ public class SettingsManager : MonoBehaviour
     public void SetMusicVolume(float value)
     {
         musicVolume = value;
-        audioMixer.SetFloat("MusicVolume", Mathf.Log10(value) * 20f);
+        float volumeDB = value <= 0.0001f ? -80f : Mathf.Log10(value) * 20f;
+        audioMixer.SetFloat("MusicVolume", volumeDB);
+        
         musicVolumeText.text = $"{Mathf.RoundToInt(value * 100)}%";
         PlayerPrefs.SetFloat(MusicVolumeKey, value);
     }
@@ -138,7 +143,9 @@ public class SettingsManager : MonoBehaviour
     public void SetSFXVolume(float value)
     {
         sfxVolume = value;
-        audioMixer.SetFloat("SFXVolume", Mathf.Log10(value) * 20f);
+        float volumeDB = value <= 0.0001f ? -80f : Mathf.Log10(value) * 20f;
+        audioMixer.SetFloat("SFXVolume", volumeDB);
+        
         sfxVolumeText.text = $"{Mathf.RoundToInt(value * 100)}%";
         PlayerPrefs.SetFloat(SFXVolumeKey, value);
     }
