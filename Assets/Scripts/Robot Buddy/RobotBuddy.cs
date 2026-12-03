@@ -284,17 +284,34 @@ public class RobotBuddy : MonoBehaviour
         Transform obj = heldObject.transform;
 
         obj.position = Vector3.Lerp(obj.position, holdPoint.position, pickupSpeed * Time.deltaTime);
-        obj.rotation = Quaternion.Lerp( obj.rotation, holdPoint.rotation, pickupSpeed * Time.deltaTime);
-
-        if (Vector3.Distance(obj.position, holdPoint.position) < 0.01f && Quaternion.Angle(obj.rotation, holdPoint.rotation) < 1f)
+        bool distanceCheck = Vector3.Distance(obj.position, holdPoint.position) < 0.01f;
+        
+        bool rotationCheck;
+        if (targetItem.Data.type == ItemType.RackTools)
         {
-            obj.position = holdPoint.position;
-            obj.rotation = holdPoint.rotation;
+            obj.rotation = Quaternion.Lerp(obj.rotation, holdPoint.rotation * Quaternion.Euler(90, 0, 0), pickupSpeed * Time.deltaTime);
+            rotationCheck = Quaternion.Angle(obj.rotation, holdPoint.rotation * Quaternion.Euler(90, 0, 0)) < 1;
+        }
+        else
+        {
+            obj.rotation = Quaternion.Lerp(obj.rotation, holdPoint.rotation, pickupSpeed * Time.deltaTime);
+            rotationCheck = Quaternion.Angle(obj.rotation, holdPoint.rotation) < 1f;
+        }
 
+        if (distanceCheck && rotationCheck)
+        {
             obj.SetParent(holdPoint, true);
 
             obj.localPosition = Vector3.zero;
-            obj.localRotation = Quaternion.identity;
+
+            if (targetItem.Data.type == ItemType.RackTools)
+            {
+                obj.localRotation = Quaternion.identity * Quaternion.Euler(90, 0, 0);
+            }
+            else
+            {
+                obj.localRotation = Quaternion.identity;
+            }
 
             isPickingUp = false;
 
@@ -521,11 +538,19 @@ public class RobotBuddy : MonoBehaviour
                 rb.isKinematic = true;
             }
 
-            heldObject.transform.position = holdPoint.position;
-            heldObject.transform.rotation = holdPoint.rotation;
+            //heldObject.transform.position = holdPoint.position;
+            //heldObject.transform.rotation = holdPoint.rotation;
 
             heldObject.transform.localPosition = Vector3.zero;
-            heldObject.transform.localRotation = Quaternion.identity;
+
+            if (targetItem.Data.type == ItemType.RackTools)
+            {
+                heldObject.transform.localRotation = Quaternion.identity * Quaternion.Euler(90, 0, 0);
+            }
+            else
+            {
+                heldObject.transform.localRotation = Quaternion.identity;
+            }
         }
     }
 
