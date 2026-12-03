@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public enum eAchievement
 {
@@ -134,6 +135,8 @@ public class SteamManager : MonoBehaviour
 
     public void ItemShelvedCounter()
     {
+        if (SceneManager.GetActiveScene().buildIndex == 0) return;
+        
         itemsShelved++;
 
         switch (itemsShelved)
@@ -160,6 +163,8 @@ public class SteamManager : MonoBehaviour
 
     public void CompletedShelvesCounter()
     {
+        if (SceneManager.GetActiveScene().buildIndex == 0) return;
+
         shelvesCompleted++;
 
         switch (shelvesCompleted)
