@@ -15,9 +15,11 @@ MonoBehaviour:
   displayName: Hammer
   description: 
   type: 8
-  preferredOrientation: {x: 0, y: -90, z: 0}
+  preferredOrientation: {x: 0, y: -90, z: 10}
+  useRandomRotation: 0
+  randomRotationOffset: {x: 0, y: 0, z: 0}
   rows: 1
-  columns: 4
-  spacing: {x: 0.25, y: 0.5, z: 0.3}
+  columns: 3
+  spacing: {x: 0.5, y: 0.5, z: 0.3}
   pickUpSFX: {fileID: 0}
   putDownSFX: {fileID: 0}
