@@ -26,21 +26,12 @@ public class UIToggles : MonoBehaviour
 
     private void Awake()
     {
-        for (int i = 0; i < toggles.Count; i++)
-        {
-            int index = i;
+        Debug.Log($"UIToggles Awake: {gameObject.name}");
 
-            normalSprites.Add(toggles[i].targetGraphic.GetComponent<Image>().sprite);
+        AddNormalSprites();
 
-            toggles[i].onValueChanged.AddListener(state =>
-            {
-                if (state)
-                {
-                    currentIndex = index;
-                    ShowPanel(index);
-                }
-            });
-        }
+        Debug.Log($"Normal Sprites Count: {normalSprites.Count}");
+        Debug.Log($"Toggles Count: {toggles.Count}");
     }
 
     private void OnEnable()
@@ -88,6 +79,31 @@ public class UIToggles : MonoBehaviour
         {
             SelectToggle(-1);
             tabCooldownTimer = tabCooldown;
+        }
+    }
+
+    private void AddNormalSprites()
+    {
+        normalSprites.Clear();
+
+        for (int i = 0; i < toggles.Count; i++)
+        {
+            Image image = toggles[i].targetGraphic as Image;
+
+            Debug.Log($"Toggle {i}: {toggles[i].name}, Image: {image}, Sprite: {(image != null ? image.sprite : null)}");
+
+            normalSprites.Add(image != null ? image.sprite : null);
+
+            int index = i;
+
+            toggles[i].onValueChanged.AddListener(state =>
+            {
+                if (state)
+                {
+                    currentIndex = index;
+                    ShowPanel(index);
+                }
+            });
         }
     }
 

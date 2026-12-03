@@ -5,25 +5,25 @@ public class ButtonAudioHandler : MonoBehaviour, IPointerClickHandler, IPointerE
 {
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (AudioManager.Instance != null)
-            AudioManager.Instance.Play("Put Down");
+        //if (AudioManager.Instance != null)
+        //    AudioManager.Instance.Play("Put Down");
     }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (AudioManager.Instance != null)
-            AudioManager.Instance.Play("Put Down");
+        //if (AudioManager.Instance != null)
+        //    AudioManager.Instance.Play("Put Down");
     }
 
     public void OnSelect(BaseEventData eventData)
     {
-        if (AudioManager.Instance != null)
-            AudioManager.Instance.Play("Put Down");
+        //if (AudioManager.Instance != null)
+        //    AudioManager.Instance.Play("Put Down");
     }
 
     public void OnSubmit(BaseEventData eventData)
     {
-        if (AudioManager.Instance != null)
-            AudioManager.Instance.Play("Put Down");
+        //if (AudioManager.Instance != null)
+        //    AudioManager.Instance.Play("Put Down");
     }
 }
