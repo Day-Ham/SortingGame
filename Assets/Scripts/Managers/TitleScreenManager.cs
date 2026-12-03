@@ -192,6 +192,8 @@ public class TitleScreenManager : MonoBehaviour
 
     public void StartNewGame()
     {
+        if (stageIndex == 2 || stageIndex == 3) return;
+
         playMenuSelectUI.ClearSelectionHistory();
         playerInput.SwitchCurrentActionMap("Player");
         SaveManager.instance.SaveGame();
