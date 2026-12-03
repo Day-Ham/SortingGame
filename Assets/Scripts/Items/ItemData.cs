@@ -20,6 +20,8 @@ public class ItemData : ScriptableObject
     public int rows;
     public int columns;
     public Vector3 spacing;
+    [Tooltip("Moves odd rows to the left and even rows to the right for a windowed arrangement")]
+    public bool isWindowed;
 
     [Header("Audio SFX")]
     public AudioClip pickUpSFX;

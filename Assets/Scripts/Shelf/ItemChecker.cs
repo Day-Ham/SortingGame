@@ -152,8 +152,8 @@ public class ItemChecker : MonoBehaviour
         //Computation of placements
         for (int k = 0; k < maxItems; k++)
         {
-            int r;
-            int c;
+            int r = 0;
+            int c = 0;
 
             float x = 0;
             float y = 0;
@@ -194,6 +194,11 @@ public class ItemChecker : MonoBehaviour
                 x = (localBotCenter.x - (width / 2)) + (spacing.x * c);
                 y = localBotCenter.y - bottomOffset + (spacing.y * r);
                 z = (localBotCenter.z + (length / 2)) - (spacing.z * r);
+            }
+
+            if (currentItem.Data.isWindowed)
+            {
+                x += (r % 2 == 0) ? spacing.x / 4f : -spacing.x / 4f;
             }
 
             Vector3 localTargetPoint = new Vector3(x, y, z);
