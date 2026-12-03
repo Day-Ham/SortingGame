@@ -476,10 +476,11 @@ public class PlayerInteraction : MonoBehaviour
         activeItemIndex = heldItems.Count - 1;
         
         UpdateInventoryUI();
-
-        heldRigidbody.isKinematic = true;
         
         item.Held(true, transform);
+        item.WakeSurroundingItems();
+        rb.isKinematic = true;
+
         heldObject.transform.SetParent(holdPoint, true);
 
         playPickUpSFX = true;

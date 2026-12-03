@@ -166,19 +166,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemData: {fileID: 11400000, guid: cc37601e4e243044b89fa1e9c17f742f, type: 2}
-  stopSpeed: 0.05
-  stopTime: 0.2
-  supportCheckDistance: 0.2
+  IsHeld: 0
+  HeldBy: {fileID: 0}
   supportLayers:
     serializedVersion: 2
     m_Bits: 8840
-  IsHeld: 0
-  HeldBy: {fileID: 0}
+  itemLayers:
+    serializedVersion: 2
+    m_Bits: 136
+  supportCheckDistance: 0.05
+  stopSpeed: 0.001
+  stopTime: 0.25
+  placementRotationOffset: {x: 0, y: 0, z: 0}
+  mf: []
   isBeingPlaced: 0
   isFinishPulsing: 0
   IsPlaced: 0
   isInShelf: 0
-  placementRotationOffset: {x: 0, y: 0, z: 0}
 --- !u!114 &-7872010454405605382
 MonoBehaviour:
   m_ObjectHideFlags: 0

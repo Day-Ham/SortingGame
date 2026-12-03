@@ -260,6 +260,8 @@ public class RobotBuddy : MonoBehaviour
         heldRigidbody = rb;
 
         item.Held(true, transform);
+        item.WakeSurroundingItems();
+        rb.isKinematic = true;
 
         robotAudio.PlayPickupSound();
         Debug.Log($" Robot picked up {item.name}. HeldBy = {item.HeldBy.name}");

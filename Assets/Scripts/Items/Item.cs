@@ -2,87 +2,101 @@ using UnityEngine;
 
 public class Item : MonoBehaviour
 {
+    [Header("Item Data")]
     [SerializeField] private ItemData itemData;
     public ItemData Data => itemData;
-
-    private Rigidbody rb;
-
-    [SerializeField] private float stopSpeed = 0.05f;
-    [SerializeField] private float stopTime = 0.2f;
-
-    [SerializeField] private float supportCheckDistance = 0.1f;
-    [SerializeField] private LayerMask supportLayers;
-
-    private float stoppedTimer;
-
     public bool IsHeld /*{ get; private set; }*/;
     public Transform HeldBy /*{ get; private set; }*/;
 
+    [Header("Support Detection")]
+    [SerializeField] private LayerMask supportLayers;
+    [SerializeField] private LayerMask itemLayers;
+    [SerializeField] private float supportCheckDistance = 0.1f;
+    private static readonly Collider[] overlapBuffer = new Collider[32];
+
+    [Header("Settle Settings")]
+    [SerializeField] private float stopSpeed = 0.05f;
+    [SerializeField] private float stopTime = 0.2f;
+    private float stoppedTimer;
+    public Vector3 placementRotationOffset;
+
+    [Header("Item Components")]
+    [SerializeField] private MeshFilter[] mf;
+    private Rigidbody rb;
+
+    [Header("Status")]
     public bool isBeingPlaced;
     public bool isFinishPulsing;
-
     public bool IsPlaced;
     public bool isInShelf;
-
-    public Vector3 placementRotationOffset;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        mf = GetComponentsInChildren<MeshFilter>();
     }
 
     private void FixedUpdate()
     {
-
-        if (isBeingPlaced || isFinishPulsing)
+        if (isBeingPlaced || isFinishPulsing || IsHeld || isInShelf || rb.isKinematic)
         {
             stoppedTimer = 0f;
             return;
         }
 
-        if (IsHeld)
-        {
-            stoppedTimer = 0f;
-            return;
-        }
-
-        if (isInShelf)
-        {
-            stoppedTimer = 0f;
-            return;
-        }
-
-        if (rb.isKinematic)
-        {
-            if (!HasSupport())
-            {
-                rb.isKinematic = false;
-                stoppedTimer = 0f;
-            }
-
-            return;
-        }
-
-        if (rb.linearVelocity.magnitude < stopSpeed)
+        if (rb.linearVelocity.sqrMagnitude <= stopSpeed && rb.angularVelocity.sqrMagnitude < stopSpeed)
         {
             stoppedTimer += Time.fixedDeltaTime;
-
             if (stoppedTimer >= stopTime)
             {
                 rb.isKinematic = true;
-                stoppedTimer = 0f;
             }
         }
         else
         {
-            stoppedTimer = 0f;
+            stoppedTimer = 0;
         }
     }
 
-    private bool HasSupport()
+    public void WakeSurroundingItems()
     {
-        float rayDistance = GetComponent<MeshFilter>().sharedMesh.bounds.extents.y + supportCheckDistance;
-        return Physics.Raycast(transform.position, Vector3.down, rayDistance, supportLayers);
+        if (mf == null || mf.Length == 0) return;
+
+        foreach (MeshFilter meshfilter in mf)
+        {
+            Bounds localBounds = meshfilter.sharedMesh.bounds;
+
+            Vector3 worldCenter = transform.TransformPoint(localBounds.center) + (Vector3.up * supportCheckDistance);
+
+            Vector3 scaledExtents = Vector3.Scale(localBounds.extents, transform.lossyScale);
+            Vector3 paddedExtents = scaledExtents + (Vector3.one * supportCheckDistance);
+
+            int surroundingItems = Physics.OverlapBoxNonAlloc(worldCenter, paddedExtents, overlapBuffer, transform.rotation, itemLayers);
+
+            for (int i = 0; i < surroundingItems; i++)
+            {
+                Collider hit = overlapBuffer[i];
+
+                if (hit.attachedRigidbody == rb) continue;
+
+                Item neighbor = hit.GetComponentInParent<Item>();
+
+                if (neighbor == null || neighbor == this) continue;
+                
+                neighbor.SetNonKinematicAndCheckSurroundingItems();
+            }
+        }
+    }
+
+    public void SetNonKinematicAndCheckSurroundingItems()
+    {
+        if (IsHeld || !rb.isKinematic || isInShelf) return;
+
+        stoppedTimer = 0f;
+        rb.isKinematic = false;
+        rb.WakeUp();
+
+        WakeSurroundingItems();
     }
 
     public void RollPlacementRotation()
@@ -147,5 +161,24 @@ public class Item : MonoBehaviour
         {
             isInShelf = false;
         }
+    }
+
+    private void OnDrawGizmos()
+    {
+        MeshFilter meshFilter = GetComponent<MeshFilter>();
+
+        if (meshFilter == null || meshFilter.sharedMesh == null) return;
+
+        Bounds localBounds = meshFilter.sharedMesh.bounds;
+        Vector3 worldCenter = transform.TransformPoint(localBounds.center) + (Vector3.up * supportCheckDistance);
+        Vector3 scaledExtents = Vector3.Scale(localBounds.extents, transform.lossyScale);
+        Vector3 paddedExtents = (scaledExtents + (Vector3.one * supportCheckDistance)) * 2f;
+
+
+        Gizmos.color = Color.green;
+        Matrix4x4 oldMatrix = Gizmos.matrix;
+        Gizmos.matrix = Matrix4x4.TRS(worldCenter, transform.rotation, Vector3.one);
+        Gizmos.DrawWireCube(Vector3.zero, paddedExtents);
+        Gizmos.matrix = oldMatrix;
     }
 }
