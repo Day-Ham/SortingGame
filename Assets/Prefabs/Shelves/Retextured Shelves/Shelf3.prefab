@@ -288,8 +288,13 @@ MonoBehaviour:
   completeColor: {r: 0.6156863, g: 0.8352942, b: 0.50980395, a: 1}
   moveSpeed: 30
   isPlacingItem: 0
+  percentage: 0.25
   isAssignedToBuddy: 0
   robotList: []
+  scrambleDuration: 1.5
+  scrambleInterval: 0.05
+  maxDisplayCharacters: 40
+  scrambleCharacterCount: 25
 --- !u!1 &1348172972449690339
 GameObject:
   m_ObjectHideFlags: 0
@@ -612,8 +617,13 @@ MonoBehaviour:
   completeColor: {r: 0.6156863, g: 0.8352942, b: 0.50980395, a: 1}
   moveSpeed: 30
   isPlacingItem: 0
+  percentage: 0.25
   isAssignedToBuddy: 0
   robotList: []
+  scrambleDuration: 1.5
+  scrambleInterval: 0.05
+  maxDisplayCharacters: 40
+  scrambleCharacterCount: 25
 --- !u!1 &3054677151912776863
 GameObject:
   m_ObjectHideFlags: 0
@@ -679,7 +689,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: A Little Bit of Everything for Dummies
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1126,8 +1136,13 @@ MonoBehaviour:
   completeColor: {r: 0.6156863, g: 0.8352942, b: 0.50980395, a: 1}
   moveSpeed: 30
   isPlacingItem: 0
+  percentage: 0.25
   isAssignedToBuddy: 0
   robotList: []
+  scrambleDuration: 1.5
+  scrambleInterval: 0.05
+  maxDisplayCharacters: 40
+  scrambleCharacterCount: 25
 --- !u!1 &7419893726945530232
 GameObject:
   m_ObjectHideFlags: 0
@@ -1347,8 +1362,13 @@ MonoBehaviour:
   completeColor: {r: 0.6156863, g: 0.8352942, b: 0.50980395, a: 1}
   moveSpeed: 30
   isPlacingItem: 0
+  percentage: 0.25
   isAssignedToBuddy: 0
   robotList: []
+  scrambleDuration: 1.5
+  scrambleInterval: 0.05
+  maxDisplayCharacters: 40
+  scrambleCharacterCount: 25
 --- !u!1001 &2398103137015724040
 PrefabInstance:
   m_ObjectHideFlags: 0
