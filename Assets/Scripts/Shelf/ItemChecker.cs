@@ -467,21 +467,57 @@ public class ItemChecker : MonoBehaviour
             AudioManager.Instance.Play("Complete");
     }
 
-    private List<Material> GetPercentageMaterials(Item item)
+    private List<Renderer> GetPercentageRenderers(Item item)
     {
-        HashSet<Material> percentageMaterials = new HashSet<Material>();
+        List<Renderer> percentageRenderers = new List<Renderer>();
         Renderer[] renderers = item.GetComponentsInChildren<Renderer>(true);
 
         foreach (Renderer renderer in renderers)
         {
-            foreach (Material material in renderer.materials)
+            foreach (Material material in renderer.sharedMaterials)
             {
                 if (material != null && material.HasProperty("_Percentage"))
-                    percentageMaterials.Add(material);
+                {
+                    percentageRenderers.Add(renderer);
+                    break;
+                }
             }
         }
 
-        return new List<Material>(percentageMaterials);
+        return percentageRenderers;
+    }
+
+    private MaterialPropertyBlock GetPercentageBlock(Renderer renderer)
+    {
+        MaterialPropertyBlock block = new MaterialPropertyBlock();
+        renderer.GetPropertyBlock(block);
+        block.SetFloat("_Percentage", 0f);
+        renderer.SetPropertyBlock(block);
+        return block;
+    }
+
+    private Tweener TweenPercentage(Renderer renderer, MaterialPropertyBlock block, float endValue, float duration, Ease ease)
+    {
+        return DOTween.To(
+            () => block.GetFloat("_Percentage"),
+            value =>
+            {
+                block.SetFloat("_Percentage", value);
+                renderer.SetPropertyBlock(block);
+            },
+            endValue,
+            duration).SetEase(ease);
+    }
+
+    private void ResetPercentage(Renderer renderer)
+    {
+        if (renderer == null)
+            return;
+
+        MaterialPropertyBlock block = new MaterialPropertyBlock();
+        renderer.GetPropertyBlock(block);
+        block.SetFloat("_Percentage", 0f);
+        renderer.SetPropertyBlock(block);
     }
 
     private void PulseItemScales(float duration)
@@ -494,28 +530,26 @@ public class ItemChecker : MonoBehaviour
             Transform itemTransform = item.transform;
             Vector3 originalScale = itemTransform.localScale;
 
-            List<Material> itemMaterials = GetPercentageMaterials(item);
+            List<Renderer> itemRenderers = GetPercentageRenderers(item);
+            List<MaterialPropertyBlock> itemBlocks = new List<MaterialPropertyBlock>();
 
-            foreach (Material itemMaterial in itemMaterials)
-                itemMaterial.SetFloat("_Percentage", 0f);
+            foreach (Renderer renderer in itemRenderers)
+                itemBlocks.Add(GetPercentageBlock(renderer));
 
             Sequence pulse = DOTween.Sequence();
             pulse.Insert(0f, itemTransform.DOPunchScale(originalScale * 0.2f, duration, 1, 0f));
 
-            foreach (Material itemMaterial in itemMaterials)
+            for (int i = 0; i < itemRenderers.Count; i++)
             {
-                pulse.Insert(0f, itemMaterial.DOFloat(percentage, "_Percentage", duration * 0.5f).SetEase(Ease.OutQuad));
-                pulse.Insert(duration * 0.5f, itemMaterial.DOFloat(0f, "_Percentage", duration * 0.5f).SetEase(Ease.InQuad));
+                pulse.Insert(0f, TweenPercentage(itemRenderers[i], itemBlocks[i], percentage, duration * 0.5f, Ease.OutQuad));
+                pulse.Insert(duration * 0.5f, TweenPercentage(itemRenderers[i], itemBlocks[i], 0f, duration * 0.5f, Ease.InQuad));
             }
 
             pulse.SetLink(item.gameObject);
             pulse.OnKill(() =>
             {
-                foreach (Material itemMaterial in itemMaterials)
-                {
-                    if (itemMaterial != null)
-                        itemMaterial.SetFloat("_Percentage", 0f);
-                }
+                foreach (Renderer renderer in itemRenderers)
+                    ResetPercentage(renderer);
             });
         }
     }
@@ -553,10 +587,11 @@ public class ItemChecker : MonoBehaviour
             Transform itemTransform = obj.transform;
             itemTransform.DOKill();
 
-            List<Material> itemMaterials = GetPercentageMaterials(item);
+            List<Renderer> itemRenderers = GetPercentageRenderers(item);
+            List<MaterialPropertyBlock> itemBlocks = new List<MaterialPropertyBlock>();
 
-            foreach (Material itemMaterial in itemMaterials)
-                itemMaterial.SetFloat("_Percentage", 0f);
+            foreach (Renderer renderer in itemRenderers)
+                itemBlocks.Add(GetPercentageBlock(renderer));
 
             Vector3 restPosition = itemTransform.localPosition;
             Vector3 hopPosition = restPosition + Vector3.up * hopHeight;
@@ -565,11 +600,11 @@ public class ItemChecker : MonoBehaviour
             Sequence hop = DOTween.Sequence();
             hop.AppendInterval(i * hopStagger);
             hop.Append(itemTransform.DOLocalMove(hopPosition, hopUpTime).SetEase(Ease.OutQuad));
-            foreach (Material itemMaterial in itemMaterials)
-                hop.Join(itemMaterial.DOFloat(percentage, "_Percentage", hopUpTime).SetEase(Ease.OutQuad));
+            for (int r = 0; r < itemRenderers.Count; r++)
+                hop.Join(TweenPercentage(itemRenderers[r], itemBlocks[r], percentage, hopUpTime, Ease.OutQuad));
             hop.Append(itemTransform.DOLocalMove(restPosition, hopDownTime).SetEase(Ease.InQuad));
-            foreach (Material itemMaterial in itemMaterials)
-                hop.Join(itemMaterial.DOFloat(0f, "_Percentage", hopDownTime).SetEase(Ease.InQuad));
+            for (int r = 0; r < itemRenderers.Count; r++)
+                hop.Join(TweenPercentage(itemRenderers[r], itemBlocks[r], 0f, hopDownTime, Ease.InQuad));
             hop.InsertCallback(i * hopStagger, () =>
             {
                 if (AudioManager.Instance != null)
@@ -583,11 +618,8 @@ public class ItemChecker : MonoBehaviour
 
                 itemTransform.localPosition = restPosition;
 
-                foreach (Material itemMaterial in itemMaterials)
-                {
-                    if (itemMaterial != null)
-                        itemMaterial.SetFloat("_Percentage", 0f);
-                }
+                foreach (Renderer renderer in itemRenderers)
+                    ResetPercentage(renderer);
             });
 
             totalDuration = Mathf.Max(totalDuration, (i * hopStagger) + hopUpTime + hopDownTime);
