@@ -26,6 +26,7 @@ public class PlayerSkills : MonoBehaviour
     [SerializeField] private Slider skill1CooldownSlider;
     [SerializeField] private TMP_Text skill1PriceText;
     [SerializeField] private Slider skill1BuySlider;
+    [SerializeField] private Button skill1BuyBtn;
 
     [Header("Skill 2")]
     [SerializeField] private float skill2Cooldown = 20f;
@@ -37,6 +38,7 @@ public class PlayerSkills : MonoBehaviour
     [SerializeField] private Slider skill2CooldownSlider;
     [SerializeField] private TMP_Text skill2PriceText;
     [SerializeField] private Slider skill2BuySlider;
+    [SerializeField] private Button skill2BuyBtn;
 
     [Header("Skill 3")]
     [SerializeField] private float skill3Cooldown = 30f;
@@ -48,6 +50,7 @@ public class PlayerSkills : MonoBehaviour
     [SerializeField] private Slider skill3CooldownSlider;
     [SerializeField] private TMP_Text skill3PriceText;
     [SerializeField] private Slider skill3BuySlider;
+    [SerializeField] private Button skill3BuyBtn;
     private bool skill3Used;
 
     [Header("Points")]
@@ -86,12 +89,16 @@ public class PlayerSkills : MonoBehaviour
         cancelResetButton.onClick.AddListener(CloseResetPrompt);
         closeButton.onClick.AddListener(CloseSkillsMenu);
 
+        skill1BuyBtn.onClick.AddListener(BuySkill1);
+        skill2BuyBtn.onClick.AddListener(BuySkill2);
+        skill3BuyBtn.onClick.AddListener(BuySkill3);
+
         skill1CooldownSlider.value = 1f;
         skill2CooldownSlider.value = 1f;
         skill3CooldownSlider.value = 1f;
 
         OnLoading();
-        UpdateUIPrices();
+        UpdateAllUIPrices();
     }
 
     private void Update()
@@ -347,7 +354,7 @@ public class PlayerSkills : MonoBehaviour
 
         skill1CurrentPrice += Mathf.CeilToInt(skill1CurrentPrice * 0.5f);
 
-        UpdateUIPrices();
+        UpdateAllUIPrices();
 
         FillBuySlider(skill1BuySlider, 5);
 
@@ -461,7 +468,7 @@ public class PlayerSkills : MonoBehaviour
 
         skill2CurrentPrice += Mathf.CeilToInt(skill2CurrentPrice * 0.5f);
 
-        UpdateUIPrices();
+        UpdateAllUIPrices();
 
         FillBuySlider(skill2BuySlider, 5);
 
@@ -569,7 +576,7 @@ public class PlayerSkills : MonoBehaviour
 
         skill3CurrentPrice += Mathf.CeilToInt(skill3CurrentPrice * 0.5f);
 
-        UpdateUIPrices();
+        UpdateAllUIPrices();
 
         FillBuySlider(skill3BuySlider, 5);
 
@@ -580,11 +587,27 @@ public class PlayerSkills : MonoBehaviour
             SaveManager.instance.SaveGame();
     }
     #endregion
-    private void UpdateUIPrices()
+    private void UpdateUIPrices(int currentPrice, TMP_Text text, Button btn)
     {
-        skill1PriceText.text = skill1CurrentPrice.ToString("F0");
-        skill2PriceText.text = skill2CurrentPrice.ToString("F0");
-        skill3PriceText.text = skill3CurrentPrice.ToString("F0");
+        text.text = currentPrice.ToString("F0");
+
+        if (currencyAndShelvedManager.skillPoints < currentPrice)
+        {
+            text.color = Color.darkRed;
+            btn.interactable = false;
+        }
+        else
+        {
+            text.color = Color.white;
+            btn.interactable = true;
+        }
+    }
+
+    private void UpdateAllUIPrices()
+    {
+        UpdateUIPrices(skill1CurrentPrice, skill1PriceText, skill1BuyBtn);
+        UpdateUIPrices(skill2CurrentPrice, skill2PriceText, skill2BuyBtn);
+        UpdateUIPrices(skill3CurrentPrice, skill3PriceText, skill3BuyBtn);
     }
 
     #region Menu and Prompt Handling
@@ -593,6 +616,7 @@ public class PlayerSkills : MonoBehaviour
         if (GameUIManager.instance != null)
         {
             GameUIManager.instance.SetAsCurrentOpenMenu(skillsMenu);
+            UpdateAllUIPrices();
         }
     }
 
@@ -660,7 +684,7 @@ public class PlayerSkills : MonoBehaviour
                 SteamManager.instance.SkillPurchased(3, skill3Level, 5);
         }
 
-        UpdateUIPrices();
+        UpdateAllUIPrices();
     }
 
     public void UpdateCooldownSlider(Slider slider, float cooldownTime, float cooldownTimer)
@@ -699,7 +723,7 @@ public class PlayerSkills : MonoBehaviour
         currencyAndShelvedManager.ChangeSkillPoints(totalPointsSpent);
         totalPointsSpent = 0;
 
-        UpdateUIPrices();
+        UpdateAllUIPrices();
         CloseResetPrompt();
     }
 
