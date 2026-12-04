@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 814019005656160012}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0, y: -0.00204, z: -0.0002}
+  m_LocalPosition: {x: 0, y: -0.00204, z: -0.0003}
   m_LocalScale: {x: 0.003188775, y: 0.0031887747, z: 0.003188775}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -81,8 +81,13 @@ MonoBehaviour:
   completeColor: {r: 0.6156863, g: 0.8352941, b: 0.50980395, a: 1}
   moveSpeed: 30
   isPlacingItem: 0
+  percentage: 0.25
   isAssignedToBuddy: 0
   robotList: []
+  scrambleDuration: 1.5
+  scrambleInterval: 0.05
+  maxDisplayCharacters: 40
+  scrambleCharacterCount: 25
 --- !u!1 &1014499658987875665
 GameObject:
   m_ObjectHideFlags: 0
@@ -213,7 +218,7 @@ Transform:
   m_GameObject: {fileID: 1182230545304184906}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.00406, z: -0.000243}
+  m_LocalPosition: {x: 0, y: 0.00406, z: -0.00034}
   m_LocalScale: {x: 0.003188775, y: 0.0031887747, z: 0.003188775}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -267,8 +272,13 @@ MonoBehaviour:
   completeColor: {r: 0.6156863, g: 0.8352941, b: 0.50980395, a: 1}
   moveSpeed: 30
   isPlacingItem: 0
+  percentage: 0.25
   isAssignedToBuddy: 0
   robotList: []
+  scrambleDuration: 1.5
+  scrambleInterval: 0.05
+  maxDisplayCharacters: 40
+  scrambleCharacterCount: 25
 --- !u!1 &1572693313165279151
 GameObject:
   m_ObjectHideFlags: 0
@@ -536,7 +546,7 @@ Transform:
   m_GameObject: {fileID: 3010404718764584589}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.00004, z: -0.000243}
+  m_LocalPosition: {x: 0, y: 0.00004, z: -0.00034}
   m_LocalScale: {x: 0.003188775, y: 0.0031887747, z: 0.003188775}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -590,8 +600,13 @@ MonoBehaviour:
   completeColor: {r: 0.6156863, g: 0.8352941, b: 0.50980395, a: 1}
   moveSpeed: 30
   isPlacingItem: 0
+  percentage: 0.25
   isAssignedToBuddy: 0
   robotList: []
+  scrambleDuration: 1.5
+  scrambleInterval: 0.05
+  maxDisplayCharacters: 40
+  scrambleCharacterCount: 25
 --- !u!1 &3156961231050205074
 GameObject:
   m_ObjectHideFlags: 0
@@ -619,7 +634,7 @@ Transform:
   m_GameObject: {fileID: 3156961231050205074}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.004011326, z: -0.000245}
+  m_LocalPosition: {x: 0, y: -0.004011326, z: -0.00034}
   m_LocalScale: {x: 0.003188775, y: 0.0031887747, z: 0.003188775}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -673,8 +688,13 @@ MonoBehaviour:
   completeColor: {r: 0.6156863, g: 0.8352941, b: 0.50980395, a: 1}
   moveSpeed: 30
   isPlacingItem: 0
+  percentage: 0.25
   isAssignedToBuddy: 0
   robotList: []
+  scrambleDuration: 1.5
+  scrambleInterval: 0.05
+  maxDisplayCharacters: 40
+  scrambleCharacterCount: 25
 --- !u!1 &3287211347926083502
 GameObject:
   m_ObjectHideFlags: 0
@@ -1125,7 +1145,7 @@ Transform:
   m_GameObject: {fileID: 4876478168196070572}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.00216, z: -0.000245}
+  m_LocalPosition: {x: 0, y: 0.00216, z: -0.00034}
   m_LocalScale: {x: 0.003188775, y: 0.0031887747, z: 0.003188775}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1179,8 +1199,13 @@ MonoBehaviour:
   completeColor: {r: 0.6156863, g: 0.8352941, b: 0.50980395, a: 1}
   moveSpeed: 30
   isPlacingItem: 0
+  percentage: 0.25
   isAssignedToBuddy: 0
   robotList: []
+  scrambleDuration: 1.5
+  scrambleInterval: 0.05
+  maxDisplayCharacters: 40
+  scrambleCharacterCount: 25
 --- !u!1 &5151328064948997134
 GameObject:
   m_ObjectHideFlags: 0
