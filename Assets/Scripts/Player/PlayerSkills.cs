@@ -74,6 +74,9 @@ public class PlayerSkills : MonoBehaviour
     private PlayerInteraction playerInteraction;
     private CurrencyAndShelvedCountManager currencyAndShelvedManager;
 
+    [Header("Demo")]
+    [SerializeField] private GameObject buyFullGamePrompt;
+
     private void Awake()
     {
         highlightLayer = LayerMask.NameToLayer(highlightLayerName);
@@ -341,8 +344,12 @@ public class PlayerSkills : MonoBehaviour
 
     public void BuySkill1()
     {
-        if (skill1Level >= 5)
+        if (skill1Level >= 2)
+        {
+            buyFullGamePrompt.SetActive(true);
             return;
+        }
+
 
         if (currencyAndShelvedManager.skillPoints < skill1CurrentPrice)
             return;
@@ -456,8 +463,11 @@ public class PlayerSkills : MonoBehaviour
 
     public void BuySkill2()
     {
-        if (skill2Level >= 5)
+        if (skill2Level >= 2)
+        {
+            buyFullGamePrompt.SetActive(true);
             return;
+        }
 
         if (currencyAndShelvedManager.skillPoints < skill2CurrentPrice)
             return;
@@ -564,8 +574,11 @@ public class PlayerSkills : MonoBehaviour
 
     public void BuySkill3()
     {
-        if (skill3Level >= 5)
+        if (skill3Level >= 2)
+        {
+            buyFullGamePrompt.SetActive(true);
             return;
+        }
 
         if (currencyAndShelvedManager.skillPoints < skill3CurrentPrice)
             return;
