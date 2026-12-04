@@ -354,7 +354,10 @@ public class PlayerSkills : MonoBehaviour
         if (currencyAndShelvedManager.skillPoints < skill1CurrentPrice)
             return;
 
+        Debug.Log("Curent Skill 1 Price Before: " + skill1CurrentPrice);
         currencyAndShelvedManager.ChangeSkillPoints(-skill1CurrentPrice);
+        Debug.Log("Curent Skill 1 Price After: " + skill1CurrentPrice);
+
         totalPointsSpent += skill1CurrentPrice;
 
         skill1Level++;
@@ -370,6 +373,7 @@ public class PlayerSkills : MonoBehaviour
         }
 
         skill1CurrentPrice += Mathf.CeilToInt(skill1CurrentPrice * 0.5f);
+        Debug.Log("New Curent Skill 1 Price: " + skill1CurrentPrice);
 
         UpdateAllUIPrices();
 

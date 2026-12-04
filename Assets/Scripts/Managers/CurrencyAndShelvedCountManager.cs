@@ -32,7 +32,9 @@ public class CurrencyAndShelvedCountManager : MonoBehaviour
 
     public void ChangeSkillPoints(int value)
     {
+        Debug.Log("Currency Manager Before: " + value);
         skillPoints += value;
+        Debug.Log("Currency Manager After: " + value);
         UpdateUI();
     }
 

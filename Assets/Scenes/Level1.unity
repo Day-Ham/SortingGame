@@ -966,19 +966,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 29155827}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 292678186}
-        m_TargetAssemblyTypeName: PlayerUpgrade, Assembly-CSharp
-        m_MethodName: BuyUpgradeJump
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!224 &29155829
 RectTransform:
   m_ObjectHideFlags: 0
@@ -14404,6 +14392,10 @@ PrefabInstance:
       value: CylinderCrate01
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 90f22ae0a8348994c8cc75f82992aae6, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 90f22ae0a8348994c8cc75f82992aae6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -17182,19 +17174,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 540329512}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 292678186}
-        m_TargetAssemblyTypeName: PlayerUpgrade, Assembly-CSharp
-        m_MethodName: BuyUpgradeReach
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &540329512
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18891,19 +18871,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 593219313}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 292678186}
-        m_TargetAssemblyTypeName: PlayerUpgrade, Assembly-CSharp
-        m_MethodName: BuyARobotBuddy
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!224 &593219312
 RectTransform:
   m_ObjectHideFlags: 0
@@ -38437,19 +38405,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1306892329}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 292678185}
-        m_TargetAssemblyTypeName: PlayerSkills, Assembly-CSharp
-        m_MethodName: BuySkill1
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!222 &1306892332
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -42030,7 +41986,7 @@ MonoBehaviour:
   m_LeftClickAction: {fileID: 1611404521791220203, guid: 74cfc5181c326fe4d82ab306150ae392, type: 3}
   m_MiddleClickAction: {fileID: 0}
   m_RightClickAction: {fileID: 0}
-  m_ScrollWheelAction: {fileID: -1847863623220138356, guid: 74cfc5181c326fe4d82ab306150ae392, type: 3}
+  m_ScrollWheelAction: {fileID: 0}
   m_TrackedDevicePositionAction: {fileID: 0}
   m_TrackedDeviceOrientationAction: {fileID: 0}
   m_DeselectOnBackgroundClick: 1
@@ -42458,8 +42414,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.9999998, y: 5.178228, z: 11.457562}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1.2024525, y: 5.178228, z: 11.4575615}
+  m_Center: {x: -0.10122804, y: 0, z: -1.5007581e-13}
 --- !u!1 &1441887949
 GameObject:
   m_ObjectHideFlags: 0
@@ -53336,19 +53292,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1472970099}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 292678186}
-        m_TargetAssemblyTypeName: PlayerUpgrade, Assembly-CSharp
-        m_MethodName: BuyUpgradeCapacity
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &1472970099
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54927,19 +54871,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1518045038}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 292678186}
-        m_TargetAssemblyTypeName: PlayerUpgrade, Assembly-CSharp
-        m_MethodName: BuyUpgradeSprint
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &1518045038
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57215,19 +57147,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1639958821}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 292678185}
-        m_TargetAssemblyTypeName: PlayerSkills, Assembly-CSharp
-        m_MethodName: BuySkill3
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &1639958824
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -65947,19 +65867,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1860272454}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 292678185}
-        m_TargetAssemblyTypeName: PlayerSkills, Assembly-CSharp
-        m_MethodName: BuySkill2
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &1860272454
 MonoBehaviour:
   m_ObjectHideFlags: 0
