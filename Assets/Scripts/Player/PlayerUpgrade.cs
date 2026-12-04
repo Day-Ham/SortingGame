@@ -12,6 +12,7 @@ public class PlayerUpgrade : MonoBehaviour
     [SerializeField] private int upgradeCapacity = 0;
     [SerializeField] private TMP_Text capacityPriceTxt;
     [SerializeField] private Slider upgradeCapacitySlider;
+    [SerializeField] private Button capacityBuyBtn;
 
     [Header("Sprint")]
     [SerializeField] private int sprintInitialPrice;
@@ -20,6 +21,7 @@ public class PlayerUpgrade : MonoBehaviour
     public bool CanSprint => canSprint;
     [SerializeField] private TMP_Text sprintPriceTxt;
     [SerializeField] private Slider upgradeSprintSlider;
+    [SerializeField] private Button sprintBuyBtn;
 
     [Header("Reach")]
     [SerializeField] private int reachInitialPrice;
@@ -27,6 +29,7 @@ public class PlayerUpgrade : MonoBehaviour
     [SerializeField] private int upgradeReach = 0;
     [SerializeField] private TMP_Text reachPriceTxt;
     [SerializeField] private Slider upgradeReachSlider;
+    [SerializeField] private Button reachBuyBtn;
 
     [Header("Jump")]
     [SerializeField] private int jumpInitialPrice;
@@ -34,6 +37,7 @@ public class PlayerUpgrade : MonoBehaviour
     [SerializeField] private int upgradeJump = 0;
     [SerializeField] private TMP_Text jumpPriceTxt;
     [SerializeField] private Slider upgradeJumpSlider;
+    [SerializeField] private Button jumpBuyBtn;
 
     [Header("RobotBuddy")]
     [SerializeField] private int robotBuddyInitialPrice;
@@ -41,6 +45,7 @@ public class PlayerUpgrade : MonoBehaviour
     [SerializeField] private int boughtRobotBuddy = 0;
     [SerializeField] private TMP_Text robotBuddyPriceTxt;
     [SerializeField] private Slider upgradeRobotBuddySlider;
+    [SerializeField] private Button robotBuddyBuyBtn;
 
     [Header("Points")]
     [SerializeField] private int totalPointsSpent;
@@ -76,8 +81,18 @@ public class PlayerUpgrade : MonoBehaviour
         cancelResetButton.onClick.AddListener(CloseResetPrompt);
         closeButton.onClick.AddListener(CloseUpgradesMenu);
 
+        capacityBuyBtn.onClick.AddListener(BuyUpgradeCapacity);
+        sprintBuyBtn.onClick.AddListener(BuyUpgradeSprint);
+        reachBuyBtn.onClick.AddListener(BuyUpgradeReach);
+        jumpBuyBtn.onClick.AddListener(BuyUpgradeJump);
+        robotBuddyBuyBtn.onClick.AddListener(BuyARobotBuddy);
+
         OnLoading();
-        UpdateUIPrices();
+        UpdateUIPrices(capacityCurrentPrice, capacityPriceTxt, capacityBuyBtn);
+        UpdateUIPrices(sprintCurrentPrice, sprintPriceTxt, sprintBuyBtn);
+        UpdateUIPrices(reachCurrentPrice, reachPriceTxt, reachBuyBtn);
+        UpdateUIPrices(jumpCurrentPrice, jumpPriceTxt, jumpBuyBtn);
+        UpdateUIPrices(robotBuddyCurrentPrice, robotBuddyPriceTxt, robotBuddyBuyBtn);
     }
 
     private void Update()
@@ -145,17 +160,24 @@ public class PlayerUpgrade : MonoBehaviour
     #region Buy Upgrade
     public void BuyUpgradeCapacity()
     {
-        if (upgradeCapacity >= 10)
+        if (upgradeCapacity >= 5)
             return;
 
         if (!TryBuyUpgrade(ref capacityCurrentPrice))
             return;
 
-        UpdateUIPrices();
+        UpdateUIPrices(capacityCurrentPrice, capacityPriceTxt, capacityBuyBtn);
 
-        upgradeCapacity += 2;
-
-        playerInteraction.UpgradeCapacity(2);
+        if (upgradeCapacity == 4)
+        {
+            upgradeCapacity += 1;
+            playerInteraction.UpgradeCapacity(1);
+        }
+        else
+        {
+            upgradeCapacity += 2;
+            playerInteraction.UpgradeCapacity(2);
+        }
 
         FillBuySlider(upgradeCapacitySlider, 5);
 
@@ -174,7 +196,7 @@ public class PlayerUpgrade : MonoBehaviour
         if (!TryBuyUpgrade(ref sprintCurrentPrice))
             return;
 
-        UpdateUIPrices();
+        UpdateUIPrices(sprintCurrentPrice, sprintPriceTxt, sprintBuyBtn);
 
         canSprint = true;
         playerMovement.UnlockSprint();
@@ -196,7 +218,7 @@ public class PlayerUpgrade : MonoBehaviour
         if (!TryBuyUpgrade(ref reachCurrentPrice))
             return;
 
-        UpdateUIPrices();
+        UpdateUIPrices(reachCurrentPrice, reachPriceTxt, reachBuyBtn);
 
         upgradeReach += 2;
 
@@ -219,7 +241,7 @@ public class PlayerUpgrade : MonoBehaviour
         if (!TryBuyUpgrade(ref jumpCurrentPrice))
             return;
 
-        UpdateUIPrices();
+        UpdateUIPrices(jumpCurrentPrice, jumpPriceTxt, jumpBuyBtn);
 
         upgradeJump++;
 
@@ -236,11 +258,11 @@ public class PlayerUpgrade : MonoBehaviour
 
     public void BuyARobotBuddy()
     {
-        if(boughtRobotBuddy >= 3) return;
+        if(boughtRobotBuddy >= 1) return;
 
         if (!TryBuyUpgrade(ref robotBuddyCurrentPrice)) return;
 
-        UpdateUIPrices();
+        UpdateUIPrices(robotBuddyCurrentPrice, robotBuddyPriceTxt, robotBuddyBuyBtn);
 
         boughtRobotBuddy++;
        
@@ -258,14 +280,22 @@ public class PlayerUpgrade : MonoBehaviour
             SaveManager.instance.SaveGame();
     }
 
-    private void UpdateUIPrices()
+    private void UpdateUIPrices(int currentPrice, TMP_Text text, Button btn)
     {
-        capacityPriceTxt.text = capacityCurrentPrice.ToString("F0");
-        sprintPriceTxt.text = sprintCurrentPrice.ToString("F0");
-        reachPriceTxt.text = reachCurrentPrice.ToString("F0");
-        jumpPriceTxt.text = jumpCurrentPrice.ToString("F0");
-        robotBuddyPriceTxt.text = robotBuddyCurrentPrice.ToString("F0");
+        capacityPriceTxt.text = currentPrice.ToString("F0");
+        
+        if (currencyAndShelvedManager.upgradePoints < currentPrice)
+        {
+            text.color = Color.darkRed;
+            btn.interactable = false;
+        }
+        else
+        {
+            text.color = Color.white;
+            btn.interactable = true;
+        }
     }
+
     #endregion
 
     public void OnLoading()
@@ -306,7 +336,11 @@ public class PlayerUpgrade : MonoBehaviour
                 SteamManager.instance.UpgradePurchased(5, boughtRobotBuddy, 3);
         }
 
-        UpdateUIPrices();
+        UpdateUIPrices(capacityCurrentPrice, capacityPriceTxt, capacityBuyBtn);
+        UpdateUIPrices(sprintCurrentPrice, sprintPriceTxt, sprintBuyBtn);
+        UpdateUIPrices(reachCurrentPrice, reachPriceTxt, reachBuyBtn);
+        UpdateUIPrices(jumpCurrentPrice, jumpPriceTxt, jumpBuyBtn);
+        UpdateUIPrices(robotBuddyCurrentPrice, robotBuddyPriceTxt, robotBuddyBuyBtn);
     }
 
     #region Menu and Prompt Handling
@@ -315,6 +349,11 @@ public class PlayerUpgrade : MonoBehaviour
         if (GameUIManager.instance != null)
         {
             GameUIManager.instance.SetAsCurrentOpenMenu(upgradesMenu);
+            UpdateUIPrices(capacityCurrentPrice, capacityPriceTxt, capacityBuyBtn);
+            UpdateUIPrices(sprintCurrentPrice, sprintPriceTxt, sprintBuyBtn);
+            UpdateUIPrices(reachCurrentPrice, reachPriceTxt, reachBuyBtn);
+            UpdateUIPrices(jumpCurrentPrice, jumpPriceTxt, jumpBuyBtn);
+            UpdateUIPrices(robotBuddyCurrentPrice, robotBuddyPriceTxt, robotBuddyBuyBtn);
         }
     }
 
@@ -376,7 +415,11 @@ public class PlayerUpgrade : MonoBehaviour
         currencyAndShelvedManager.ChangeUpgradePoints(totalPointsSpent);
         totalPointsSpent = 0;
 
-        UpdateUIPrices();
+        UpdateUIPrices(capacityCurrentPrice, capacityPriceTxt, capacityBuyBtn);
+        UpdateUIPrices(sprintCurrentPrice, sprintPriceTxt, sprintBuyBtn);
+        UpdateUIPrices(reachCurrentPrice, reachPriceTxt, reachBuyBtn);
+        UpdateUIPrices(jumpCurrentPrice, jumpPriceTxt, jumpBuyBtn);
+        UpdateUIPrices(robotBuddyCurrentPrice, robotBuddyPriceTxt, robotBuddyBuyBtn);
         CloseResetPrompt();
     }
 
