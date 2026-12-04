@@ -13,20 +13,21 @@ public class CurrencyAndShelvedCountManager : MonoBehaviour
 
     [Header("Shelved Count")]
     [SerializeField] private TMP_Text shelvedItemText;
-    private int shelvedItemCount;
+    [SerializeField] private int shelvedItemCount;
     [SerializeField] private TMP_Text maxItemText;
     [SerializeField] private int maxItemCount;
 
     [Header("Demo")]
     [SerializeField] private bool isDemo;
-    [SerializeField] private GameObject fireworks;
     [SerializeField] private CanvasGroup winUI;
-
+    [SerializeField] private GameObject robotBuddyIcon;
+    [SerializeField] private Vector3 robotBuddyIconInitial;
 
     private void Start()
     {
         UpdateUI();
         maxItemText.text = maxItemCount.ToString("F0");
+        robotBuddyIconInitial = robotBuddyIcon.transform.localPosition;
     }
 
     public void ChangeSkillPoints(int value)
@@ -59,9 +60,15 @@ public class CurrencyAndShelvedCountManager : MonoBehaviour
 
             if (isDemo)
             {
-                fireworks.SetActive(true);
+                winUI.gameObject.SetActive(true);
+
+                Sequence robotBuddySequence = DOTween.Sequence();
+                robotBuddySequence.Append(robotBuddyIcon.transform.DOMoveY(robotBuddyIcon.transform.position.y + 30f, 0.7f)
+                    .SetEase(Ease.InOutSine)
+                    .SetLoops(-1, LoopType.Yoyo));
 
                 Sequence playSequence = DOTween.Sequence();
+                playSequence.SetUpdate(true);
 
                 playSequence.Append(winUI.DOFade(1f, 1f).SetEase(Ease.Linear));
                 playSequence.AppendInterval(10f);
@@ -69,8 +76,14 @@ public class CurrencyAndShelvedCountManager : MonoBehaviour
 
                 playSequence.OnComplete(() =>
                 {
-                    fireworks.SetActive(false);
+                    winUI.gameObject.SetActive(false);
+
+                    robotBuddyIcon.transform.DOKill();
+                    robotBuddyIcon.transform.localPosition = robotBuddyIconInitial;
+                    playSequence.SetUpdate(false);
                 });
+
+                
             }
         }
     }
