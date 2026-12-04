@@ -21,7 +21,7 @@ public class CurrencyAndShelvedCountManager : MonoBehaviour
     [SerializeField] private bool isDemo;
     [SerializeField] private CanvasGroup winUI;
     [SerializeField] private GameObject robotBuddyIcon;
-    [SerializeField] private Vector3 robotBuddyIconInitial;
+    private Vector3 robotBuddyIconInitial;
 
     private void Start()
     {
