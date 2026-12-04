@@ -185,8 +185,13 @@ MonoBehaviour:
   completeColor: {r: 0.6156863, g: 0.8352942, b: 0.50980395, a: 1}
   moveSpeed: 30
   isPlacingItem: 0
+  percentage: 0.25
   isAssignedToBuddy: 0
   robotList: []
+  scrambleDuration: 1.5
+  scrambleInterval: 0.05
+  maxDisplayCharacters: 40
+  scrambleCharacterCount: 25
 --- !u!1 &1426906992655946967
 GameObject:
   m_ObjectHideFlags: 0
@@ -269,8 +274,13 @@ MonoBehaviour:
   completeColor: {r: 0.6156863, g: 0.8352942, b: 0.50980395, a: 1}
   moveSpeed: 30
   isPlacingItem: 0
+  percentage: 0.25
   isAssignedToBuddy: 0
   robotList: []
+  scrambleDuration: 1.5
+  scrambleInterval: 0.05
+  maxDisplayCharacters: 40
+  scrambleCharacterCount: 25
 --- !u!1 &1715886997784749638
 GameObject:
   m_ObjectHideFlags: 0
@@ -353,8 +363,13 @@ MonoBehaviour:
   completeColor: {r: 0.6156863, g: 0.8352942, b: 0.50980395, a: 1}
   moveSpeed: 30
   isPlacingItem: 0
+  percentage: 0.25
   isAssignedToBuddy: 0
   robotList: []
+  scrambleDuration: 1.5
+  scrambleInterval: 0.05
+  maxDisplayCharacters: 40
+  scrambleCharacterCount: 25
 --- !u!1 &2126855125584353870
 GameObject:
   m_ObjectHideFlags: 0
@@ -574,8 +589,13 @@ MonoBehaviour:
   completeColor: {r: 0.6156863, g: 0.8352942, b: 0.50980395, a: 1}
   moveSpeed: 30
   isPlacingItem: 0
+  percentage: 0.25
   isAssignedToBuddy: 0
   robotList: []
+  scrambleDuration: 1.5
+  scrambleInterval: 0.05
+  maxDisplayCharacters: 40
+  scrambleCharacterCount: 25
 --- !u!1 &3711683851170984037
 GameObject:
   m_ObjectHideFlags: 0
@@ -1001,8 +1021,13 @@ MonoBehaviour:
   completeColor: {r: 0.6156863, g: 0.8352942, b: 0.50980395, a: 1}
   moveSpeed: 30
   isPlacingItem: 0
+  percentage: 0.25
   isAssignedToBuddy: 0
   robotList: []
+  scrambleDuration: 1.5
+  scrambleInterval: 0.05
+  maxDisplayCharacters: 40
+  scrambleCharacterCount: 25
 --- !u!1 &5932613449528419690
 GameObject:
   m_ObjectHideFlags: 0
@@ -1864,8 +1889,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.131974, y: 0.83736694, z: 1.0911235}
-  m_Center: {x: -0.0489813, y: -0.09389752, z: -0.07195438}
+  m_Size: {x: 2.1381066, y: 0.83736694, z: 1.0911235}
+  m_Center: {x: -0.064314544, y: -0.09389754, z: -0.07195437}
 --- !u!114 &6242829482931532427
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1892,8 +1917,13 @@ MonoBehaviour:
   completeColor: {r: 0.6156863, g: 0.8352942, b: 0.50980395, a: 1}
   moveSpeed: 30
   isPlacingItem: 0
+  percentage: 0.25
   isAssignedToBuddy: 0
   robotList: []
+  scrambleDuration: 1.5
+  scrambleInterval: 0.05
+  maxDisplayCharacters: 40
+  scrambleCharacterCount: 25
 --- !u!1 &8999261346034035937
 GameObject:
   m_ObjectHideFlags: 0

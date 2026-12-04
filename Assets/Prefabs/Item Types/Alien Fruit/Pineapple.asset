@@ -15,12 +15,12 @@ MonoBehaviour:
   displayName: Pineapple
   description: 
   type: 2
-  preferredOrientation: {x: 0, y: 0, z: 0}
-  useRandomRotation: 0
-  randomRotationOffset: {x: 0, y: 0, z: 0}
+  preferredOrientation: {x: -15, y: 0, z: 0}
+  useRandomRotation: 1
+  randomRotationOffset: {x: 0, y: 15, z: 15}
   rows: 3
   columns: 4
-  spacing: {x: 0.3, y: 0.1, z: 0.3}
+  spacing: {x: 0.5, y: 0.1, z: 0.3}
   isWindowed: 1
   pickUpSFX: {fileID: 0}
   putDownSFX: {fileID: 0}
