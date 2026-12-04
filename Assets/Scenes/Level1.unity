@@ -9655,6 +9655,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 3913449272126425270}
     - target: {fileID: 5305841322806996349, guid: a2dec38d25e677a498b00ff4ae8fd6d9, type: 3}
+      propertyPath: jumpBuyBtn
+      value: 
+      objectReference: {fileID: 29155828}
+    - target: {fileID: 5305841322806996349, guid: a2dec38d25e677a498b00ff4ae8fd6d9, type: 3}
       propertyPath: skillsMenu
       value: 
       objectReference: {fileID: 0}
@@ -9757,7 +9761,7 @@ PrefabInstance:
     - target: {fileID: 5305841322806996349, guid: a2dec38d25e677a498b00ff4ae8fd6d9, type: 3}
       propertyPath: robotBuddyBuyBtn
       value: 
-      objectReference: {fileID: 29155828}
+      objectReference: {fileID: 593219311}
     - target: {fileID: 5305841322806996349, guid: a2dec38d25e677a498b00ff4ae8fd6d9, type: 3}
       propertyPath: buyFullGamePrompt
       value: 
@@ -21446,6 +21450,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 724767513}
     m_Modifications:
+    - target: {fileID: 305548898226319277, guid: 07a70c2ff0fcd984586383dd1e4c031a, type: 3}
+      propertyPath: itemType
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 995458276300938750, guid: 07a70c2ff0fcd984586383dd1e4c031a, type: 3}
+      propertyPath: itemType
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 1085301403004340900, guid: 07a70c2ff0fcd984586383dd1e4c031a, type: 3}
       propertyPath: 'localRefs._Keys.Array.data[92]'
       value: 
@@ -21483,6 +21495,10 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 2325237548899810292, guid: 07a70c2ff0fcd984586383dd1e4c031a, type: 3}
+      propertyPath: itemType
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2360736799894993082, guid: 07a70c2ff0fcd984586383dd1e4c031a, type: 3}
       propertyPath: itemType
       value: 5
       objectReference: {fileID: 0}
@@ -21546,6 +21562,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4597406223987215387, guid: 07a70c2ff0fcd984586383dd1e4c031a, type: 3}
+      propertyPath: itemType
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 4792928247264641094, guid: 07a70c2ff0fcd984586383dd1e4c031a, type: 3}
       propertyPath: m_Name
       value: Components
@@ -21575,6 +21595,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6387120270607544056, guid: 07a70c2ff0fcd984586383dd1e4c031a, type: 3}
+      propertyPath: itemType
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8582951031217790222, guid: 07a70c2ff0fcd984586383dd1e4c031a, type: 3}
       propertyPath: itemType
       value: 5
       objectReference: {fileID: 0}
@@ -42355,6 +42379,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 724767513}
     m_Modifications:
+    - target: {fileID: 305548898226319277, guid: 07a70c2ff0fcd984586383dd1e4c031a, type: 3}
+      propertyPath: itemType
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 995458276300938750, guid: 07a70c2ff0fcd984586383dd1e4c031a, type: 3}
+      propertyPath: itemType
+      value: 11
+      objectReference: {fileID: 0}
     - target: {fileID: 1085301403004340900, guid: 07a70c2ff0fcd984586383dd1e4c031a, type: 3}
       propertyPath: 'localRefs._Keys.Array.data[92]'
       value: 
@@ -42392,6 +42424,10 @@ PrefabInstance:
       value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 2325237548899810292, guid: 07a70c2ff0fcd984586383dd1e4c031a, type: 3}
+      propertyPath: itemType
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 2360736799894993082, guid: 07a70c2ff0fcd984586383dd1e4c031a, type: 3}
       propertyPath: itemType
       value: 11
       objectReference: {fileID: 0}
@@ -42455,6 +42491,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4597406223987215387, guid: 07a70c2ff0fcd984586383dd1e4c031a, type: 3}
+      propertyPath: itemType
+      value: 11
+      objectReference: {fileID: 0}
     - target: {fileID: 4792928247264641094, guid: 07a70c2ff0fcd984586383dd1e4c031a, type: 3}
       propertyPath: m_Name
       value: Gadgets
@@ -42484,6 +42524,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6387120270607544056, guid: 07a70c2ff0fcd984586383dd1e4c031a, type: 3}
+      propertyPath: itemType
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 8582951031217790222, guid: 07a70c2ff0fcd984586383dd1e4c031a, type: 3}
       propertyPath: itemType
       value: 11
       objectReference: {fileID: 0}
