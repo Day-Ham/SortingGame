@@ -15,11 +15,12 @@ MonoBehaviour:
   displayName: Jagoite
   description: 
   type: 0
-  preferredOrientation: {x: 0, y: -45, z: 0}
+  preferredOrientation: {x: 0, y: -90, z: 0}
   useRandomRotation: 0
-  randomRotationOffset: {x: 0, y: 0, z: 0}
+  randomRotationOffset: {x: 0, y: 45, z: 0}
   rows: 3
   columns: 4
-  spacing: {x: 0.5, y: 0.5, z: 0.3}
+  spacing: {x: 0.4, y: 0.5, z: 0.3}
+  isWindowed: 1
   pickUpSFX: {fileID: 0}
   putDownSFX: {fileID: 0}
