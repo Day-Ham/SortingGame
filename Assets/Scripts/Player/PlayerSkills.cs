@@ -27,6 +27,7 @@ public class PlayerSkills : MonoBehaviour
     [SerializeField] private TMP_Text skill1PriceText;
     [SerializeField] private Slider skill1BuySlider;
     [SerializeField] private Button skill1BuyBtn;
+    [SerializeField] private ParticleSystem highlightParticles;
 
     [Header("Skill 2")]
     [SerializeField] private float skill2Cooldown = 20f;
@@ -241,6 +242,12 @@ public class PlayerSkills : MonoBehaviour
 
         ClearHighlights();
 
+        if (highlightParticles != null)
+        {
+            highlightParticles.Clear();
+            highlightParticles.Play();
+        }
+
         Item[] allItems = FindObjectsByType<Item>();
 
         foreach (Item item in allItems)
@@ -280,6 +287,9 @@ public class PlayerSkills : MonoBehaviour
     {
         if (layer == -1)
             return;
+
+        if (highlightedObjects.Count == 0 && AudioManager.Instance != null)
+            AudioManager.Instance.Play("Sonar");
 
         SetHighlightLayer(obj, layer);
 
