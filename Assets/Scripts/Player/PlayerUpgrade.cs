@@ -60,6 +60,9 @@ public class PlayerUpgrade : MonoBehaviour
     public GameObject upgradesMenu;
     [SerializeField] private Button closeButton;
 
+    [Header("Demo")]
+    [SerializeField] private GameObject buyFullGamePrompt;
+
     //Upgrade References
     private PlayerMovement playerMovement;
     private PlayerInteraction playerInteraction;
@@ -157,7 +160,10 @@ public class PlayerUpgrade : MonoBehaviour
     public void BuyUpgradeCapacity()
     {
         if (upgradeCapacity >= 5)
+        {
+            buyFullGamePrompt.SetActive(true);
             return;
+        }
 
         if (!TryBuyUpgrade(ref capacityCurrentPrice))
             return;
@@ -254,8 +260,11 @@ public class PlayerUpgrade : MonoBehaviour
 
     public void BuyARobotBuddy()
     {
-        if(boughtRobotBuddy >= 1) return;
-
+        if (boughtRobotBuddy >= 1)
+        {
+            buyFullGamePrompt.SetActive(true);
+            return;
+        }
         if (!TryBuyUpgrade(ref robotBuddyCurrentPrice)) return;
 
         UpdateAllUIPrices();
