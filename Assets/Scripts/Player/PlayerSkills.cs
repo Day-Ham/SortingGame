@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
+using Unity.Burst.Intrinsics;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -11,7 +13,7 @@ public class PlayerSkills : MonoBehaviour
     [Header("Skill 1")]
     [SerializeField] private float highlightDuration = 10;
     private float highlightTimer;
-    [SerializeField] private float skill1Cooldown = 20f;
+    [SerializeField] private float skill1Cooldown = 100f;
     private float skill1CooldownTimer;
     [SerializeField] private int skill1Level;
     [SerializeField] private int skill1InitialPrice;
@@ -23,6 +25,8 @@ public class PlayerSkills : MonoBehaviour
     private List<GameObject> highlightedObjects = new List<GameObject>();
     private Dictionary<GameObject, int> originalLayers = new Dictionary<GameObject, int>();
     [SerializeField] private GameObject skill1Icon;
+    [SerializeField] private TMP_Text skill1DescriptionText;
+    [SerializeField] private TMP_Text skill1CooldownText;
     [SerializeField] private Slider skill1CooldownSlider;
     [SerializeField] private TMP_Text skill1PriceText;
     [SerializeField] private Slider skill1BuySlider;
@@ -30,24 +34,26 @@ public class PlayerSkills : MonoBehaviour
     [SerializeField] private ParticleSystem highlightParticles;
 
     [Header("Skill 2")]
-    [SerializeField] private float skill2Cooldown = 20f;
+    [SerializeField] private float skill2Cooldown = 110f;
     private float skill2CooldownTimer;
     [SerializeField] private int skill2Level;
     [SerializeField] private int skill2InitialPrice;
     [SerializeField] private int skill2CurrentPrice;
     [SerializeField] private GameObject skill2Icon;
+    [SerializeField] private TMP_Text skill2CooldownText;
     [SerializeField] private Slider skill2CooldownSlider;
     [SerializeField] private TMP_Text skill2PriceText;
     [SerializeField] private Slider skill2BuySlider;
     [SerializeField] private Button skill2BuyBtn;
 
     [Header("Skill 3")]
-    [SerializeField] private float skill3Cooldown = 30f;
+    [SerializeField] private float skill3Cooldown = 120f;
     private float skill3CooldownTimer;
     [SerializeField] private int skill3Level;
     [SerializeField] private int skill3InitialPrice;
     [SerializeField] private int skill3CurrentPrice;
     [SerializeField] private GameObject skill3Icon;
+    [SerializeField] private TMP_Text skill3CooldownText;
     [SerializeField] private Slider skill3CooldownSlider;
     [SerializeField] private TMP_Text skill3PriceText;
     [SerializeField] private Slider skill3BuySlider;
@@ -75,9 +81,6 @@ public class PlayerSkills : MonoBehaviour
     private PlayerInteraction playerInteraction;
     private CurrencyAndShelvedCountManager currencyAndShelvedManager;
 
-    [Header("Demo")]
-    [SerializeField] private GameObject buyFullGamePrompt;
-
     private void Awake()
     {
         highlightLayer = LayerMask.NameToLayer(highlightLayerName);
@@ -103,7 +106,7 @@ public class PlayerSkills : MonoBehaviour
         skill3CooldownSlider.value = 1f;
 
         OnLoading();
-        UpdateAllUIPrices();
+        UpdateAllUI();
 
         isSecondarySelected = false;
     }
@@ -355,19 +358,12 @@ public class PlayerSkills : MonoBehaviour
 
     public void BuySkill1()
     {
-        if (skill1Level >= 5)
-        {
-            buyFullGamePrompt.SetActive(true);
-            return;
-        }
-
+        if (skill1Level >= 5) return;
 
         if (currencyAndShelvedManager.skillPoints < skill1CurrentPrice)
             return;
 
-        Debug.Log("Curent Skill 1 Price Before: " + skill1CurrentPrice);
         currencyAndShelvedManager.ChangeSkillPoints(-skill1CurrentPrice);
-        Debug.Log("Curent Skill 1 Price After: " + skill1CurrentPrice);
 
         totalPointsSpent += skill1CurrentPrice;
 
@@ -379,14 +375,14 @@ public class PlayerSkills : MonoBehaviour
         }
         else
         {
-            skill1Cooldown -= 2f;
-            highlightDuration += 2f;
+            skill1Cooldown -= 20f;
+            highlightDuration += 5f;
         }
 
         skill1CurrentPrice += Mathf.CeilToInt(skill1CurrentPrice * 0.5f);
         Debug.Log("New Curent Skill 1 Price: " + skill1CurrentPrice);
 
-        UpdateAllUIPrices();
+        UpdateAllUI();
 
         FillBuySlider(skill1BuySlider, 5);
 
@@ -478,11 +474,7 @@ public class PlayerSkills : MonoBehaviour
 
     public void BuySkill2()
     {
-        if (skill2Level >= 5)
-        {
-            buyFullGamePrompt.SetActive(true);
-            return;
-        }
+        if (skill2Level >= 5) return;
 
         if (currencyAndShelvedManager.skillPoints < skill2CurrentPrice)
             return;
@@ -495,15 +487,17 @@ public class PlayerSkills : MonoBehaviour
         if (skill2Level == 1)
         {
             skill2Icon.SetActive(true);
+            skill1CooldownText.text = $"Cooldown: {skill1Cooldown}s";
         }
         else
         {
-            skill2Cooldown -= 2f;
+            skill2Cooldown = Mathf.RoundToInt(skill2Cooldown - 16.25f);
+            skill1CooldownText.text = $"Cooldown: {skill1Cooldown}s";
         }
 
         skill2CurrentPrice += Mathf.CeilToInt(skill2CurrentPrice * 0.5f);
 
-        UpdateAllUIPrices();
+        UpdateAllUI();
 
         FillBuySlider(skill2BuySlider, 5);
 
@@ -589,11 +583,7 @@ public class PlayerSkills : MonoBehaviour
 
     public void BuySkill3()
     {
-        if (skill3Level >= 5)
-        {
-            buyFullGamePrompt.SetActive(true);
-            return;
-        }
+        if (skill3Level >= 5) return;
 
         if (currencyAndShelvedManager.skillPoints < skill3CurrentPrice)
             return;
@@ -606,15 +596,17 @@ public class PlayerSkills : MonoBehaviour
         if (skill3Level == 1)
         {
             skill3Icon.SetActive(true);
+            skill3CooldownText.text = $"Cooldown: {skill3Cooldown}s";
         }
         else
         {
-            skill3Cooldown -= 2f;
+            skill3Cooldown -= 20f;
+            skill3CooldownText.text = $"Cooldown: {skill3Cooldown}s";
         }
 
         skill3CurrentPrice += Mathf.CeilToInt(skill3CurrentPrice * 0.5f);
 
-        UpdateAllUIPrices();
+        UpdateAllUI();
 
         FillBuySlider(skill3BuySlider, 5);
 
@@ -641,11 +633,16 @@ public class PlayerSkills : MonoBehaviour
         }
     }
 
-    private void UpdateAllUIPrices()
+    private void UpdateAllUI()
     {
         UpdateUIPrices(skill1CurrentPrice, skill1PriceText, skill1BuyBtn);
         UpdateUIPrices(skill2CurrentPrice, skill2PriceText, skill2BuyBtn);
         UpdateUIPrices(skill3CurrentPrice, skill3PriceText, skill3BuyBtn);
+
+        skill1DescriptionText.text = $"Highlights all items that are of the same type as the currently held item for {highlightDuration}s";
+        skill1CooldownText.text = $"Cooldown: {skill1Cooldown}s";
+        skill2CooldownText.text = $"Cooldown: {skill2Cooldown}s";
+        skill3CooldownText.text = $"Cooldown: {skill3Cooldown}s";
     }
 
     #region Menu and Prompt Handling
@@ -654,7 +651,7 @@ public class PlayerSkills : MonoBehaviour
         if (GameUIManager.instance != null)
         {
             GameUIManager.instance.SetAsCurrentOpenMenu(skillsMenu);
-            UpdateAllUIPrices();
+            UpdateAllUI();
         }
     }
 
@@ -722,7 +719,7 @@ public class PlayerSkills : MonoBehaviour
                 SteamManager.instance.SkillPurchased(3, skill3Level, 5);
         }
 
-        UpdateAllUIPrices();
+        UpdateAllUI();
     }
 
     public void UpdateCooldownSlider(Slider slider, float cooldownTime, float cooldownTimer)
@@ -761,7 +758,7 @@ public class PlayerSkills : MonoBehaviour
         currencyAndShelvedManager.ChangeSkillPoints(totalPointsSpent);
         totalPointsSpent = 0;
 
-        UpdateAllUIPrices();
+        UpdateAllUI();
         CloseResetPrompt();
     }
 
