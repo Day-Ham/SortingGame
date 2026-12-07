@@ -2560,6 +2560,37 @@ Transform:
   - {fileID: 2174637397969621097}
   m_Father: {fileID: 1502565653597778672}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6183171858790689878
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2360265441147986920}
+  m_Layer: 6
+  m_Name: Tracer Tractor Beam
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2360265441147986920
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6183171858790689878}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1502565653597778672}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7123355942709442893
 GameObject:
   m_ObjectHideFlags: 0
@@ -2602,6 +2633,7 @@ Transform:
   m_Children:
   - {fileID: 4412651794873332588}
   - {fileID: 8659066623365634322}
+  - {fileID: 2360265441147986920}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &8752187425047268645
@@ -2833,6 +2865,8 @@ MonoBehaviour:
   cancelResetButton: {fileID: 0}
   upgradesMenu: {fileID: 0}
   closeButton: {fileID: 0}
+  isSecondarySelected: 0
+  buyFullGamePrompt: {fileID: 0}
 --- !u!114 &7123180922432389386
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2867,6 +2901,13 @@ MonoBehaviour:
   skill2PriceText: {fileID: 0}
   skill2BuySlider: {fileID: 0}
   skill2BuyBtn: {fileID: 0}
+  floatHeight: 0.5
+  floatDuration: 0.35
+  hoverDuration: 0.15
+  effectPrefab: {fileID: 6183171858790689878}
+  effectTravelDuration: 0.35
+  effectStartHeight: 1
+  effectDestroyDelay: 0.25
   skill3Cooldown: 30
   skill3Level: 0
   skill3InitialPrice: 5
@@ -2883,7 +2924,9 @@ MonoBehaviour:
   cancelResetButton: {fileID: 0}
   skillsMenu: {fileID: 0}
   closeButton: {fileID: 0}
+  isSecondarySelected: 0
   skillUsed: 0
+  buyFullGamePrompt: {fileID: 0}
 --- !u!114 &2761665255294648470
 MonoBehaviour:
   m_ObjectHideFlags: 0
