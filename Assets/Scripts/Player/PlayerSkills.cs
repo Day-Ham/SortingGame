@@ -118,7 +118,7 @@ public class PlayerSkills : MonoBehaviour
                 OpenResetPrompt();
         }
 
-        if (UserInput.instance.EscapeInput && !isSecondarySelected)
+        if (UserInput.instance.EscapeInput)
         {
             if (isSecondarySelected)
             {
