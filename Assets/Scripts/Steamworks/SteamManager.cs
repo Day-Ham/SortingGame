@@ -32,7 +32,7 @@ public enum eAchievement
 public class SteamManager : MonoBehaviour
 {
     public static SteamManager instance;
-    private uint appID = 00000;
+    private uint appID = 5812200;
     private int totalNumberOfAchievements = 23;
     private bool connectedToSteam = false;
 
