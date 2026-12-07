@@ -170,7 +170,7 @@ public class PlayerUpgrade : MonoBehaviour
     #region Buy Upgrade
     public void BuyUpgradeCapacity()
     {
-        if (upgradeCapacity >= 5)
+        if (upgradeCapacity >= 10)
         {
             buyFullGamePrompt.SetActive(true);
             return;
@@ -181,16 +181,8 @@ public class PlayerUpgrade : MonoBehaviour
 
         UpdateAllUIPrices();
 
-        if (upgradeCapacity == 4)
-        {
-            upgradeCapacity += 1;
-            playerInteraction.UpgradeCapacity(1);
-        }
-        else
-        {
-            upgradeCapacity += 2;
-            playerInteraction.UpgradeCapacity(2);
-        }
+        upgradeCapacity += 2;
+        playerInteraction.UpgradeCapacity(2);
 
         FillBuySlider(upgradeCapacitySlider, 5);
 
@@ -271,7 +263,7 @@ public class PlayerUpgrade : MonoBehaviour
 
     public void BuyARobotBuddy()
     {
-        if (boughtRobotBuddy >= 1)
+        if (boughtRobotBuddy >= 3)
         {
             buyFullGamePrompt.SetActive(true);
             return;

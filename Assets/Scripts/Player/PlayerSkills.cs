@@ -355,7 +355,7 @@ public class PlayerSkills : MonoBehaviour
 
     public void BuySkill1()
     {
-        if (skill1Level >= 2)
+        if (skill1Level >= 5)
         {
             buyFullGamePrompt.SetActive(true);
             return;
@@ -478,7 +478,7 @@ public class PlayerSkills : MonoBehaviour
 
     public void BuySkill2()
     {
-        if (skill2Level >= 2)
+        if (skill2Level >= 5)
         {
             buyFullGamePrompt.SetActive(true);
             return;
@@ -589,7 +589,7 @@ public class PlayerSkills : MonoBehaviour
 
     public void BuySkill3()
     {
-        if (skill3Level >= 2)
+        if (skill3Level >= 5)
         {
             buyFullGamePrompt.SetActive(true);
             return;
