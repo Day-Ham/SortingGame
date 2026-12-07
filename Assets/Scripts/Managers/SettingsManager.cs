@@ -199,6 +199,7 @@ public class SettingsManager : MonoBehaviour
         if (GameUIManager.instance != null)
         {
             GameUIManager.instance.isSettingsMenu = true;
+            EventSystem.current.SetSelectedGameObject(null);
             GameUIManager.instance.SetAsCurrentOpenMenu(settingsMenu);
 
             if (pauseMenuSetUI != null)

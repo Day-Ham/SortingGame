@@ -59,6 +59,7 @@ public class PlayerUpgrade : MonoBehaviour
     [Header("Other UI Elements")]
     public GameObject upgradesMenu;
     [SerializeField] private Button closeButton;
+    public bool isSecondarySelected;
 
     [Header("Demo")]
     [SerializeField] private GameObject buyFullGamePrompt;
@@ -92,6 +93,8 @@ public class PlayerUpgrade : MonoBehaviour
 
         OnLoading();
         UpdateAllUIPrices();
+
+        isSecondarySelected = false;
     }
 
     private void Update()
@@ -106,6 +109,14 @@ public class PlayerUpgrade : MonoBehaviour
 
         if (UserInput.instance.EscapeInput)
         {
+            if (isSecondarySelected)
+            {
+                SetsUIElementToSelectOnInteraction setUI = upgradesMenu.GetComponent<SetsUIElementToSelectOnInteraction>();
+                if (setUI == null) return;
+                setUI.ReturnToParent();
+                return;
+            }
+
             if (resetPrompt.activeInHierarchy)
             {
                 CloseResetPrompt();
@@ -117,7 +128,7 @@ public class PlayerUpgrade : MonoBehaviour
             }
         }
 
-        if (UserInput.instance.UpgradeInput && !PauseManager.instance.isPaused)
+        if (UserInput.instance.UpgradeInput && !PauseManager.instance.isPaused && !isSecondarySelected)
         {
             if (!upgradesMenu.activeInHierarchy)
             {

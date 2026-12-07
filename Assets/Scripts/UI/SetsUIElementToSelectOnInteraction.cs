@@ -16,6 +16,8 @@ public class SetsUIElementToSelectOnInteraction : MonoBehaviour
     private InputDeviceDetector.InputMode mode;
     private UserInput userInput;
     private TitleScreenManager titleManager;
+    private PlayerSkills playerSkills;
+    private PlayerUpgrade playerUpgrade;
 
     private GameObject hoveredElement;
     private GameObject currentSelected;
@@ -26,6 +28,8 @@ public class SetsUIElementToSelectOnInteraction : MonoBehaviour
     private void Awake()
     {
         eventSystem = FindAnyObjectByType<EventSystem>();
+        playerSkills = FindAnyObjectByType<PlayerSkills>();
+        playerUpgrade = FindAnyObjectByType<PlayerUpgrade>();
 
         normalSprites.Clear();
         StoreNormalSprites();
@@ -51,6 +55,16 @@ public class SetsUIElementToSelectOnInteraction : MonoBehaviour
         if (SettingsManager.Instance != null)
         {
             SettingsManager.Instance.isSecondarySelected = isSecondarySelected;
+        }
+
+        if (playerUpgrade != null)
+        {
+            playerUpgrade.isSecondarySelected = isSecondarySelected;
+        }
+
+        if (playerSkills != null)
+        {
+            playerSkills.isSecondarySelected = isSecondarySelected;
         }
 
         if (titleManager != null)
@@ -92,7 +106,7 @@ public class SetsUIElementToSelectOnInteraction : MonoBehaviour
                 SelectSecondaryElement();
             }
 
-            if (userInput.EscapeInput && isSecondarySelected)
+            if (userInput.EscapeInput && isSecondarySelected && SettingsManager.Instance.settingsMenu.activeInHierarchy)
             {
                 ReturnToParent();
             }
@@ -230,9 +244,19 @@ public class SetsUIElementToSelectOnInteraction : MonoBehaviour
 
         isSecondarySelected = true;
 
-        if (SettingsManager.Instance != null)
+        if (SettingsManager.Instance != null && SettingsManager.Instance.settingsMenu.activeInHierarchy)
         {
             SettingsManager.Instance.isSecondarySelected = isSecondarySelected;
+        }
+
+        if (playerSkills != null && playerSkills.skillsMenu.activeInHierarchy)
+        {
+            playerSkills.isSecondarySelected = isSecondarySelected;
+        }
+
+        if (playerUpgrade != null && playerUpgrade.upgradesMenu.activeInHierarchy)
+        {
+            playerUpgrade.isSecondarySelected = isSecondarySelected;
         }
 
         if (titleManager != null)
@@ -263,9 +287,19 @@ public class SetsUIElementToSelectOnInteraction : MonoBehaviour
 
         isSecondarySelected = false;
 
-        if (SettingsManager.Instance != null)
+        if (SettingsManager.Instance != null && SettingsManager.Instance.settingsMenu.activeInHierarchy)
         {
             SettingsManager.Instance.isSecondarySelected = isSecondarySelected;
+        }
+
+        if (playerSkills != null && playerSkills.skillsMenu.activeInHierarchy)
+        {
+            playerSkills.isSecondarySelected = isSecondarySelected;
+        }
+
+        if (playerUpgrade != null && playerUpgrade.upgradesMenu.activeInHierarchy)
+        {
+            playerUpgrade.isSecondarySelected = isSecondarySelected;
         }
 
         if (titleManager != null)
