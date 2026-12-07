@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -40,6 +41,34 @@ public class PlayerSkills : MonoBehaviour
     [SerializeField] private TMP_Text skill2PriceText;
     [SerializeField] private Slider skill2BuySlider;
     [SerializeField] private Button skill2BuyBtn;
+
+    [Header("Skill 2 Float")]
+    [SerializeField] private float floatHeight = 0.5f;
+    [SerializeField] private float floatDuration = 0.35f;
+    [SerializeField] private float hoverDuration = 0.15f;
+
+    [Header("Skill 2 Effects")]
+    [SerializeField] private GameObject effectPrefab;
+    [SerializeField] private float effectTravelDuration = 0.35f;
+    [SerializeField] private float effectStartHeight = 1f;
+
+    [Header("Skill 2 Spin")]
+    [SerializeField] private float minSpinTurns = 0.5f;
+    [SerializeField] private float maxSpinTurns = 1.5f;
+
+    [Header("Skill 2 Lines")]
+    [SerializeField] private Material lineMaterial;
+    [SerializeField] private Color lineColor = Color.cyan;
+    [SerializeField] private float lineWidth = 0.05f;
+
+    [Header("Skill 2 Travel")]
+    [SerializeField] private float playerTravelDuration = 0.35f;
+    [SerializeField] private float playerTravelHeight = 1f;
+
+    private List<GameObject> skill2Effects = new List<GameObject>();
+    private List<LineRenderer> skill2Lines = new List<LineRenderer>();
+    private bool skill2LinesActive;
+    private Material runtimeLineMaterial;
 
     [Header("Skill 3")]
     [SerializeField] private float skill3Cooldown = 30f;
@@ -110,6 +139,9 @@ public class PlayerSkills : MonoBehaviour
 
     private void Update()
     {
+        if (skill2LinesActive)
+            UpdateSkillLines();
+
         if (UserInput.instance == null && PauseManager.instance == null) return;
 
         if (UserInput.instance.ResetBindingsInput)
@@ -427,31 +459,82 @@ public class PlayerSkills : MonoBehaviour
 
     private IEnumerator PickUpMatchingItems(string displayName, Item[] allItems)
     {
-        foreach (Item item in allItems)
+        // Gather the matching loose items that will actually fit in the inventory.
+        List<Item> targets = new List<Item>();
+        int openSlots = playerInteraction.MaxHeldItems - playerInteraction.heldItems.Count;
+
+        if (openSlots > 0)
         {
+            foreach (Item item in allItems)
+            {
+                if (targets.Count >= openSlots)
+                    break;
+
+                if (item == null || item.Data == null)
+                    continue;
+
+                if (item.Data.displayName != displayName)
+                    continue;
+
+                if (playerInteraction.heldItems.Contains(item.gameObject))
+                    continue;
+
+                // Only pick up items that are not on a shelf.
+                if (item.GetComponentInParent<ItemChecker>() != null)
+                    continue;
+
+                targets.Add(item);
+            }
+        }
+
+        CreateSkillEffects(targets);
+
+        if (targets.Count > 0 && effectPrefab != null)
+        {
+            yield return new WaitForSeconds(effectTravelDuration);
+
+            // Attach each effect to its target so it follows the item.
+            for (int i = 0; i < skill2Effects.Count && i < targets.Count; i++)
+            {
+                if (skill2Effects[i] != null && targets[i] != null)
+                    skill2Effects[i].transform.SetParent(targets[i].transform, true);
+            }
+
+            // Spin the target items while they float up.
+            SpinSkillItems(targets, floatDuration + hoverDuration);
+        }
+
+        // Float all matching items up together.
+        foreach (Item item in targets)
+        {
+            if (item == null)
+                continue;
+
+            item.isFinishPulsing = true;
+
+            Rigidbody rb = item.GetComponent<Rigidbody>();
+            if (rb != null)
+                rb.isKinematic = true;
+
+            item.transform.DOMove(item.transform.position + Vector3.up * floatHeight, floatDuration)
+                .SetEase(Ease.OutQuad)
+                .SetLink(item.gameObject);
+        }
+
+        if (targets.Count > 0)
+            yield return new WaitForSeconds(floatDuration + hoverDuration);
+
+        // Then send them toward the player one by one.
+        foreach (Item item in targets)
+        {
+            if (item == null)
+                continue;
+
             if (playerInteraction.heldItems.Count >= playerInteraction.MaxHeldItems)
                 break;
 
-            if (item == null || item.Data == null)
-                continue;
-
-            if (item.Data.displayName != displayName)
-                continue;
-
-            if (playerInteraction.heldItems.Contains(item.gameObject))
-                continue;
-
-            ItemChecker shelf = item.GetComponentInParent<ItemChecker>();
-
-            // Only pick up items that are not on a shelf.
-            if (shelf != null) continue;
-
-            // Wait picking up or switching actin to finish.
+            // Wait for any active pickup/switch to finish.
             yield return new WaitUntil(() => !playerInteraction.isPickingUp && !playerInteraction.isSwitching);
-
-            // Recheck inventory after waiting.
-            if (playerInteraction.heldItems.Count >= playerInteraction.MaxHeldItems)
-                break;
 
             if (item == null || playerInteraction.heldItems.Contains(item.gameObject))
                 continue;
@@ -460,12 +543,20 @@ public class PlayerSkills : MonoBehaviour
             RestoreLayer(item.gameObject);
             highlightedObjects.Remove(item.gameObject);
 
-            // Attempt to pick up the item.
-            playerInteraction.TryPickup(item);
+            // Fly to the player's position instead of directly to the hand.
+            Vector3 playerTarget = transform.position + Vector3.up * playerTravelHeight;
+            item.transform.DOMove(playerTarget, playerTravelDuration)
+                .SetEase(Ease.InQuad)
+                .SetLink(item.gameObject);
+            yield return new WaitForSeconds(playerTravelDuration);
 
-            // Wait until the item has actually finished moving into the player's hand.
-            yield return new WaitUntil(() => !playerInteraction.isPickingUp);
+            item.isFinishPulsing = false;
+
+            // Skill 2 absorbs the item at the player, without moving it to the hand.
+            playerInteraction.AbsorbItem(item);
         }
+
+        ClearSkillEffects();
 
         skillUsed = true;
 
@@ -474,6 +565,128 @@ public class PlayerSkills : MonoBehaviour
         
 
         skill2CooldownTimer = skill2Cooldown;
+    }
+
+    private void CreateSkillEffects(List<Item> targets)
+    {
+        ClearSkillEffects();
+
+        if (effectPrefab == null)
+            return;
+
+        Vector3 start = transform.position + Vector3.up * effectStartHeight;
+
+        foreach (Item item in targets)
+        {
+            if (item == null)
+                continue;
+
+            Vector3 targetPosition = item.transform.position;
+            GameObject effect = Instantiate(effectPrefab, start, Quaternion.identity);
+            skill2Effects.Add(effect);
+            skill2Lines.Add(CreateSkillLine(start));
+
+            effect.transform.DOMove(targetPosition, effectTravelDuration)
+                .SetEase(Ease.InQuad)
+                .SetLink(effect);
+        }
+
+        skill2LinesActive = skill2Lines.Count > 0;
+    }
+
+    private void SpinSkillItems(List<Item> targets, float duration)
+    {
+        foreach (Item item in targets)
+        {
+            if (item == null)
+                continue;
+
+            float spinX = Random.Range(minSpinTurns, maxSpinTurns) * (Random.value < 0.5f ? -1f : 1f);
+            float spinY = Random.Range(minSpinTurns, maxSpinTurns) * (Random.value < 0.5f ? -1f : 1f);
+            float spinZ = Random.Range(minSpinTurns, maxSpinTurns) * (Random.value < 0.5f ? -1f : 1f);
+
+            item.transform.DOLocalRotate(
+                new Vector3(spinX, spinY, spinZ) * 360f,
+                duration,
+                RotateMode.FastBeyond360)
+                .SetEase(Ease.Linear)
+                .SetLink(item.gameObject);
+        }
+    }
+
+    private LineRenderer CreateSkillLine(Vector3 start)
+    {
+        GameObject lineObject = new GameObject("Skill2Line");
+        LineRenderer line = lineObject.AddComponent<LineRenderer>();
+        line.positionCount = 2;
+        line.useWorldSpace = true;
+        line.startWidth = lineWidth;
+        line.endWidth = lineWidth;
+        line.startColor = lineColor;
+        line.endColor = lineColor;
+        line.SetPosition(0, start);
+        line.SetPosition(1, start);
+
+        if (lineMaterial != null)
+        {
+            line.material = lineMaterial;
+        }
+        else
+        {
+            if (runtimeLineMaterial == null)
+            {
+                Shader shader = Shader.Find("Sprites/Default");
+                if (shader != null)
+                    runtimeLineMaterial = new Material(shader);
+            }
+
+            if (runtimeLineMaterial != null)
+                line.material = runtimeLineMaterial;
+        }
+
+        return line;
+    }
+
+    private void UpdateSkillLines()
+    {
+        Vector3 start = transform.position + Vector3.up * effectStartHeight;
+
+        for (int i = 0; i < skill2Lines.Count; i++)
+        {
+            LineRenderer line = skill2Lines[i];
+            if (line == null)
+                continue;
+
+            if (i >= skill2Effects.Count || skill2Effects[i] == null)
+            {
+                line.enabled = false;
+                continue;
+            }
+
+            line.enabled = true;
+            line.SetPosition(0, start);
+            line.SetPosition(1, skill2Effects[i].transform.position);
+        }
+    }
+
+    private void ClearSkillEffects()
+    {
+        skill2LinesActive = false;
+
+        foreach (LineRenderer line in skill2Lines)
+        {
+            if (line != null)
+                Destroy(line.gameObject);
+        }
+
+        foreach (GameObject effect in skill2Effects)
+        {
+            if (effect != null)
+                Destroy(effect);
+        }
+
+        skill2Lines.Clear();
+        skill2Effects.Clear();
     }
 
     public void BuySkill2()

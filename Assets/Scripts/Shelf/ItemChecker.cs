@@ -43,6 +43,9 @@ public class ItemChecker : MonoBehaviour
     [Range(0f, .25f)]
     [SerializeField] private float percentage = .25f;
 
+    [Header("Completion FX")]
+    [SerializeField] private ParticleSystem completeParticles;
+
     [Header("Robot Buddy")]
     public bool isAssignedToBuddy;
     public List<RobotBuddy> robotList;
@@ -456,6 +459,12 @@ public class ItemChecker : MonoBehaviour
 
     private void CompleteShelfPresentation()
     {
+        if (completeParticles != null)
+        {
+            completeParticles.Clear();
+            completeParticles.Play();
+        }
+
         background.material.color = completeColor;
         displayNameTxt.color = completeColor;
 

@@ -486,6 +486,27 @@ public class PlayerInteraction : MonoBehaviour
         playPickUpSFX = true;
     }
 
+    public void AbsorbItem(Item item)
+    {
+        if (item == null || item.isFinishPulsing || isSwitching) return;
+
+        GameObject obj = item.gameObject;
+        if (heldItems.Contains(obj)) return;
+
+        Rigidbody rb = obj.GetComponent<Rigidbody>();
+        if (rb != null)
+            rb.isKinematic = true;
+
+        item.Held(true, transform);
+        item.WakeSurroundingItems();
+
+        heldItems.Add(obj);
+        UpdateInventoryUI();
+
+        // Store it without moving it into the hand.
+        obj.SetActive(false);
+    }
+
     void PickupLerp()
     {
         //play pick up audio
