@@ -66,6 +66,7 @@ public class PlayerSkills : MonoBehaviour
     [Header("Other UI Elements")]
     public GameObject skillsMenu;
     [SerializeField] private Button closeButton;
+    public bool isSecondarySelected;
 
     [Header("Steam Manager Check")]
     [SerializeField] private bool skillUsed;
@@ -103,6 +104,8 @@ public class PlayerSkills : MonoBehaviour
 
         OnLoading();
         UpdateAllUIPrices();
+
+        isSecondarySelected = false;
     }
 
     private void Update()
@@ -115,8 +118,16 @@ public class PlayerSkills : MonoBehaviour
                 OpenResetPrompt();
         }
 
-        if (UserInput.instance.EscapeInput)
+        if (UserInput.instance.EscapeInput && !isSecondarySelected)
         {
+            if (isSecondarySelected)
+            {
+                SetsUIElementToSelectOnInteraction setUI = skillsMenu.GetComponent<SetsUIElementToSelectOnInteraction>();
+                if (setUI == null) return;
+                setUI.ReturnToParent();
+                return;
+            }
+
             if (resetPrompt.activeInHierarchy)
             {
                 CloseResetPrompt();
@@ -128,7 +139,7 @@ public class PlayerSkills : MonoBehaviour
             }
         }
 
-        if (UserInput.instance.SkillInput && !PauseManager.instance.isPaused)
+        if (UserInput.instance.SkillInput && !PauseManager.instance.isPaused && !isSecondarySelected)
         {
             if (!skillsMenu.activeInHierarchy)
             {
