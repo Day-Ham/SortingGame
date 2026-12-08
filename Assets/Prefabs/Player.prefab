@@ -2569,13 +2569,15 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2360265441147986920}
+  - component: {fileID: 6717409048057561313}
+  - component: {fileID: 7249487561125737431}
   m_Layer: 6
   m_Name: Tracer Tractor Beam
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2360265441147986920
 Transform:
   m_ObjectHideFlags: 0
@@ -2591,6 +2593,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1502565653597778672}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &6717409048057561313
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6183171858790689878}
+  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &7249487561125737431
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6183171858790689878}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: -876546973899608171, guid: b73235942608fdc4ea50a4904199edef, type: 3}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &7123355942709442893
 GameObject:
   m_ObjectHideFlags: 0
@@ -2866,7 +2925,6 @@ MonoBehaviour:
   upgradesMenu: {fileID: 0}
   closeButton: {fileID: 0}
   isSecondarySelected: 0
-  buyFullGamePrompt: {fileID: 0}
 --- !u!114 &7123180922432389386
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2887,6 +2945,8 @@ MonoBehaviour:
   highlightLayerName: Highlight
   shelfHighlightLayerName: ShelfHighlight
   skill1Icon: {fileID: 0}
+  skill1DescriptionText: {fileID: 0}
+  skill1CooldownText: {fileID: 0}
   skill1CooldownSlider: {fileID: 0}
   skill1PriceText: {fileID: 0}
   skill1BuySlider: {fileID: 0}
@@ -2897,6 +2957,7 @@ MonoBehaviour:
   skill2InitialPrice: 4
   skill2CurrentPrice: 4
   skill2Icon: {fileID: 0}
+  skill2CooldownText: {fileID: 0}
   skill2CooldownSlider: {fileID: 0}
   skill2PriceText: {fileID: 0}
   skill2BuySlider: {fileID: 0}
@@ -2907,12 +2968,19 @@ MonoBehaviour:
   effectPrefab: {fileID: 6183171858790689878}
   effectTravelDuration: 0.35
   effectStartHeight: 1
-  effectDestroyDelay: 0.25
+  minSpinTurns: 0.075
+  maxSpinTurns: 0.125
+  lineMaterial: {fileID: 0}
+  lineColor: {r: 0, g: 0.6511247, b: 1, a: 1}
+  lineWidth: 0.1
+  playerTravelDuration: 0.35
+  playerTravelHeight: 1
   skill3Cooldown: 30
   skill3Level: 0
   skill3InitialPrice: 5
   skill3CurrentPrice: 5
   skill3Icon: {fileID: 0}
+  skill3CooldownText: {fileID: 0}
   skill3CooldownSlider: {fileID: 0}
   skill3PriceText: {fileID: 0}
   skill3BuySlider: {fileID: 0}
@@ -2926,7 +2994,6 @@ MonoBehaviour:
   closeButton: {fileID: 0}
   isSecondarySelected: 0
   skillUsed: 0
-  buyFullGamePrompt: {fileID: 0}
 --- !u!114 &2761665255294648470
 MonoBehaviour:
   m_ObjectHideFlags: 0

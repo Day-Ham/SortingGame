@@ -11,6 +11,8 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private Transform holdPoint;
     [SerializeField] private Transform backpackPoint;
 
+    public Transform HoldPoint => holdPoint;
+
     [Header("Look At")]
     [SerializeField] private GameObject lookedAtObject;
     public GameObject LookedAtObject => lookedAtObject;
@@ -607,7 +609,7 @@ public class PlayerInteraction : MonoBehaviour
 
         heldObject.SetActive(true);
 
-        heldObject.transform.SetParent(backpackPoint, false);
+        heldObject.transform.SetParent(backpackPoint, true);
         heldObject.transform.localPosition = Vector3.zero;
         heldObject.transform.localRotation = Quaternion.identity;
 

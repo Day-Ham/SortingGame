@@ -56,6 +56,8 @@ public class PlayerSkills : MonoBehaviour
     [SerializeField] private GameObject effectPrefab;
     [SerializeField] private float effectTravelDuration = 0.35f;
     [SerializeField] private float effectStartHeight = 1f;
+    [SerializeField] private float effectPulseScale = 1.15f;
+    [SerializeField] private float effectPulseDuration = 0.5f;
 
     [Header("Skill 2 Spin")]
     [SerializeField] private float minSpinTurns = 0.5f;
@@ -72,6 +74,8 @@ public class PlayerSkills : MonoBehaviour
 
     private List<GameObject> skill2Effects = new List<GameObject>();
     private List<LineRenderer> skill2Lines = new List<LineRenderer>();
+    private Dictionary<Item, GameObject> skill2EffectByItem = new Dictionary<Item, GameObject>();
+    private Dictionary<Item, LineRenderer> skill2LineByItem = new Dictionary<Item, LineRenderer>();
     private bool skill2LinesActive;
     private Material runtimeLineMaterial;
 
@@ -483,24 +487,7 @@ public class PlayerSkills : MonoBehaviour
             }
         }
 
-        CreateSkillEffects(targets);
-
-        if (targets.Count > 0 && effectPrefab != null)
-        {
-            yield return new WaitForSeconds(effectTravelDuration);
-
-            // Attach each effect to its target so it follows the item.
-            for (int i = 0; i < skill2Effects.Count && i < targets.Count; i++)
-            {
-                if (skill2Effects[i] != null && targets[i] != null)
-                    skill2Effects[i].transform.SetParent(targets[i].transform, true);
-            }
-
-            // Spin the target items while they float up.
-            SpinSkillItems(targets, floatDuration + hoverDuration);
-        }
-
-        // Float all matching items up together.
+        // Instantly freeze all targets on activation.
         foreach (Item item in targets)
         {
             if (item == null)
@@ -511,6 +498,33 @@ public class PlayerSkills : MonoBehaviour
             Rigidbody rb = item.GetComponent<Rigidbody>();
             if (rb != null)
                 rb.isKinematic = true;
+        }
+
+        CreateSkillEffects(targets);
+
+        if (targets.Count > 0 && effectPrefab != null)
+        {
+            yield return new WaitForSeconds(effectTravelDuration);
+
+            // Attach each effect to its target so it follows the item.
+            for (int i = 0; i < skill2Effects.Count && i < targets.Count; i++)
+            {
+                if (skill2Effects[i] == null || targets[i] == null)
+                    continue;
+
+                skill2Effects[i].transform.SetParent(targets[i].transform, true);
+                PulseSkillEffect(skill2Effects[i]);
+            }
+
+            // Spin the target items continuously while they float and travel.
+            SpinSkillItems(targets, floatDuration);
+        }
+
+        // Float all matching items up together.
+        foreach (Item item in targets)
+        {
+            if (item == null)
+                continue;
 
             item.transform.DOMove(item.transform.position + Vector3.up * floatHeight, floatDuration)
                 .SetEase(Ease.OutQuad)
@@ -539,17 +553,31 @@ public class PlayerSkills : MonoBehaviour
             RestoreLayer(item.gameObject);
             highlightedObjects.Remove(item.gameObject);
 
-            // Fly to the player's position instead of directly to the hand.
-            Vector3 playerTarget = transform.position + Vector3.up * playerTravelHeight;
+            // Fly to the hold point (hand) instead of the player body.
+            Vector3 playerTarget = playerInteraction.HoldPoint != null
+                ? playerInteraction.HoldPoint.position
+                : transform.position + Vector3.up * playerTravelHeight;
             item.transform.DOMove(playerTarget, playerTravelDuration)
                 .SetEase(Ease.InQuad)
                 .SetLink(item.gameObject);
             yield return new WaitForSeconds(playerTravelDuration);
 
+            // Stop the continuous spin now that it's being registered.
+            item.transform.DOKill();
+
             item.isFinishPulsing = false;
 
-            // Skill 2 absorbs the item at the player, without moving it to the hand.
+            // Skill 2 absorbs the item at the hand, without the hand lerp.
             playerInteraction.AbsorbItem(item);
+            DisableSkillEffect(item);
+            DisableSkillLine(item);
+        }
+
+        // Stop any spins on targets that didn't get absorbed.
+        foreach (Item item in targets)
+        {
+            if (item != null)
+                item.transform.DOKill();
         }
 
         ClearSkillEffects();
@@ -563,6 +591,14 @@ public class PlayerSkills : MonoBehaviour
         skill2CooldownTimer = skill2Cooldown;
     }
 
+    private Vector3 GetSkillOrigin()
+    {
+        if (playerInteraction != null && playerInteraction.HoldPoint != null)
+            return playerInteraction.HoldPoint.position;
+
+        return transform.position + Vector3.up * effectStartHeight;
+    }
+
     private void CreateSkillEffects(List<Item> targets)
     {
         ClearSkillEffects();
@@ -570,7 +606,7 @@ public class PlayerSkills : MonoBehaviour
         if (effectPrefab == null)
             return;
 
-        Vector3 start = transform.position + Vector3.up * effectStartHeight;
+        Vector3 start = GetSkillOrigin();
 
         foreach (Item item in targets)
         {
@@ -579,8 +615,17 @@ public class PlayerSkills : MonoBehaviour
 
             Vector3 targetPosition = item.transform.position;
             GameObject effect = Instantiate(effectPrefab, start, Quaternion.identity);
+
+            // The prefab can be left disabled; enable it when the skill activates it.
+            effect.SetActive(true);
+            PulseSkillEffect(effect);
+
             skill2Effects.Add(effect);
-            skill2Lines.Add(CreateSkillLine(start));
+            skill2EffectByItem[item] = effect;
+
+            LineRenderer line = CreateSkillLine(start);
+            skill2Lines.Add(line);
+            skill2LineByItem[item] = line;
 
             effect.transform.DOMove(targetPosition, effectTravelDuration)
                 .SetEase(Ease.InQuad)
@@ -590,12 +635,30 @@ public class PlayerSkills : MonoBehaviour
         skill2LinesActive = skill2Lines.Count > 0;
     }
 
+    private void PulseSkillEffect(GameObject effect)
+    {
+        if (effect == null)
+            return;
+
+        effect.transform.DOKill();
+
+        Vector3 baseScale = effect.transform.localScale;
+        effect.transform
+            .DOScale(baseScale * effectPulseScale, effectPulseDuration)
+            .SetEase(Ease.InOutSine)
+            .SetLoops(-1, LoopType.Yoyo)
+            .SetLink(effect);
+    }
+
     private void SpinSkillItems(List<Item> targets, float duration)
     {
         foreach (Item item in targets)
         {
             if (item == null)
                 continue;
+
+            // Prevent spin tweens from stacking across skill uses.
+            item.transform.DOKill();
 
             float spinX = Random.Range(minSpinTurns, maxSpinTurns) * (Random.value < 0.5f ? -1f : 1f);
             float spinY = Random.Range(minSpinTurns, maxSpinTurns) * (Random.value < 0.5f ? -1f : 1f);
@@ -606,6 +669,7 @@ public class PlayerSkills : MonoBehaviour
                 duration,
                 RotateMode.FastBeyond360)
                 .SetEase(Ease.Linear)
+                .SetLoops(-1, LoopType.Incremental)
                 .SetLink(item.gameObject);
         }
     }
@@ -645,12 +709,15 @@ public class PlayerSkills : MonoBehaviour
 
     private void UpdateSkillLines()
     {
-        Vector3 start = transform.position + Vector3.up * effectStartHeight;
+        Vector3 start = GetSkillOrigin();
 
         for (int i = 0; i < skill2Lines.Count; i++)
         {
             LineRenderer line = skill2Lines[i];
             if (line == null)
+                continue;
+
+            if (!line.enabled)
                 continue;
 
             if (i >= skill2Effects.Count || skill2Effects[i] == null)
@@ -659,9 +726,39 @@ public class PlayerSkills : MonoBehaviour
                 continue;
             }
 
-            line.enabled = true;
             line.SetPosition(0, start);
             line.SetPosition(1, skill2Effects[i].transform.position);
+        }
+    }
+
+    private void DisableSkillEffect(Item item)
+    {
+        if (item == null)
+            return;
+
+        if (skill2EffectByItem.TryGetValue(item, out GameObject effect))
+        {
+            skill2EffectByItem.Remove(item);
+
+            if (effect != null)
+            {
+                effect.transform.DOKill();
+                effect.SetActive(false);
+            }
+        }
+    }
+
+    private void DisableSkillLine(Item item)
+    {
+        if (item == null)
+            return;
+
+        if (skill2LineByItem.TryGetValue(item, out LineRenderer line))
+        {
+            skill2LineByItem.Remove(item);
+
+            if (line != null)
+                line.enabled = false;
         }
     }
 
@@ -683,6 +780,8 @@ public class PlayerSkills : MonoBehaviour
 
         skill2Lines.Clear();
         skill2Effects.Clear();
+        skill2EffectByItem.Clear();
+        skill2LineByItem.Clear();
     }
 
     public void BuySkill2()
