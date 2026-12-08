@@ -91,6 +91,15 @@ public class PlayerSkills : MonoBehaviour
     [SerializeField] private TMP_Text skill3PriceText;
     [SerializeField] private Slider skill3BuySlider;
     [SerializeField] private Button skill3BuyBtn;
+
+    [Header("Skill 3 Placement")]
+    [Tooltip("Where items fly to before being placed on a shelf.")]
+    [SerializeField] private Transform skill3StagingPoint;
+    [Tooltip("Delay before each item is placed by Skill 3.")]
+    [SerializeField] private float skill3ItemDelay = 0.25f;
+    [Tooltip("How long each item takes to tween to the staging point.")]
+    [SerializeField] private float skill3TravelDuration = 0.35f;
+
     private bool skill3Used;
 
     [Header("Points")]
@@ -847,6 +856,14 @@ public class PlayerSkills : MonoBehaviour
         if (shelves.Length == 0) yield break;
 
         List<GameObject> backpackItems = new List<GameObject>(playerInteraction.heldItems);
+
+        // Start with the item currently in hand.
+        if (playerInteraction.heldObject != null &&
+            backpackItems.Remove(playerInteraction.heldObject))
+        {
+            backpackItems.Insert(0, playerInteraction.heldObject);
+        }
+
         foreach (GameObject itemObject in backpackItems)
         {
             if (itemObject == null) continue;
@@ -875,12 +892,28 @@ public class PlayerSkills : MonoBehaviour
             if (matchingShelf == null) continue;
 
             yield return new WaitUntil(() => !matchingShelf.isPlacingItem && !playerInteraction.isPickingUp && !playerInteraction.isSwitching);
-            
+
+            // Small delay before placing each item.
+            if (skill3ItemDelay > 0f)
+                yield return new WaitForSeconds(skill3ItemDelay);
+
+            // Tween the item to the staging point.
+            if (skill3StagingPoint != null)
+            {
+                itemObject.SetActive(true);
+
+                yield return itemObject.transform
+                    .DOMove(skill3StagingPoint.position, skill3TravelDuration)
+                    .SetEase(Ease.InOutSine)
+                    .SetLink(itemObject)
+                    .WaitForCompletion();
+            }
+
             playerInteraction.RemoveItemFromPlayer(itemObject);
             matchingShelf.PlaceItem(item);
 
             skill3Used = true;
-            
+
             skillUsed = true;
 
             if(SteamManager.instance != null)
