@@ -4,6 +4,7 @@ using UnityEngine.Audio;
 using UnityEngine.EventSystems;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
+using System.Collections.Generic;
 
 public class SettingsManager : MonoBehaviour
 {
@@ -46,6 +47,14 @@ public class SettingsManager : MonoBehaviour
     [SerializeField] private Button cancelDefaultButton;
     public bool isSecondarySelected;
 
+    [Header("Video Settings")]
+    [SerializeField] private Toggle fullscreenToggle;
+    private const string FullscreenKey = "Fullscreen";
+    [SerializeField] private TMP_Dropdown resolutionDropdown;
+    private const string ResolutionWidthKey = "ResolutionWidth";
+    private const string ResolutionHeightKey = "ResolutionHeight";
+    Resolution[] allResolutions;
+
     private SetsUIElementToSelectOnInteraction pauseMenuSetUI;
 
     private void Awake()
@@ -67,6 +76,7 @@ public class SettingsManager : MonoBehaviour
 
         InitializeAudioSettings();
         InitializeMouseSensitivitySettings();
+        InitializeVideoSettings();
 
         isSecondarySelected = false;
 
@@ -249,6 +259,97 @@ public class SettingsManager : MonoBehaviour
             if (title != null)
                 title.TweenMenuClose(defaultPrompt);
         }
+    }
+    #endregion
+
+    #region Video Settings
+    private void InitializeVideoSettings()
+    {
+        //Fullscreen
+        bool isFullscreen = PlayerPrefs.GetInt(FullscreenKey, 1) == 1;
+        fullscreenToggle.SetIsOnWithoutNotify(isFullscreen);
+        FullscreenToggle(isFullscreen);
+        fullscreenToggle.onValueChanged.AddListener(FullscreenToggle);
+
+        // Resolution
+        allResolutions = Screen.resolutions;
+        resolutionDropdown.ClearOptions();
+
+        List<string> resolutionOptions = new List<string>();
+
+        int currentResolutionIndex = 0;
+
+        int savedWidth = PlayerPrefs.GetInt("ResolutionWidth", Screen.width);
+        int savedHeight = PlayerPrefs.GetInt("ResolutionHeight", Screen.height);
+
+        int savedResolutionIndex = -1;
+
+        for (int i = 0; i < allResolutions.Length; i++)
+        {
+            Resolution resolution = allResolutions[i];
+
+            string resolutionText = resolution.width + " x " + resolution.height;
+            resolutionOptions.Add(resolutionText);
+
+            // Find current resolution
+            if (resolution.width == Screen.width && resolution.height == Screen.height)
+            {
+                currentResolutionIndex = i;
+            }
+
+            // Find saved resolution
+            if (resolution.width == savedWidth && resolution.height == savedHeight)
+            {
+                savedResolutionIndex = i;
+            }
+        }
+
+        resolutionDropdown.AddOptions(resolutionOptions);
+
+        // Use saved resolution if available, otherwise current resolution
+        int selectedResolutionIndex;
+
+        if (savedResolutionIndex != -1)
+        {
+            selectedResolutionIndex = savedResolutionIndex;
+        }
+        else
+        {
+            selectedResolutionIndex = currentResolutionIndex;
+        }
+
+        resolutionDropdown.SetValueWithoutNotify(selectedResolutionIndex);
+        resolutionDropdown.RefreshShownValue();
+
+        //Apply resolution
+        SetResolution(selectedResolutionIndex);
+
+        //Add listener
+        resolutionDropdown.onValueChanged.AddListener(SetResolution);
+    }
+
+    public void FullscreenToggle(bool isFullscreen)
+    {
+        Screen.fullScreen = isFullscreen;
+
+        PlayerPrefs.SetInt(FullscreenKey, isFullscreen ? 1 : 0);
+        PlayerPrefs.Save();
+    }
+
+    public void SetResolution(int resolutionIndex)
+    {
+        if (resolutionIndex < 0 || resolutionIndex >= allResolutions.Length)
+            return;
+
+        Resolution resolution = allResolutions[resolutionIndex];
+
+        Screen.SetResolution(resolution.width, resolution.height, Screen.fullScreen);
+
+        //Save resolution dimensions
+        PlayerPrefs.SetInt("ResolutionWidth", resolution.width);
+        PlayerPrefs.SetInt("ResolutionHeight", resolution.height);
+
+        PlayerPrefs.Save();
     }
     #endregion
 }
