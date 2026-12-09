@@ -474,9 +474,9 @@ public class PlayerInteraction : MonoBehaviour
         heldObject = obj;
         heldRigidbody = rb;
 
-        heldItems.Add(obj);
-        activeItemIndex = heldItems.Count - 1;
-        
+        AddItemToBackpack(obj);
+
+
         UpdateInventoryUI();
         
         item.Held(true, transform);
@@ -502,7 +502,7 @@ public class PlayerInteraction : MonoBehaviour
         item.Held(true, transform);
         item.WakeSurroundingItems();
 
-        heldItems.Add(obj);
+        AddItemToBackpack(obj);
         UpdateInventoryUI();
 
         // Store it without moving it into the hand.
@@ -549,6 +549,24 @@ public class PlayerInteraction : MonoBehaviour
     #endregion
 
     #region Backpack
+    void AddItemToBackpack(GameObject obj)
+    {
+        if (heldItems.Contains(obj)) return;
+
+        if (heldItems.Count == 0)
+        {
+            heldItems.Add(obj);
+            activeItemIndex = 0;
+        }
+        else
+        {
+            int insertIndex = (activeItemIndex + 1) % heldItems.Count;
+
+            heldItems.Insert(insertIndex, obj);
+            activeItemIndex = insertIndex;
+        }
+    }
+
     public void OnScrollUp()
     {
         if (UserInput.instance == null) return;
@@ -743,14 +761,7 @@ public class PlayerInteraction : MonoBehaviour
                 return;
             }
 
-            if (removeIndex >= heldItems.Count)
-            {
-                activeItemIndex = 0;
-            }
-            else
-            {
-                activeItemIndex = removeIndex;
-            }
+            activeItemIndex = (removeIndex - 1 + heldItems.Count) % heldItems.Count;
 
             StartCoroutine(ShowNextItem());
         }
