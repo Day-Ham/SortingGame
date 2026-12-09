@@ -21,6 +21,9 @@ public class SaveManager : MonoBehaviour
     {
         ES3Settings settings = new ES3Settings("SaveFile.es3");
 
+        if (SteamManager.instance != null)
+            SteamManager.instance.SaveSteamProgress();
+
         ES3AutoSaveMgr.Current.Save();
 
         Debug.Log("Auto Save completed.");

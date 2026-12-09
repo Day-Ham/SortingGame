@@ -90,9 +90,7 @@ public class SteamManager : MonoBehaviour
 
     private void OnApplicationQuit()
     {
-        ES3.Save("itemsShelved", itemsShelved);
-        ES3.Save("shelvesCompleted", shelvesCompleted);
-        ES3.Save("stolenFromRobotBuddy", stolenFromRobotBuddy);
+        SaveSteamProgress();
     }
 
     // Update is called once per frame
@@ -319,5 +317,13 @@ public class SteamManager : MonoBehaviour
                 break;
         }
 
+    }
+
+    public void SaveSteamProgress()
+    {
+        ES3.Save("itemsShelved", itemsShelved);
+        ES3.Save("shelvesCompleted", shelvesCompleted);
+        ES3.Save("stolenFromRobotBuddy", stolenFromRobotBuddy);
+        Debug.Log("Steam Progress Saved");
     }
 }
