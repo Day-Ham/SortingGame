@@ -464,7 +464,13 @@ public class PlayerSkills : MonoBehaviour
             return;
 
         if (skill2CooldownTimer > 0f)
+        {
+            if (promptText != null)
+                promptText.text = "Skill 3 is on cooldown";
+
+            quickPrompt.SetActive(true);
             return;
+        }
 
         if (playerInteraction.heldItems.Count >= playerInteraction.MaxHeldItems)
         {
@@ -887,7 +893,14 @@ public class PlayerSkills : MonoBehaviour
             return;
 
         if (skill3CooldownTimer > 0f)
+        {
+            if (promptText != null)
+                promptText.text = "Skill 3 is on cooldown";
+
+            quickPrompt.SetActive(true);
             return;
+        }
+            
 
         if (playerInteraction.heldItems.Count == 0)
         {
