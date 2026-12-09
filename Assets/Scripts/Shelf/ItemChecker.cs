@@ -36,6 +36,7 @@ public class ItemChecker : MonoBehaviour
     CurrencyAndShelvedCountManager currencyAndShelvedManager;
 
     [Header("Placing Parameters")]
+    public float initialMoveSpeed = 30f;
     public float moveSpeed = 30f;
     public bool isPlacingItem;
 
@@ -81,6 +82,10 @@ public class ItemChecker : MonoBehaviour
             Debug.Log("Currency Manager is not found");
 
         ui = FindAnyObjectByType<GameUIManager>();
+    }
+    private void Start()
+    {
+        moveSpeed = initialMoveSpeed;
     }
 
     private void Update()
