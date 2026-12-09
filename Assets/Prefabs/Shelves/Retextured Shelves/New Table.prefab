@@ -135,7 +135,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7375886629579213408}
-  - {fileID: 3587212389968030605}
   - {fileID: 3581060934294373838}
   m_Father: {fileID: 974388847389767736}
   m_LocalEulerAnglesHint: {x: 180, y: -90.00101, z: -90}
@@ -184,6 +183,7 @@ MonoBehaviour:
   background: {fileID: 8509345972462072079}
   incompleteColor: {r: 0.5896226, g: 0.8909394, b: 1, a: 1}
   completeColor: {r: 0.6156863, g: 0.8352942, b: 0.50980395, a: 1}
+  initialMoveSpeed: 30
   moveSpeed: 30
   isPlacingItem: 0
   percentage: 0.25
@@ -226,7 +226,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 963557540601453128}
-  - {fileID: 1903931725845836401}
   - {fileID: 7652183894268608557}
   m_Father: {fileID: 974388847389767736}
   m_LocalEulerAnglesHint: {x: 180, y: -90, z: -180}
@@ -275,6 +274,7 @@ MonoBehaviour:
   background: {fileID: 2095320234233504039}
   incompleteColor: {r: 0.5896226, g: 0.8909394, b: 1, a: 1}
   completeColor: {r: 0.6156863, g: 0.8352942, b: 0.50980395, a: 1}
+  initialMoveSpeed: 30
   moveSpeed: 30
   isPlacingItem: 0
   percentage: 0.25
@@ -728,7 +728,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2387259012886047111}
-  - {fileID: 3145012977736668570}
   - {fileID: 6705037700642593090}
   m_Father: {fileID: 974388847389767736}
   m_LocalEulerAnglesHint: {x: 180, y: -90, z: -180}
@@ -777,6 +776,7 @@ MonoBehaviour:
   background: {fileID: 3560680102661706472}
   incompleteColor: {r: 0.5896226, g: 0.8909394, b: 1, a: 1}
   completeColor: {r: 0.6156863, g: 0.8352942, b: 0.50980395, a: 1}
+  initialMoveSpeed: 30
   moveSpeed: 30
   isPlacingItem: 0
   percentage: 0.25
@@ -819,7 +819,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5725382695415773348}
-  - {fileID: 2882578990223487473}
   - {fileID: 627835671106515602}
   m_Father: {fileID: 974388847389767736}
   m_LocalEulerAnglesHint: {x: -180, y: -90, z: -180}
@@ -868,6 +867,7 @@ MonoBehaviour:
   background: {fileID: 6863355980478088139}
   incompleteColor: {r: 0.5896226, g: 0.8909394, b: 1, a: 1}
   completeColor: {r: 0.6156863, g: 0.8352942, b: 0.50980395, a: 1}
+  initialMoveSpeed: 30
   moveSpeed: 30
   isPlacingItem: 0
   percentage: 0.25

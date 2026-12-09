@@ -382,7 +382,6 @@ public class RobotBuddy : MonoBehaviour
         yield return new WaitUntil(() => !targetItemChecker.isPlacingItem && targetItemChecker.currentItem == null && targetItemChecker.robotList[0] == this); // makes sure the shelf is not busy doing anything
        
         //change move speed of placing items of the shelf for slower effect;
-        float initialShelfMoveSpeed = targetItemChecker.moveSpeed;
         targetItemChecker.moveSpeed = putDownSpeed;
         
         targetItemChecker.PlaceItem(targetItem);
@@ -390,7 +389,7 @@ public class RobotBuddy : MonoBehaviour
         yield return new WaitUntil(() => !targetItem.isBeingPlaced); // waits for the placing action to finish before doing anything else
         
         //return initial move speed of placing items in shelf
-        targetItemChecker.moveSpeed = initialShelfMoveSpeed;
+        targetItemChecker.moveSpeed = targetItemChecker.initialMoveSpeed;
 
         Rigidbody rb = targetItem.GetComponent<Rigidbody>();
 

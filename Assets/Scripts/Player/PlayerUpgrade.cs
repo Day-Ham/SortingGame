@@ -420,6 +420,7 @@ public class PlayerUpgrade : MonoBehaviour
 
     public void ResetRobotBuddy()
     {
+        //Robots
         RobotBuddy[] robots = Object.FindObjectsByType<RobotBuddy>();
 
         if (robots.Length == 0) return;
@@ -438,6 +439,21 @@ public class PlayerUpgrade : MonoBehaviour
                 }
             }
             Destroy(robot.gameObject);
+        }
+
+        // Shelves
+        ItemChecker[] shelves = Object.FindObjectsByType<ItemChecker>();
+
+        if (shelves.Length == 0) return;
+        
+        foreach (ItemChecker shelf in shelves)
+        {
+            if (!shelf.isAssignedToBuddy && shelf.robotList.Count == 0) continue;
+
+            shelf.isAssignedToBuddy = false;
+            shelf.robotList.Clear();
+
+            shelf.moveSpeed = shelf.initialMoveSpeed;
         }
 
         boughtRobotBuddy = 0;
