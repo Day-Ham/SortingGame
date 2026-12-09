@@ -278,29 +278,31 @@ public class SettingsManager : MonoBehaviour
         List<string> resolutionOptions = new List<string>();
 
         int currentResolutionIndex = 0;
-
-        int savedWidth = PlayerPrefs.GetInt("ResolutionWidth", Screen.width);
-        int savedHeight = PlayerPrefs.GetInt("ResolutionHeight", Screen.height);
-
         int savedResolutionIndex = -1;
+
+        int savedWidth = PlayerPrefs.GetInt(ResolutionWidthKey, Screen.width);
+        int savedHeight = PlayerPrefs.GetInt(ResolutionHeightKey, Screen.height);
 
         for (int i = 0; i < allResolutions.Length; i++)
         {
             Resolution resolution = allResolutions[i];
 
             string resolutionText = resolution.width + " x " + resolution.height;
+
+            // Skip duplicate resolutions
+            if (resolutionOptions.Contains(resolutionText))
+                continue;
+
             resolutionOptions.Add(resolutionText);
 
-            // Find current resolution
             if (resolution.width == Screen.width && resolution.height == Screen.height)
             {
-                currentResolutionIndex = i;
+                currentResolutionIndex = resolutionOptions.Count - 1;
             }
 
-            // Find saved resolution
             if (resolution.width == savedWidth && resolution.height == savedHeight)
             {
-                savedResolutionIndex = i;
+                savedResolutionIndex = resolutionOptions.Count - 1;
             }
         }
 
