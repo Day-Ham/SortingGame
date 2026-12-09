@@ -29,19 +29,18 @@ public class QAEditor : MonoBehaviour
     [SerializeField] private Button newGameButton;
     [SerializeField] private Button loadSaveGameButton;
 
-    [Header("Player")]
-    [SerializeField] private GameObject player;
     private PlayerSkills skills;
     private PlayerUpgrade upgrades;
-
-    [Header("Other Scripts")]
-    [SerializeField] private CurrencyAndShelvedCountManager currencyAndShelvedManager;
+    private CurrencyAndShelvedCountManager currencyAndShelvedManager;
+    private PlayerInput playerInput;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        skills = player.GetComponent<PlayerSkills>();
-        upgrades = player.GetComponent<PlayerUpgrade>();
+        skills = FindAnyObjectByType<PlayerSkills>(); 
+        upgrades = FindAnyObjectByType<PlayerUpgrade>();
+        playerInput = FindAnyObjectByType<PlayerInput>();
+        currencyAndShelvedManager = FindAnyObjectByType<CurrencyAndShelvedCountManager>();
 
         openPanel = false;
         editorPanel.SetActive(false);
@@ -60,26 +59,29 @@ public class QAEditor : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
         if (Keyboard.current != null && Keyboard.current.f1Key.wasPressedThisFrame)
         {
-            Debug.Log("F1 pressed!");
-
             openPanel = !openPanel;
             OpenEditorPanel(openPanel);
-        }
+        }   
     }
 
-    private void OpenEditorPanel(bool openPanel)
+    private void OpenEditorPanel(bool open)
     {
-        editorPanel.SetActive(openPanel);
-        if (openPanel)
+        editorPanel.SetActive(open);
+
+        if (open)
         {
+            playerInput.SwitchCurrentActionMap("UI");
+
             PauseManager.instance.PauseGame();
         }
         else
         {
+            playerInput.SwitchCurrentActionMap("Player");
+
             PauseManager.instance.ResumeGame();
         }
     }

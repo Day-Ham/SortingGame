@@ -1236,5 +1236,7 @@ public class PlayerSkills : MonoBehaviour
             if (SteamManager.instance)
                 SteamManager.instance.SkillPurchased(3, skill3Level, 5);
         }
+
+        UpdateAllUI();
     }
 }
