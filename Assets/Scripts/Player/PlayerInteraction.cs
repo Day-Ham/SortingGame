@@ -62,7 +62,7 @@ public class PlayerInteraction : MonoBehaviour
     ItemSpawner spawner;
 
     [Header("Robot Buddy")]
-    [SerializeField] private GameObject robotBuddyShelfPromp;
+    [SerializeField] private GameObject quickPrompt;
 
     GameUIManager ui;
 
@@ -666,7 +666,11 @@ public class PlayerInteraction : MonoBehaviour
             Debug.Log("Trying to Place item");
             if (checker.isAssignedToBuddy)
             {
-                robotBuddyShelfPromp.SetActive(true);
+                TMP_Text prompt = quickPrompt.GetComponent<TMP_Text>();
+                if (prompt != null)
+                    prompt.text = "Robot Buddy is going to place something on that shelf. \r\nPlease choose a different shelf."; 
+
+                quickPrompt.SetActive(true);
                 return;
             }
 

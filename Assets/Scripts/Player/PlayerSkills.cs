@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
 using TMPro;
-using Unity.Burst.Intrinsics;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -123,6 +121,8 @@ public class PlayerSkills : MonoBehaviour
     public GameObject skillsMenu;
     [SerializeField] private Button closeButton;
     public bool isSecondarySelected;
+    [SerializeField] private GameObject quickPrompt;
+    private TMP_Text promptText;
 
     [Header("Steam Manager Check")]
     [SerializeField] private bool skillUsed;
@@ -160,6 +160,8 @@ public class PlayerSkills : MonoBehaviour
         skill1CooldownSlider.value = 1f;
         skill2CooldownSlider.value = 1f;
         skill3CooldownSlider.value = 1f;
+
+        promptText = quickPrompt.GetComponent<TMP_Text>();
 
         OnLoading();
         UpdateAllUI();
@@ -465,10 +467,22 @@ public class PlayerSkills : MonoBehaviour
             return;
 
         if (playerInteraction.heldItems.Count >= playerInteraction.MaxHeldItems)
+        {
+            if (promptText != null)
+                promptText.text = "Inventory is full";
+
+            quickPrompt.SetActive(true);
             return;
+        }
 
         if (playerInteraction.heldObject == null)
+        {
+            if (promptText != null)
+                promptText.text = "No held item";
+
+            quickPrompt.SetActive(true);
             return;
+        }
 
         Item heldItem = playerInteraction.heldObject.GetComponent<Item>();
 
@@ -512,6 +526,15 @@ public class PlayerSkills : MonoBehaviour
             }
         }
 
+        if (targets.Count == 0)
+        {
+            promptText = quickPrompt.GetComponent<TMP_Text>();
+            if (promptText != null)
+                promptText.text = "All " + displayName + " items have already been collected";
+            
+            quickPrompt.SetActive(true);
+            yield break;
+        }
         // Instantly freeze all targets on activation.
         foreach (Item item in targets)
         {
@@ -867,7 +890,13 @@ public class PlayerSkills : MonoBehaviour
             return;
 
         if (playerInteraction.heldItems.Count == 0)
+        {
+            if (promptText != null)
+                promptText.text = "No held item";
+
+            quickPrompt.SetActive(true);
             return;
+        }
 
         skill3Used = false;
         ShowStagingPoint();
@@ -912,6 +941,7 @@ public class PlayerSkills : MonoBehaviour
         }
 
         List<GameObject> backpackItems = new List<GameObject>(playerInteraction.heldItems);
+        bool isShelved = false;
 
         // Start with the item currently in hand.
         if (playerInteraction.heldObject != null &&
@@ -972,13 +1002,23 @@ public class PlayerSkills : MonoBehaviour
 
             skillUsed = true;
 
-            if(SteamManager.instance != null)
+            isShelved = true;
+
+            if (SteamManager.instance != null)
                 SteamManager.instance.SkillWasUsed();
 
             if (skill3Used)
                 skill3CooldownTimer = skill3Cooldown;
 
             yield return new WaitUntil(() => !matchingShelf.isPlacingItem && !playerInteraction.isPickingUp && !playerInteraction.isSwitching);
+        }
+
+        if (!isShelved)
+        {
+            if (promptText != null)
+                promptText.text = "No available shelves to put " + playerInteraction.heldObject.GetComponent<Item>().Data.displayName;
+
+            quickPrompt.SetActive(true);
         }
 
         HideStagingPoint();
