@@ -237,18 +237,25 @@ namespace UnityEngine.InputSystem.Samples.RebindUI
 
             public Sprite GetSprite(string controlPath)
             {
+                if (string.IsNullOrEmpty(controlPath))
+                    return null;
+
                 string key = controlPath.ToLowerInvariant();
 
-                if (key.Contains("/scroll/y"))
-                    return scrollWheel;
+                if (key.Contains("scroll"))
+                {
+                    if (key.EndsWith("/up"))
+                        return scrollUp;
 
-                if (key.Contains("/scroll/up"))
-                    return scrollUp;
+                    if (key.EndsWith("/down"))
+                        return scrollDown;
 
-                if (key.Contains("/scroll/down"))
-                    return scrollDown;
+                    if (key.EndsWith("/y"))
+                        return scrollWheel;
+                }
 
                 int slashIndex = key.LastIndexOf('/');
+
                 if (slashIndex >= 0)
                     key = key.Substring(slashIndex + 1);
 
