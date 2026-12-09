@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 2bd3c77e64058e94da872a76f1a6f519, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.19999999
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2bd3c77e64058e94da872a76f1a6f519, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.19999999
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2bd3c77e64058e94da872a76f1a6f519, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.19999999
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2bd3c77e64058e94da872a76f1a6f519, type: 3}
       propertyPath: m_LocalPosition.x
@@ -67,7 +67,11 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: 2bd3c77e64058e94da872a76f1a6f519, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 8de645630c0899245baef879cf06fe0f, type: 2}
+      objectReference: {fileID: -8901251530147325449, guid: 5c6d1b654ccea7f43ba0e2b4e0237937, type: 3}
+    - target: {fileID: -5754084199372789682, guid: 2bd3c77e64058e94da872a76f1a6f519, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 6681374882462626894, guid: 5c6d1b654ccea7f43ba0e2b4e0237937, type: 3}
     - target: {fileID: 919132149155446097, guid: 2bd3c77e64058e94da872a76f1a6f519, type: 3}
       propertyPath: m_Name
       value: Jamborite
@@ -94,10 +98,10 @@ PrefabInstance:
       addedObject: {fileID: -5939752236057922643}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2bd3c77e64058e94da872a76f1a6f519, type: 3}
       insertIndex: -1
-      addedObject: {fileID: -435832146460885231}
+      addedObject: {fileID: 2824592884802516472}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2bd3c77e64058e94da872a76f1a6f519, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 569661384599809735}
+      addedObject: {fileID: 1322281449890463644}
   m_SourcePrefab: {fileID: 100100000, guid: 2bd3c77e64058e94da872a76f1a6f519, type: 3}
 --- !u!23 &5100952269125910797 stripped
 MeshRenderer:
@@ -230,7 +234,7 @@ MonoBehaviour:
   - {fileID: 6233287328352631394}
   - {fileID: 7759738914535878976}
   - {fileID: 5100952269125910797}
---- !u!135 &-435832146460885231
+--- !u!135 &2824592884802516472
 SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -249,9 +253,9 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.69
-  m_Center: {x: -0.00000011920929, y: -0.000624001, z: -0.0005528927}
---- !u!65 &569661384599809735
+  m_Radius: 0.0068918513
+  m_Center: {x: 0.00013347343, y: 0.00003824681, z: -0.000005558133}
+--- !u!65 &1322281449890463644
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -270,5 +274,5 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.29948285, y: 2.540454, z: 2.3692482}
-  m_Center: {x: -0.0038567935, y: 0.0032329562, z: -0.00055290764}
+  m_Size: {x: 0.0030089426, y: 0.025173116, z: 0.023692474}
+  m_Center: {x: -0.00004448751, y: -0.0000062420963, z: -0.0000055588785}

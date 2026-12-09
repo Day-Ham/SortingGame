@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: d70dd26db3469b449b8595e2b5470c0e, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.2
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d70dd26db3469b449b8595e2b5470c0e, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.2
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d70dd26db3469b449b8595e2b5470c0e, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.2
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d70dd26db3469b449b8595e2b5470c0e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -67,7 +67,11 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: d70dd26db3469b449b8595e2b5470c0e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 8de645630c0899245baef879cf06fe0f, type: 2}
+      objectReference: {fileID: -8901251530147325449, guid: 5c6d1b654ccea7f43ba0e2b4e0237937, type: 3}
+    - target: {fileID: -5754084199372789682, guid: d70dd26db3469b449b8595e2b5470c0e, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 3087970037790732231, guid: 5c6d1b654ccea7f43ba0e2b4e0237937, type: 3}
     - target: {fileID: 919132149155446097, guid: d70dd26db3469b449b8595e2b5470c0e, type: 3}
       propertyPath: m_Name
       value: Obsidian
@@ -82,9 +86,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d70dd26db3469b449b8595e2b5470c0e, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 332248868506490690}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d70dd26db3469b449b8595e2b5470c0e, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 2362821231338402134}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d70dd26db3469b449b8595e2b5470c0e, type: 3}
       insertIndex: -1
@@ -95,33 +96,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d70dd26db3469b449b8595e2b5470c0e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3920299016764507695}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d70dd26db3469b449b8595e2b5470c0e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3303370034939081658}
   m_SourcePrefab: {fileID: 100100000, guid: d70dd26db3469b449b8595e2b5470c0e, type: 3}
 --- !u!1 &508856842448548276 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: d70dd26db3469b449b8595e2b5470c0e, type: 3}
   m_PrefabInstance: {fileID: 850823313698655461}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &332248868506490690
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 508856842448548276}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.5572243, y: 1.9180267, z: 1.566855}
-  m_Center: {x: -0.06010011, y: 0.20504448, z: 0.0113327205}
 --- !u!54 &2362821231338402134
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -238,6 +221,27 @@ MonoBehaviour:
   - {fileID: 883833860995705614}
   - {fileID: 5062740032723114097}
   - {fileID: 2021886340555313249}
+--- !u!65 &3303370034939081658
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 508856842448548276}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.0155722415, y: 0.019180266, z: 0.015668543}
+  m_Center: {x: -0.0006010425, y: 0.0020504456, z: 0.00011332333}
 --- !u!4 &883833860995705614 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d70dd26db3469b449b8595e2b5470c0e, type: 3}
