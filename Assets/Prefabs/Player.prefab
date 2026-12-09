@@ -3094,8 +3094,9 @@ MonoBehaviour:
   effectStartHeight: 1
   effectPulseScale: 1.15
   effectPulseDuration: 0.5
-  minSpinTurns: 0.075
-  maxSpinTurns: 0.125
+  minSpinTurns: -0.75
+  maxSpinTurns: 0.75
+  spinCycleDuration: 0.9
   lineMaterial: {fileID: 0}
   lineColor: {r: 0, g: 0.6511247, b: 1, a: 1}
   lineWidth: 0.1
@@ -3112,8 +3113,8 @@ MonoBehaviour:
   skill3BuySlider: {fileID: 0}
   skill3BuyBtn: {fileID: 0}
   skill3StagingPoint: {fileID: 218163094062333433}
-  skill3ItemDelay: 1
-  skill3TravelDuration: 1
+  skill3ItemDelay: 0.05
+  skill3TravelDuration: 0.1
   skill3StagingShowDuration: 0.25
   skill3StagingHideDuration: 0.2
   totalPointsSpent: 0
@@ -3248,7 +3249,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: -876546973899608171, guid: a9c19ddba92fc2e4c9335b9e70d15a47, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
