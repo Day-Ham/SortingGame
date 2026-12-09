@@ -62,6 +62,8 @@ public class PlayerSkills : MonoBehaviour
     [Header("Skill 2 Spin")]
     [SerializeField] private float minSpinTurns = 0.5f;
     [SerializeField] private float maxSpinTurns = 1.5f;
+    [Tooltip("Time for one spin cycle. Higher = slower rotation.")]
+    [SerializeField] private float spinCycleDuration = 0.9f;
 
     [Header("Skill 2 Lines")]
     [SerializeField] private Material lineMaterial;
@@ -76,6 +78,7 @@ public class PlayerSkills : MonoBehaviour
     private List<LineRenderer> skill2Lines = new List<LineRenderer>();
     private Dictionary<Item, GameObject> skill2EffectByItem = new Dictionary<Item, GameObject>();
     private Dictionary<Item, LineRenderer> skill2LineByItem = new Dictionary<Item, LineRenderer>();
+    private Dictionary<Item, Vector3> skill2SpinSpeeds = new Dictionary<Item, Vector3>();
     private bool skill2LinesActive;
     private Material runtimeLineMaterial;
 
@@ -99,8 +102,13 @@ public class PlayerSkills : MonoBehaviour
     [SerializeField] private float skill3ItemDelay = 0.25f;
     [Tooltip("How long each item takes to tween to the staging point.")]
     [SerializeField] private float skill3TravelDuration = 0.35f;
+    [Tooltip("How long the staging point takes to scale up when the skill starts.")]
+    [SerializeField] private float skill3StagingShowDuration = 0.25f;
+    [Tooltip("How long the staging point takes to scale back down when the skill ends.")]
+    [SerializeField] private float skill3StagingHideDuration = 0.2f;
 
     private bool skill3Used;
+    private Vector3 stagingPointScale = Vector3.one;
 
     [Header("Points")]
     [SerializeField] private int totalPointsSpent;
@@ -130,6 +138,12 @@ public class PlayerSkills : MonoBehaviour
 
         playerInteraction = GetComponent<PlayerInteraction>();
         currencyAndShelvedManager = FindAnyObjectByType<CurrencyAndShelvedCountManager>();
+
+        if (skill3StagingPoint != null)
+        {
+            stagingPointScale = skill3StagingPoint.localScale;
+            skill3StagingPoint.localScale = Vector3.zero;
+        }
     }
 
     private void Start()
@@ -157,6 +171,8 @@ public class PlayerSkills : MonoBehaviour
     {
         if (skill2LinesActive)
             UpdateSkillLines();
+
+        UpdateSkillSpins();
 
         if (UserInput.instance == null && PauseManager.instance == null) return;
 
@@ -526,7 +542,7 @@ public class PlayerSkills : MonoBehaviour
             }
 
             // Spin the target items continuously while they float and travel.
-            SpinSkillItems(targets, floatDuration);
+            SpinSkillItems(targets, spinCycleDuration);
         }
 
         // Float all matching items up together.
@@ -580,6 +596,7 @@ public class PlayerSkills : MonoBehaviour
             playerInteraction.AbsorbItem(item);
             DisableSkillEffect(item);
             DisableSkillLine(item);
+            skill2SpinSpeeds.Remove(item);
         }
 
         // Stop any spins on targets that didn't get absorbed.
@@ -661,25 +678,33 @@ public class PlayerSkills : MonoBehaviour
 
     private void SpinSkillItems(List<Item> targets, float duration)
     {
+        float cycle = Mathf.Max(0.01f, duration);
+
         foreach (Item item in targets)
         {
             if (item == null)
                 continue;
 
-            // Prevent spin tweens from stacking across skill uses.
-            item.transform.DOKill();
-
             float spinX = Random.Range(minSpinTurns, maxSpinTurns) * (Random.value < 0.5f ? -1f : 1f);
             float spinY = Random.Range(minSpinTurns, maxSpinTurns) * (Random.value < 0.5f ? -1f : 1f);
             float spinZ = Random.Range(minSpinTurns, maxSpinTurns) * (Random.value < 0.5f ? -1f : 1f);
 
-            item.transform.DOLocalRotate(
-                new Vector3(spinX, spinY, spinZ) * 360f,
-                duration,
-                RotateMode.FastBeyond360)
-                .SetEase(Ease.Linear)
-                .SetLoops(-1, LoopType.Incremental)
-                .SetLink(item.gameObject);
+            skill2SpinSpeeds[item] = new Vector3(spinX, spinY, spinZ) * 360f / cycle;
+        }
+    }
+
+    private void UpdateSkillSpins()
+    {
+        if (skill2SpinSpeeds.Count == 0)
+            return;
+
+        foreach (var pair in skill2SpinSpeeds)
+        {
+            Item item = pair.Key;
+            if (item == null)
+                continue;
+
+            item.transform.localEulerAngles += pair.Value * Time.deltaTime;
         }
     }
 
@@ -791,6 +816,7 @@ public class PlayerSkills : MonoBehaviour
         skill2Effects.Clear();
         skill2EffectByItem.Clear();
         skill2LineByItem.Clear();
+        skill2SpinSpeeds.Clear();
     }
 
     public void BuySkill2()
@@ -844,7 +870,33 @@ public class PlayerSkills : MonoBehaviour
             return;
 
         skill3Used = false;
+        ShowStagingPoint();
         StartCoroutine(ActivateSkill3Routine());
+    }
+
+    private void ShowStagingPoint()
+    {
+        if (skill3StagingPoint == null)
+            return;
+
+        skill3StagingPoint.DOKill();
+        skill3StagingPoint.localScale = Vector3.zero;
+        skill3StagingPoint
+            .DOScale(stagingPointScale, skill3StagingShowDuration)
+            .SetEase(Ease.OutBack)
+            .SetLink(skill3StagingPoint.gameObject);
+    }
+
+    private void HideStagingPoint()
+    {
+        if (skill3StagingPoint == null)
+            return;
+
+        skill3StagingPoint.DOKill();
+        skill3StagingPoint
+            .DOScale(Vector3.zero, skill3StagingHideDuration)
+            .SetEase(Ease.InBack)
+            .SetLink(skill3StagingPoint.gameObject);
     }
 
     IEnumerator ActivateSkill3Routine()
@@ -853,7 +905,11 @@ public class PlayerSkills : MonoBehaviour
             .OrderByDescending(shelf => shelf.heldItems.Count) 
             .ToArray();
 
-        if (shelves.Length == 0) yield break;
+        if (shelves.Length == 0)
+        {
+            HideStagingPoint();
+            yield break;
+        }
 
         List<GameObject> backpackItems = new List<GameObject>(playerInteraction.heldItems);
 
@@ -924,6 +980,8 @@ public class PlayerSkills : MonoBehaviour
 
             yield return new WaitUntil(() => !matchingShelf.isPlacingItem && !playerInteraction.isPickingUp && !playerInteraction.isSwitching);
         }
+
+        HideStagingPoint();
     }
 
     public void BuySkill3()
