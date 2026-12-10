@@ -15,6 +15,7 @@ public class PlayerSkills : MonoBehaviour
     [SerializeField] private float skill1Cooldown = 100f;
     private float skill1CooldownTimer;
     [SerializeField] private int skill1Level;
+    [SerializeField] private int skill1LevelMax = 5;
     [SerializeField] private int skill1InitialPrice;
     [SerializeField] private int skill1CurrentPrice;
     [SerializeField] private string highlightLayerName = "Highlight";
@@ -36,6 +37,7 @@ public class PlayerSkills : MonoBehaviour
     [SerializeField] private float skill2Cooldown = 110f;
     private float skill2CooldownTimer;
     [SerializeField] private int skill2Level;
+    [SerializeField] private int skill2LevelMax = 5;
     [SerializeField] private int skill2InitialPrice;
     [SerializeField] private int skill2CurrentPrice;
     [SerializeField] private GameObject skill2Icon;
@@ -84,6 +86,7 @@ public class PlayerSkills : MonoBehaviour
     [SerializeField] private float skill3Cooldown = 120f;
     private float skill3CooldownTimer;
     [SerializeField] private int skill3Level;
+    [SerializeField] private int skill3LevelMax = 5;
     [SerializeField] private int skill3InitialPrice;
     [SerializeField] private int skill3CurrentPrice;
     [SerializeField] private GameObject skill3Icon;
@@ -421,7 +424,7 @@ public class PlayerSkills : MonoBehaviour
 
     public void BuySkill1()
     {
-        if (skill1Level >= 5) return;
+        if (skill1Level >= skill1LevelMax) return;
 
         if (currencyAndShelvedManager.skillPoints < skill1CurrentPrice)
             return;
@@ -436,21 +439,20 @@ public class PlayerSkills : MonoBehaviour
         {
             skill1Icon.SetActive(true);
         }
-        else
+        else 
         {
             skill1Cooldown -= 20f;
             highlightDuration += 5f;
         }
 
         skill1CurrentPrice += Mathf.CeilToInt(skill1CurrentPrice * 0.5f);
-        Debug.Log("New Curent Skill 1 Price: " + skill1CurrentPrice);
 
         UpdateAllUI();
 
         FillBuySlider(skill1BuySlider, 5);
 
         if (SteamManager.instance != null)
-            SteamManager.instance.SkillPurchased(1, skill1Level, 5);
+            SteamManager.instance.SkillPurchased(1, skill1Level, skill1LevelMax);
 
         if (SaveManager.instance != null)
             SaveManager.instance.SaveGame();
@@ -850,7 +852,7 @@ public class PlayerSkills : MonoBehaviour
 
     public void BuySkill2()
     {
-        if (skill2Level >= 5) return;
+        if (skill2Level >= skill2LevelMax) return;
 
         if (currencyAndShelvedManager.skillPoints < skill2CurrentPrice)
             return;
@@ -878,7 +880,7 @@ public class PlayerSkills : MonoBehaviour
         FillBuySlider(skill2BuySlider, 5);
 
         if (SteamManager.instance != null)
-            SteamManager.instance.SkillPurchased(2, skill2Level, 5);
+            SteamManager.instance.SkillPurchased(2, skill2Level, skill2LevelMax);
         
 
         if (SaveManager.instance != null)
@@ -1039,7 +1041,7 @@ public class PlayerSkills : MonoBehaviour
 
     public void BuySkill3()
     {
-        if (skill3Level >= 5) return;
+        if (skill3Level >= skill3LevelMax) return;
 
         if (currencyAndShelvedManager.skillPoints < skill3CurrentPrice)
             return;
@@ -1067,14 +1069,22 @@ public class PlayerSkills : MonoBehaviour
         FillBuySlider(skill3BuySlider, 5);
 
         if (SteamManager.instance != null)
-            SteamManager.instance.SkillPurchased(3, skill3Level, 5);
+            SteamManager.instance.SkillPurchased(3, skill3Level, skill3LevelMax);
 
         if (SaveManager.instance != null)
             SaveManager.instance.SaveGame();
     }
     #endregion
-    private void UpdateUIPrices(int currentPrice, TMP_Text text, Button btn)
+    private void UpdateUIPrices(int currentPrice, TMP_Text text, Button btn, int skillLevel, int maxLevel)
     {
+        if (skillLevel >= maxLevel)
+        {
+            text.text = "MAX";
+            text.color = Color.white;
+            btn.interactable = false;
+            return;
+        }
+
         text.text = currentPrice.ToString("F0");
 
         if (currencyAndShelvedManager.skillPoints < currentPrice)
@@ -1089,11 +1099,11 @@ public class PlayerSkills : MonoBehaviour
         }
     }
 
-    private void UpdateAllUI()
+    private void UpdateAllUI(bool skillMaxed = false)
     {
-        UpdateUIPrices(skill1CurrentPrice, skill1PriceText, skill1BuyBtn);
-        UpdateUIPrices(skill2CurrentPrice, skill2PriceText, skill2BuyBtn);
-        UpdateUIPrices(skill3CurrentPrice, skill3PriceText, skill3BuyBtn);
+        UpdateUIPrices(skill1CurrentPrice, skill1PriceText, skill1BuyBtn, skill1Level, skill1LevelMax);
+        UpdateUIPrices(skill2CurrentPrice, skill2PriceText, skill2BuyBtn, skill2Level, skill2LevelMax);
+        UpdateUIPrices(skill3CurrentPrice, skill3PriceText, skill3BuyBtn, skill3Level, skill3LevelMax);
 
         skill1DescriptionText.text = $"Highlights all items that are of the same type as the currently held item for {highlightDuration}s";
         skill1CooldownText.text = $"Cooldown: {skill1Cooldown}s";

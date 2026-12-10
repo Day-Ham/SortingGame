@@ -228,6 +228,10 @@ public class SetsUIElementToSelectOnInteraction : MonoBehaviour
 
         if (secondaryUI == null) return;
 
+        // Check if secondary button is selectable
+        Button secondaryBtn = secondaryUI.GetComponent<Button>();
+        if (secondaryBtn == null || !secondaryBtn.interactable) return;
+
         // Keep the parent selected visually.
         Button btn = currentSelected.GetComponent<Button>();
 

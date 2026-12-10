@@ -1,7 +1,6 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.Purchasing;
 using UnityEngine.UI;
 
 public class PlayerUpgrade : MonoBehaviour
@@ -10,6 +9,7 @@ public class PlayerUpgrade : MonoBehaviour
     [SerializeField] private int capacityInitialPrice;
     [SerializeField] private int capacityCurrentPrice;
     [SerializeField] private int upgradeCapacity = 0;
+    [SerializeField] private int maxCapacity = 10;
     [SerializeField] private TMP_Text capacityPriceTxt;
     [SerializeField] private Slider upgradeCapacitySlider;
     [SerializeField] private Button capacityBuyBtn;
@@ -27,6 +27,7 @@ public class PlayerUpgrade : MonoBehaviour
     [SerializeField] private int reachInitialPrice;
     [SerializeField] private int reachCurrentPrice;
     [SerializeField] private int upgradeReach = 0;
+    [SerializeField] private int maxReach = 10;
     [SerializeField] private TMP_Text reachPriceTxt;
     [SerializeField] private Slider upgradeReachSlider;
     [SerializeField] private Button reachBuyBtn;
@@ -35,6 +36,7 @@ public class PlayerUpgrade : MonoBehaviour
     [SerializeField] private int jumpInitialPrice;
     [SerializeField] private int jumpCurrentPrice;
     [SerializeField] private int upgradeJump = 0;
+    [SerializeField] private int maxJump = 3;
     [SerializeField] private TMP_Text jumpPriceTxt;
     [SerializeField] private Slider upgradeJumpSlider;
     [SerializeField] private Button jumpBuyBtn;
@@ -43,6 +45,7 @@ public class PlayerUpgrade : MonoBehaviour
     [SerializeField] private int robotBuddyInitialPrice;
     [SerializeField] private int robotBuddyCurrentPrice;
     [SerializeField] private int boughtRobotBuddy = 0;
+    [SerializeField] private int maxRobotBuddy = 8;
     [SerializeField] private TMP_Text robotBuddyPriceTxt;
     [SerializeField] private Slider upgradeRobotBuddySlider;
     [SerializeField] private Button robotBuddyBuyBtn;
@@ -158,9 +161,9 @@ public class PlayerUpgrade : MonoBehaviour
         slider.value = 1f - (cooldownTimer / cooldownTime);
     }
 
-    public void FillBuySlider(Slider slider, int maxValue)
+    public void FillBuySlider(Slider slider, int slideValue, int maxValue)
     {
-        slider.value += 1f / maxValue;
+        slider.value += slideValue / maxValue;
     }
     #endregion
 
@@ -172,15 +175,15 @@ public class PlayerUpgrade : MonoBehaviour
         if (!TryBuyUpgrade(ref capacityCurrentPrice))
             return;
 
-        UpdateAllUIPrices();
-
         upgradeCapacity += 2;
         playerInteraction.UpgradeCapacity(2);
 
-        FillBuySlider(upgradeCapacitySlider, 5);
+        UpdateAllUIPrices();
+
+        FillBuySlider(upgradeCapacitySlider, upgradeCapacity, maxCapacity);
 
         if(SteamManager.instance != null)
-            SteamManager.instance.UpgradePurchased(0, upgradeCapacity, 10);
+            SteamManager.instance.UpgradePurchased(0, upgradeCapacity, maxCapacity);
 
         if (SaveManager.instance != null)
             SaveManager.instance.SaveGame();
@@ -194,12 +197,12 @@ public class PlayerUpgrade : MonoBehaviour
         if (!TryBuyUpgrade(ref sprintCurrentPrice))
             return;
 
-        UpdateAllUIPrices();
-
         canSprint = true;
         playerMovement.UnlockSprint();
 
-        FillBuySlider(upgradeSprintSlider, 1);
+        UpdateAllUIPrices();
+
+        FillBuySlider(upgradeSprintSlider, 1, 1);
 
         if (SteamManager.instance != null)
             SteamManager.instance.UpgradePurchased(1, 1, 1);
@@ -216,16 +219,16 @@ public class PlayerUpgrade : MonoBehaviour
         if (!TryBuyUpgrade(ref reachCurrentPrice))
             return;
 
-        UpdateAllUIPrices();
-
         upgradeReach += 2;
 
         playerInteraction.UpgradeReach(2);
 
-        FillBuySlider(upgradeReachSlider, 5);
+        UpdateAllUIPrices();
+
+        FillBuySlider(upgradeReachSlider, upgradeReach, maxReach);
 
         if (SteamManager.instance != null)
-            SteamManager.instance.UpgradePurchased(2, upgradeReach, 10);
+            SteamManager.instance.UpgradePurchased(2, upgradeReach, maxReach);
 
         if (SaveManager.instance != null)
             SaveManager.instance.SaveGame();
@@ -239,16 +242,16 @@ public class PlayerUpgrade : MonoBehaviour
         if (!TryBuyUpgrade(ref jumpCurrentPrice))
             return;
 
-        UpdateAllUIPrices();
-
         upgradeJump++;
 
         playerMovement.UpgradeJump();
 
-        FillBuySlider(upgradeJumpSlider, 3);
+        UpdateAllUIPrices();
+
+        FillBuySlider(upgradeJumpSlider, upgradeJump, maxJump);
 
         if (SteamManager.instance != null)
-            SteamManager.instance.UpgradePurchased(3, upgradeJump, 3);
+            SteamManager.instance.UpgradePurchased(3, upgradeJump, maxJump);
 
         if (SaveManager.instance != null)
             SaveManager.instance.SaveGame();
@@ -260,8 +263,6 @@ public class PlayerUpgrade : MonoBehaviour
 
         if (!TryBuyUpgrade(ref robotBuddyCurrentPrice)) return;
 
-        UpdateAllUIPrices();
-
         boughtRobotBuddy++;
        
         if (SteamManager.instance != null)
@@ -269,17 +270,27 @@ public class PlayerUpgrade : MonoBehaviour
 
         robotBuddySpawner.SpawnRobotBuddy();
 
-        FillBuySlider(upgradeRobotBuddySlider, 3);
+        UpdateAllUIPrices();
+
+        FillBuySlider(upgradeRobotBuddySlider, boughtRobotBuddy, maxRobotBuddy);
         
         if (SteamManager.instance != null)
-            SteamManager.instance.UpgradePurchased(5, boughtRobotBuddy, 3);
+            SteamManager.instance.UpgradePurchased(5, boughtRobotBuddy, maxRobotBuddy);
 
         if (SaveManager.instance != null)
             SaveManager.instance.SaveGame();
     }
 
-    private void UpdateUIPrices(int currentPrice, TMP_Text text, Button btn)
+    private void UpdateUIPrices(int currentPrice, TMP_Text text, Button btn, bool maxedUpgrade)
     {
+        if (maxedUpgrade)
+        {
+            text.text = "MAX";
+            text.color = Color.white;
+            btn.interactable = false;
+            return;
+        }
+
         text.text = currentPrice.ToString("F0");
         
         if (currencyAndShelvedManager.upgradePoints < currentPrice)
@@ -296,11 +307,11 @@ public class PlayerUpgrade : MonoBehaviour
 
     private void UpdateAllUIPrices()
     {
-        UpdateUIPrices(capacityCurrentPrice, capacityPriceTxt, capacityBuyBtn);
-        UpdateUIPrices(sprintCurrentPrice, sprintPriceTxt, sprintBuyBtn);
-        UpdateUIPrices(reachCurrentPrice, reachPriceTxt, reachBuyBtn);
-        UpdateUIPrices(jumpCurrentPrice, jumpPriceTxt, jumpBuyBtn);
-        UpdateUIPrices(robotBuddyCurrentPrice, robotBuddyPriceTxt, robotBuddyBuyBtn);
+        UpdateUIPrices(capacityCurrentPrice, capacityPriceTxt, capacityBuyBtn, (upgradeCapacity >= maxCapacity));
+        UpdateUIPrices(sprintCurrentPrice, sprintPriceTxt, sprintBuyBtn, canSprint);
+        UpdateUIPrices(reachCurrentPrice, reachPriceTxt, reachBuyBtn, (upgradeReach >= maxReach));
+        UpdateUIPrices(jumpCurrentPrice, jumpPriceTxt, jumpBuyBtn, (upgradeJump >= maxJump));
+        UpdateUIPrices(robotBuddyCurrentPrice, robotBuddyPriceTxt, robotBuddyBuyBtn, (boughtRobotBuddy >= maxRobotBuddy));
     }
 
     #endregion
@@ -309,38 +320,38 @@ public class PlayerUpgrade : MonoBehaviour
     {
         for (int i = 0; i < upgradeCapacity; i += 2)
         {
-            FillBuySlider(upgradeCapacitySlider, 5);
+            FillBuySlider(upgradeCapacitySlider, upgradeCapacity, maxCapacity);
             if (SteamManager.instance != null)
-                SteamManager.instance.UpgradePurchased(0, upgradeCapacity, 10);
+                SteamManager.instance.UpgradePurchased(0, upgradeCapacity, maxCapacity);
         }
 
         if (canSprint)
         {
             playerMovement.UnlockSprint();
-            FillBuySlider(upgradeSprintSlider, 1);
+            FillBuySlider(upgradeSprintSlider, 1, 1);
             if (SteamManager.instance != null)
                 SteamManager.instance.UpgradePurchased(1, 1, 1);
         }
 
         for (int i = 0; i < upgradeReach; i += 2)
         {
-            FillBuySlider(upgradeReachSlider, 5);
+            FillBuySlider(upgradeReachSlider, upgradeReach, maxReach);
             if (SteamManager.instance != null)
-                SteamManager.instance.UpgradePurchased(2, upgradeReach, 10);
+                SteamManager.instance.UpgradePurchased(2, upgradeReach, maxReach);
         }
 
         for (int i = 0; i < upgradeJump; i++)
         {
-            FillBuySlider(upgradeJumpSlider, 3);
+            FillBuySlider(upgradeJumpSlider, upgradeJump, maxJump);
             if (SteamManager.instance != null)
-                SteamManager.instance.UpgradePurchased(3, upgradeJump, 3);
+                SteamManager.instance.UpgradePurchased(3, upgradeJump, maxJump);
         }
 
         for (int i = 0; i < boughtRobotBuddy; i++)
         {
-            FillBuySlider(upgradeRobotBuddySlider, 3);
+            FillBuySlider(upgradeRobotBuddySlider, boughtRobotBuddy, maxRobotBuddy);
             if (SteamManager.instance != null)
-                SteamManager.instance.UpgradePurchased(5, boughtRobotBuddy, 3);
+                SteamManager.instance.UpgradePurchased(5, boughtRobotBuddy, maxRobotBuddy);
         }
 
         UpdateAllUIPrices();
@@ -465,7 +476,7 @@ public class PlayerUpgrade : MonoBehaviour
     public void BuyMaxUpgradess()
     {
         //Capacity
-        for (int i = 0; i<5; i++)
+        for (int i = 0; i < maxCapacity; i++)
         {
             if (upgradeCapacity >= 10)
                 break;
@@ -474,9 +485,9 @@ public class PlayerUpgrade : MonoBehaviour
 
             playerInteraction.UpgradeCapacity(2);
 
-            FillBuySlider(upgradeCapacitySlider, 5);
+            FillBuySlider(upgradeCapacitySlider, upgradeCapacity, maxCapacity);
             if (SteamManager.instance != null)
-                SteamManager.instance.UpgradePurchased(0, upgradeCapacity, 10);
+                SteamManager.instance.UpgradePurchased(0, upgradeCapacity, maxCapacity);
         }
 
         //Sprint
@@ -484,13 +495,13 @@ public class PlayerUpgrade : MonoBehaviour
         {
             canSprint = true;
             playerMovement.UnlockSprint();
-            FillBuySlider(upgradeSprintSlider, 1);
+            FillBuySlider(upgradeSprintSlider, 1, 1);
             if (SteamManager.instance != null)
                 SteamManager.instance.UpgradePurchased(1, 1, 1);
         }
 
         //Reach
-        for (int i = 0; i < 5; i++)
+        for (int i = 0; i < maxReach; i++)
         {
             if (upgradeReach >= 10f)
                 break;
@@ -499,13 +510,13 @@ public class PlayerUpgrade : MonoBehaviour
 
             playerInteraction.UpgradeReach(2);
 
-            FillBuySlider(upgradeReachSlider, 5);
+            FillBuySlider(upgradeReachSlider, upgradeReach, maxReach);
             if (SteamManager.instance != null)
-                SteamManager.instance.UpgradePurchased(2, upgradeReach, 10);
+                SteamManager.instance.UpgradePurchased(2, upgradeReach, maxReach);
         }
 
         //Jump
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < maxJump; i++)
         {
             if (upgradeJump >= 3) break;
 
@@ -513,27 +524,25 @@ public class PlayerUpgrade : MonoBehaviour
 
             playerMovement.UpgradeJump();
 
-            FillBuySlider(upgradeJumpSlider, 3);
+            FillBuySlider(upgradeJumpSlider, upgradeJump, maxJump);
             if (SteamManager.instance != null)
-                SteamManager.instance.UpgradePurchased(3, upgradeJump, 3);
+                SteamManager.instance.UpgradePurchased(3, upgradeJump, maxJump);
         }
     }
 
     public void BuyAllRobotBuddies()
     {
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < maxRobotBuddy; i++)
         {
-            if (boughtRobotBuddy >= 3) return;
+            if (boughtRobotBuddy >= maxRobotBuddy) return;
 
             boughtRobotBuddy++;
 
             robotBuddySpawner.SpawnRobotBuddy();
 
-            FillBuySlider(upgradeRobotBuddySlider, 3);
+            FillBuySlider(upgradeRobotBuddySlider, boughtRobotBuddy, maxRobotBuddy);
             if (SteamManager.instance != null)
-                SteamManager.instance.UpgradePurchased(5, boughtRobotBuddy, 3);
+                SteamManager.instance.UpgradePurchased(5, boughtRobotBuddy, maxRobotBuddy);
         }
-    }
-
-    
+    }  
 }
