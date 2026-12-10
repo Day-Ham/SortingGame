@@ -9,6 +9,16 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Camera_Colors
     second: {fileID: 2100000, guid: 1aa6643c37b60f747b6f08447bd89bd8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Camera_Emmision
+    second: {fileID: 2100000, guid: 27b929c5484c5ad46977852470439817, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: gradient Camera
+    second: {fileID: 2800000, guid: a2e124dd1afa2834dacadd4374f00e89, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -81,8 +91,8 @@ ModelImporter:
     useFileScale: 1
     strictVertexDataChecks: 0
   tangentSpace:
-    normalSmoothAngle: 60
-    normalImportMode: 0
+    normalSmoothAngle: 180
+    normalImportMode: 1
     tangentImportMode: 3
     normalCalculationMode: 4
     legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
