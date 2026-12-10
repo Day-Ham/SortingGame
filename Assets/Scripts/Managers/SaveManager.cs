@@ -47,8 +47,8 @@ public class SaveManager : MonoBehaviour
             checker.CleanAndReorganize();
         }
 
-        RobotBuddy[] robots = FindObjectsByType<RobotBuddy>();
-        foreach (RobotBuddy robot in robots)
+        RobotBuddyPile[] robots = FindObjectsByType<RobotBuddyPile>();
+        foreach (RobotBuddyPile robot in robots)
         {
             robot.CleanAndReorganize();
         }

@@ -449,7 +449,7 @@ public class PlayerSkills : MonoBehaviour
 
         UpdateAllUI();
 
-        FillBuySlider(skill1BuySlider, 5);
+        FillBuySlider(skill1BuySlider, skill1Level, skill1LevelMax);
 
         if (SteamManager.instance != null)
             SteamManager.instance.SkillPurchased(1, skill1Level, skill1LevelMax);
@@ -877,7 +877,7 @@ public class PlayerSkills : MonoBehaviour
 
         UpdateAllUI();
 
-        FillBuySlider(skill2BuySlider, 5);
+        FillBuySlider(skill2BuySlider, skill2Level, skill2LevelMax);
 
         if (SteamManager.instance != null)
             SteamManager.instance.SkillPurchased(2, skill2Level, skill2LevelMax);
@@ -1066,7 +1066,7 @@ public class PlayerSkills : MonoBehaviour
 
         UpdateAllUI();
 
-        FillBuySlider(skill3BuySlider, 5);
+        FillBuySlider(skill3BuySlider, skill3Level, skill3LevelMax);
 
         if (SteamManager.instance != null)
             SteamManager.instance.SkillPurchased(3, skill3Level, skill3LevelMax);
@@ -1151,7 +1151,7 @@ public class PlayerSkills : MonoBehaviour
     {
         if (skillUsed)
         {
-            if(SteamManager.instance)
+            if (SteamManager.instance != null)
                 SteamManager.instance.SkillWasUsed();
         }
 
@@ -1166,23 +1166,23 @@ public class PlayerSkills : MonoBehaviour
 
         for (int i = 0; i < skill1Level; i++)
         {
-            FillBuySlider(skill1BuySlider, 5);
-            if (SteamManager.instance)
-                SteamManager.instance.SkillPurchased(1, skill1Level, 5);
+            FillBuySlider(skill1BuySlider, skill1Level, skill1LevelMax);
+            if (SteamManager.instance != null)
+                SteamManager.instance.SkillPurchased(1, skill1Level, skill1LevelMax);
         }
 
         for (int i = 0; i < skill2Level; i++)
         {
-            FillBuySlider(skill2BuySlider, 5);
-            if (SteamManager.instance)
-                SteamManager.instance.SkillPurchased(2, skill2Level, 5);
+            FillBuySlider(skill2BuySlider, skill2Level, skill2LevelMax);
+            if (SteamManager.instance != null)
+                SteamManager.instance.SkillPurchased(2, skill2Level, skill2LevelMax);
         }
 
         for (int i = 0; i < skill3Level; i++)
         {
-            FillBuySlider(skill3BuySlider, 5);
-            if (SteamManager.instance)
-                SteamManager.instance.SkillPurchased(3, skill3Level, 5);
+            FillBuySlider(skill3BuySlider, skill3Level, skill3LevelMax);
+            if (SteamManager.instance != null)
+                SteamManager.instance.SkillPurchased(3, skill3Level, skill3LevelMax);
         }
 
         UpdateAllUI();
@@ -1193,9 +1193,9 @@ public class PlayerSkills : MonoBehaviour
         slider.value = 1f - (cooldownTimer / cooldownTime);
     }
 
-    public void FillBuySlider(Slider slider, int maxValue)
+    public void FillBuySlider(Slider slider, int slideValue, int maxValue)
     {
-        slider.value += 1f / maxValue;
+        slider.value = (float)slideValue / maxValue;
     }
 
     public void ResetSkills()
@@ -1250,11 +1250,11 @@ public class PlayerSkills : MonoBehaviour
             }
 
             skill1CurrentPrice += Mathf.CeilToInt(skill1CurrentPrice * 0.5f);
-            FillBuySlider(skill1BuySlider, 5);
-            if (SteamManager.instance)
-                SteamManager.instance.SkillPurchased(1, skill1Level, 5);
+            FillBuySlider(skill1BuySlider, skill1Level, skill1LevelMax);
+            if (SteamManager.instance != null)
+                SteamManager.instance.SkillPurchased(1, skill1Level, skill1LevelMax);
         }
-
+        
         //Skill 2
         for (int i = 0; i<5; i++)
         {
@@ -1272,9 +1272,9 @@ public class PlayerSkills : MonoBehaviour
             }
 
             skill2CurrentPrice += Mathf.CeilToInt(skill2CurrentPrice * 0.5f);
-            FillBuySlider(skill2BuySlider, 5);
-            if (SteamManager.instance)
-                SteamManager.instance.SkillPurchased(2, skill2Level, 5);
+            FillBuySlider(skill2BuySlider, skill2Level, skill2LevelMax);
+            if (SteamManager.instance != null)
+                SteamManager.instance.SkillPurchased(2, skill2Level, skill2LevelMax);
         }
 
         //Skill 3
@@ -1295,9 +1295,9 @@ public class PlayerSkills : MonoBehaviour
 
             skill3CurrentPrice += Mathf.CeilToInt(skill3CurrentPrice * 0.5f);
 
-            FillBuySlider(skill3BuySlider, 5);
-            if (SteamManager.instance)
-                SteamManager.instance.SkillPurchased(3, skill3Level, 5);
+            FillBuySlider(skill3BuySlider, skill3Level, skill3LevelMax);
+            if (SteamManager.instance != null)
+                SteamManager.instance.SkillPurchased(3, skill3Level, skill3LevelMax);
         }
 
         UpdateAllUI();

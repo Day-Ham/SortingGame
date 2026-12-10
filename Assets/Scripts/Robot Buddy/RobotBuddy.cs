@@ -84,7 +84,8 @@ public class RobotBuddy : MonoBehaviour
             Debug.Log($"Robot lost {targetItem.name} to another holder. Initiating chase!");
             isChasingStolenItem = true;
 
-            SteamManager.instance.StealFromRobotBuddy();
+            if (SteamManager.instance != null)
+                SteamManager.instance.StealFromRobotBuddy();
             
             ResetToPickUp();
         }
@@ -352,17 +353,17 @@ public class RobotBuddy : MonoBehaviour
         {
             if (shelf.IsItemValid(targetItem))
             {
-                if (shelf.isAssignedToBuddy)
-                {
-                    if (shelf.robotList[0].targetItem.Data.displayName != targetItem.Data.displayName)
-                    {
-                        continue;
-                    }
-                }
+                //if (shelf.isAssignedToBuddy)
+                //{
+                //    if (shelf.robotList[0].targetItem.Data.displayName != targetItem.Data.displayName)
+                //    {
+                //        continue;
+                //    }
+                //}
 
                 targetItemChecker = shelf;
                 targetShelf = shelf.gameObject;
-                targetItemChecker.AssignToBuddy(true, this);
+                //targetItemChecker.AssignToBuddy(true, this);
                 break;
             }
         }
@@ -379,7 +380,7 @@ public class RobotBuddy : MonoBehaviour
 
     IEnumerator PlaceItemOnShelf()
     {
-        yield return new WaitUntil(() => !targetItemChecker.isPlacingItem && targetItemChecker.currentItem == null && targetItemChecker.robotList[0] == this); // makes sure the shelf is not busy doing anything
+        yield return new WaitUntil(() => !targetItemChecker.isPlacingItem && targetItemChecker.currentItem == null /*&& targetItemChecker.robotList[0] == this*/); // makes sure the shelf is not busy doing anything
        
         //change move speed of placing items of the shelf for slower effect;
         targetItemChecker.moveSpeed = putDownSpeed;
@@ -442,7 +443,7 @@ public class RobotBuddy : MonoBehaviour
 
     private void ResetTargetShelf()
     {
-        targetItemChecker.AssignToBuddy(false, this);
+        //targetItemChecker.AssignToBuddy(false, this);
         targetShelf = null;
         targetItemChecker = null;
     }

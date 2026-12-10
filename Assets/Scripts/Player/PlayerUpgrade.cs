@@ -163,7 +163,7 @@ public class PlayerUpgrade : MonoBehaviour
 
     public void FillBuySlider(Slider slider, int slideValue, int maxValue)
     {
-        slider.value += slideValue / maxValue;
+        slider.value = (float)slideValue / maxValue;
     }
     #endregion
 
@@ -432,11 +432,11 @@ public class PlayerUpgrade : MonoBehaviour
     public void ResetRobotBuddy()
     {
         //Robots
-        RobotBuddy[] robots = Object.FindObjectsByType<RobotBuddy>();
+        RobotBuddyPile[] robots = Object.FindObjectsByType<RobotBuddyPile>();
 
         if (robots.Length == 0) return;
 
-        foreach (RobotBuddy robot in robots)
+        foreach (RobotBuddyPile robot in robots)
         {
             Item item = robot.targetItem;
             if (item != null)
@@ -452,20 +452,20 @@ public class PlayerUpgrade : MonoBehaviour
             Destroy(robot.gameObject);
         }
 
-        // Shelves
-        ItemChecker[] shelves = Object.FindObjectsByType<ItemChecker>();
+        //// Shelves
+        //ItemChecker[] shelves = Object.FindObjectsByType<ItemChecker>();
 
-        if (shelves.Length == 0) return;
+        //if (shelves.Length == 0) return;
         
-        foreach (ItemChecker shelf in shelves)
-        {
-            if (!shelf.isAssignedToBuddy && shelf.robotList.Count == 0) continue;
+        //foreach (ItemChecker shelf in shelves)
+        //{
+        //    if (!shelf.isAssignedToBuddy && shelf.robotList.Count == 0) continue;
 
-            shelf.isAssignedToBuddy = false;
-            shelf.robotList.Clear();
+        //    shelf.isAssignedToBuddy = false;
+        //    shelf.robotList.Clear();
 
-            shelf.moveSpeed = shelf.initialMoveSpeed;
-        }
+        //    shelf.moveSpeed = shelf.initialMoveSpeed;
+        //}
 
         boughtRobotBuddy = 0;
         upgradeRobotBuddySlider.value = 0f;
