@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class ItemChecker : MonoBehaviour
 {
@@ -47,9 +46,9 @@ public class ItemChecker : MonoBehaviour
     [Header("Completion FX")]
     [SerializeField] private ParticleSystem completeParticles;
 
-    //[Header("Robot Buddy")]
-    //public bool isAssignedToBuddy;
-    //public List<RobotBuddy> robotList;
+    [Header("Robot Buddy")]
+    public bool isAssignedToBuddy;
+    public List<RobotBuddy> robotList;
 
     private GameUIManager ui;
 
@@ -738,15 +737,15 @@ public class ItemChecker : MonoBehaviour
         UpdateUI();
     }
 
-    //public void AssignToBuddy(bool assigned, RobotBuddyPile robot)
-    //{
-    //    if (assigned)
-    //        robotList.Add(robot);
-    //    else
-    //        robotList.Remove(robot);
+    public void AssignToBuddy(bool assigned, RobotBuddy robot)
+    {
+        if (assigned)
+            robotList.Add(robot);
+        else
+            robotList.Remove(robot);
 
-    //    isAssignedToBuddy = robotList.Count > 0;
-    //}
+        isAssignedToBuddy = robotList.Count > 0;
+    }
 
 
     private IEnumerator ScrambleDisplayName()

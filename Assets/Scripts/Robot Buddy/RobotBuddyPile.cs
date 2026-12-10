@@ -1,12 +1,12 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.AI;
 
 public class RobotBuddyPile : MonoBehaviour
 {
-    private enum DestinationType
+    public enum DestinationType
     {
         None,
         Item,
@@ -38,11 +38,11 @@ public class RobotBuddyPile : MonoBehaviour
     [SerializeField] private DestinationType destinationType;
     private Vector3 targetDestination;
 
-
     [Header("State")]
     [SerializeField] private bool isPickingUp;
     [SerializeField] private bool isChasingStolenItem;
     [SerializeField] private bool isRoaming;
+    public bool isResetting;
 
     [Header("Random Roaming")]
     [SerializeField] private float roamWaitTimeMax = 5f;
@@ -64,6 +64,7 @@ public class RobotBuddyPile : MonoBehaviour
     {
         itemSpawner = FindAnyObjectByType<ItemSpawner>();
         player = FindAnyObjectByType<PlayerInteraction>();
+        destinationType = DestinationType.None;
     }
 
     private void Start()
@@ -77,11 +78,16 @@ public class RobotBuddyPile : MonoBehaviour
         }
 
         SetTractorBeamActive(false);
-        destinationType = DestinationType.None;
     }
 
     private void Update()
     {     
+        if (isResetting)
+        {
+            StartCoroutine(ResetRobotBuddy());
+            return;
+        }
+
         if (targetItem != null && targetItem.HeldBy == player.transform && !isChasingStolenItem) // if target item is stolen by player
         {
             Debug.Log($"Robot lost {targetItem.name} to another holder. Initiating chase!");
@@ -239,8 +245,8 @@ public class RobotBuddyPile : MonoBehaviour
                 if(Vector3.Distance(pilePos, targetItem.transform.position) > validPileDistance)
                 {
                     // target item is not part of the pile, set pilePosition
-                    float x = Random.Range(-validPileDistance*0.75f, validPileDistance * 0.75f);
-                    float z = Random.Range(-validPileDistance * 0.75f, validPileDistance * 0.75f);
+                    float x = Random.Range(-validPileDistance*0.4f, validPileDistance * 0.4f);
+                    float z = Random.Range(-validPileDistance * 0.4f, validPileDistance * 0.4f);
                     pilePosition = new Vector3(pilePos.x + x, pilePos.y, pilePos.z + z);
                     pileFound = true;
                 }
@@ -392,6 +398,7 @@ public class RobotBuddyPile : MonoBehaviour
         }
 
         isPickingUp = false;
+        isResetting = false;
         destinationType = DestinationType.None;
         pileFound = false;
 
@@ -448,6 +455,15 @@ public class RobotBuddyPile : MonoBehaviour
         agent.SetDestination(patrolPoints[patrolIndex].position);
     }
 
+    private IEnumerator ResetRobotBuddy()
+    {
+        DropItem();
+
+        yield return new WaitUntil(() => !isResetting);
+
+        Destroy(gameObject);
+    }
+
     public void CleanAndReorganize()
     {
         Debug.Log($"{name} has {transform.childCount} children before cleaning.");
@@ -464,6 +480,7 @@ public class RobotBuddyPile : MonoBehaviour
             heldItem = targetItem;
             item.Held(true, transform);
 
+            destinationType = DestinationType.Pile;
             Rigidbody rb = targetItem.GetComponent<Rigidbody>();
 
             if (rb != null)

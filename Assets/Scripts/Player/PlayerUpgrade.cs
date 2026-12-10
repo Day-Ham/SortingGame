@@ -441,15 +441,16 @@ public class PlayerUpgrade : MonoBehaviour
             Item item = robot.targetItem;
             if (item != null)
             {
-                robot.targetItem = null;
+                robot.isResetting = true;
 
-                if (item.HeldBy == robot.transform)
-                {
-                    item.Held(false);
-                    item.transform.SetParent(FindAnyObjectByType<ItemSpawner>().transform);
-                }
+                //robot.targetItem = null;
+
+                //if (item.HeldBy == robot.transform)
+                //{
+                //    item.Held(false);
+                //    item.transform.SetParent(FindAnyObjectByType<ItemSpawner>().transform);
+                //}
             }
-            Destroy(robot.gameObject);
         }
 
         //// Shelves
