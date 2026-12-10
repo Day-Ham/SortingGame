@@ -49,7 +49,7 @@ public class ItemChecker : MonoBehaviour
 
     [Header("Robot Buddy")]
     public bool isAssignedToBuddy;
-    public List<RobotBuddyPiler> robotList;
+    public List<RobotBuddy> robotList;
 
     private GameUIManager ui;
 
@@ -738,7 +738,7 @@ public class ItemChecker : MonoBehaviour
         UpdateUI();
     }
 
-    public void AssignToBuddy(bool assigned, RobotBuddyPiler robot)
+    public void AssignToBuddy(bool assigned, RobotBuddy robot)
     {
         if (assigned)
             robotList.Add(robot);
