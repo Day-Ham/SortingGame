@@ -262,17 +262,26 @@ public class SettingsManager : MonoBehaviour
     }
     #endregion
 
+
+
     #region Video Settings
+
+    private List<Resolution> uniqueResolutions = new List<Resolution>();
+
     private void InitializeVideoSettings()
     {
-        //Fullscreen
+        // Fullscreen
         bool isFullscreen = PlayerPrefs.GetInt(FullscreenKey, 1) == 1;
+
         fullscreenToggle.SetIsOnWithoutNotify(isFullscreen);
         FullscreenToggle(isFullscreen);
+
         fullscreenToggle.onValueChanged.AddListener(FullscreenToggle);
 
-        // Resolution
+        //Resolution
         allResolutions = Screen.resolutions;
+
+        uniqueResolutions.Clear();
         resolutionDropdown.ClearOptions();
 
         List<string> resolutionOptions = new List<string>();
@@ -287,28 +296,32 @@ public class SettingsManager : MonoBehaviour
         {
             Resolution resolution = allResolutions[i];
 
-            string resolutionText = resolution.width + " x " + resolution.height;
+            bool alreadyExists = uniqueResolutions.Exists(r => r.width == resolution.width && r.height == resolution.height);
 
-            // Skip duplicate resolutions
-            if (resolutionOptions.Contains(resolutionText))
+            if (alreadyExists)
+            {
                 continue;
+            }
 
-            resolutionOptions.Add(resolutionText);
+            uniqueResolutions.Add(resolution);
+
+            resolutionOptions.Add( resolution.width + " x " + resolution.height);
+
+            int index = uniqueResolutions.Count - 1;
 
             if (resolution.width == Screen.width && resolution.height == Screen.height)
             {
-                currentResolutionIndex = resolutionOptions.Count - 1;
+                currentResolutionIndex = index;
             }
 
             if (resolution.width == savedWidth && resolution.height == savedHeight)
             {
-                savedResolutionIndex = resolutionOptions.Count - 1;
+                savedResolutionIndex = index;
             }
         }
 
         resolutionDropdown.AddOptions(resolutionOptions);
 
-        // Use saved resolution if available, otherwise current resolution
         int selectedResolutionIndex;
 
         if (savedResolutionIndex != -1)
@@ -323,10 +336,8 @@ public class SettingsManager : MonoBehaviour
         resolutionDropdown.SetValueWithoutNotify(selectedResolutionIndex);
         resolutionDropdown.RefreshShownValue();
 
-        //Apply resolution
         SetResolution(selectedResolutionIndex);
 
-        //Add listener
         resolutionDropdown.onValueChanged.AddListener(SetResolution);
     }
 
@@ -340,18 +351,21 @@ public class SettingsManager : MonoBehaviour
 
     public void SetResolution(int resolutionIndex)
     {
-        if (resolutionIndex < 0 || resolutionIndex >= allResolutions.Length)
+        if (resolutionIndex < 0 ||
+            resolutionIndex >= uniqueResolutions.Count)
+        {
             return;
+        }
 
-        Resolution resolution = allResolutions[resolutionIndex];
+        Resolution resolution = uniqueResolutions[resolutionIndex];
 
-        Screen.SetResolution(resolution.width, resolution.height, Screen.fullScreen);
+        Screen.SetResolution( resolution.width, resolution.height, Screen.fullScreen);
 
-        //Save resolution dimensions
-        PlayerPrefs.SetInt("ResolutionWidth", resolution.width);
-        PlayerPrefs.SetInt("ResolutionHeight", resolution.height);
+        PlayerPrefs.SetInt(ResolutionWidthKey, resolution.width);
+        PlayerPrefs.SetInt(ResolutionHeightKey, resolution.height);
 
         PlayerPrefs.Save();
     }
+
     #endregion
 }
