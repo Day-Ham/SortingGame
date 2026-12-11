@@ -4,6 +4,7 @@ using System.Linq;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
@@ -111,6 +112,25 @@ public class PlayerSkills : MonoBehaviour
     private bool skill3Used;
     private Vector3 stagingPointScale = Vector3.one;
 
+    [Header("Skill 4")]
+    [SerializeField] private float boostDuration = 15f;
+    private float boostTimer;
+    [SerializeField] private float skill4Cooldown = 120f;
+    private float skill4CooldownTimer;
+    [SerializeField] private int skill4Level;
+    [SerializeField] private int skill4LevelMax = 5;
+    [SerializeField] private int skill4InitialPrice;
+    [SerializeField] private int skill4CurrentPrice;
+    [SerializeField] private GameObject skill4Icon;
+    [SerializeField] private TMP_Text skill4DescriptionText;
+    [SerializeField] private TMP_Text skill4CooldownText;
+    [SerializeField] private Slider skill4CooldownSlider;
+    [SerializeField] private TMP_Text skill4PriceText;
+    [SerializeField] private Slider skill4BuySlider;
+    [SerializeField] private Button skill4BuyBtn;
+    [SerializeField] private float initialSpeed = 2f;
+    [SerializeField] private float boostedSpeed = 7f;
+
     [Header("Points")]
     [SerializeField] private int totalPointsSpent;
 
@@ -133,6 +153,7 @@ public class PlayerSkills : MonoBehaviour
     //References
     private PlayerInteraction playerInteraction;
     private CurrencyAndShelvedCountManager currencyAndShelvedManager;
+    private RobotBuddySpawner robotBuddySpawner;
 
     private void Awake()
     {
@@ -141,6 +162,7 @@ public class PlayerSkills : MonoBehaviour
 
         playerInteraction = GetComponent<PlayerInteraction>();
         currencyAndShelvedManager = FindAnyObjectByType<CurrencyAndShelvedCountManager>();
+        robotBuddySpawner = FindAnyObjectByType<RobotBuddySpawner>();
 
         if (skill3StagingPoint != null)
         {
@@ -159,10 +181,12 @@ public class PlayerSkills : MonoBehaviour
         skill1BuyBtn.onClick.AddListener(BuySkill1);
         skill2BuyBtn.onClick.AddListener(BuySkill2);
         skill3BuyBtn.onClick.AddListener(BuySkill3);
+        skill4BuyBtn.onClick.AddListener(BuySkill4);
 
         skill1CooldownSlider.value = 1f;
         skill2CooldownSlider.value = 1f;
         skill3CooldownSlider.value = 1f;
+        skill4CooldownSlider.value = 1f;
 
         promptText = quickPrompt.GetComponent<TMP_Text>();
 
@@ -236,6 +260,11 @@ public class PlayerSkills : MonoBehaviour
             {
                 ActivateSkill3();
             }
+
+            if (UserInput.instance.Skill4Input)
+            {
+                ActivateSkill4();
+            }
         }
 
         for (int i = highlightedObjects.Count - 1; i >= 0; i--)
@@ -263,6 +292,17 @@ public class PlayerSkills : MonoBehaviour
             {
                 highlightTimer = 0f;
                 ClearHighlights();
+            }
+        }
+
+        if (boostTimer > 0f)
+        {
+            boostTimer -= Time.deltaTime;
+
+            if (boostTimer <= 0f)
+            {
+                boostTimer = 0f;
+                EndRobotBuddyBoost();
             }
         }
 
@@ -302,6 +342,19 @@ public class PlayerSkills : MonoBehaviour
             {
                 skill3CooldownTimer = 0f;
                 skill3CooldownSlider.value = 1f;
+            }
+        }
+
+        if (skill4CooldownTimer > 0f)
+        {
+            skill4CooldownTimer -= Time.deltaTime;
+
+            UpdateCooldownSlider(skill4CooldownSlider, skill4Cooldown, skill4CooldownTimer);
+
+            if (skill4CooldownTimer <= 0f)
+            {
+                skill4CooldownTimer = 0f;
+                skill4CooldownSlider.value = 1f;
             }
         }
     }
@@ -438,6 +491,7 @@ public class PlayerSkills : MonoBehaviour
         if (skill1Level == 1)
         {
             skill1Icon.SetActive(true);
+            skill1CooldownText.text = $"Cooldown: {skill1Cooldown}s";
         }
         else 
         {
@@ -501,7 +555,14 @@ public class PlayerSkills : MonoBehaviour
 
         Item[] allItems = FindObjectsByType<Item>();
 
-        StartCoroutine(PickUpMatchingItems(displayName, allItems));              
+        StartCoroutine(PickUpMatchingItems(displayName, allItems));
+
+        skillUsed = true;
+
+        if (SteamManager.instance != null)
+            SteamManager.instance.SkillWasUsed();
+
+        skill2CooldownTimer = skill2Cooldown;
     }
 
     private IEnumerator PickUpMatchingItems(string displayName, Item[] allItems)
@@ -638,14 +699,6 @@ public class PlayerSkills : MonoBehaviour
         }
 
         ClearSkillEffects();
-
-        skillUsed = true;
-
-        if (SteamManager.instance != null)
-            SteamManager.instance.SkillWasUsed();
-        
-
-        skill2CooldownTimer = skill2Cooldown;
     }
 
     private Vector3 GetSkillOrigin()
@@ -865,12 +918,11 @@ public class PlayerSkills : MonoBehaviour
         if (skill2Level == 1)
         {
             skill2Icon.SetActive(true);
-            skill1CooldownText.text = $"Cooldown: {skill1Cooldown}s";
+            skill2CooldownText.text = $"Cooldown: {skill2Cooldown}s";
         }
         else
         {
             skill2Cooldown = Mathf.RoundToInt(skill2Cooldown - 16.25f);
-            skill1CooldownText.text = $"Cooldown: {skill1Cooldown}s";
         }
 
         skill2CurrentPrice += Mathf.CeilToInt(skill2CurrentPrice * 0.5f);
@@ -1059,7 +1111,6 @@ public class PlayerSkills : MonoBehaviour
         else
         {
             skill3Cooldown -= 20f;
-            skill3CooldownText.text = $"Cooldown: {skill3Cooldown}s";
         }
 
         skill3CurrentPrice += Mathf.CeilToInt(skill3CurrentPrice * 0.5f);
@@ -1075,6 +1126,102 @@ public class PlayerSkills : MonoBehaviour
             SaveManager.instance.SaveGame();
     }
     #endregion
+
+    #region Skill 4
+    private void ActivateSkill4()
+    {
+        if (skill4Level <= 0)
+            return;
+
+        if (skill4CooldownTimer > 0f)
+        {
+            if (promptText != null)
+                promptText.text = "Skill 4 is on cooldown";
+
+            quickPrompt.SetActive(true);
+            return;
+        }
+
+        RobotBuddyPile[] pilers = FindObjectsByType<RobotBuddyPile>();
+
+        if (pilers.Length == 0)
+        {
+            if (promptText != null)
+                promptText.text = "There are no robot buddies to boost";
+
+            quickPrompt.SetActive(true);
+            return;
+        }
+
+        foreach (RobotBuddyPile piler in pilers)
+        {
+            NavMeshAgent agent = piler.GetComponent<NavMeshAgent>();
+
+            agent.speed = boostedSpeed;
+        }
+
+        robotBuddySpawner.robotBuddySpeed = boostedSpeed;
+
+        skillUsed = true;
+
+        if (SteamManager.instance != null)
+            SteamManager.instance.SkillWasUsed();
+
+        boostTimer = boostDuration;
+        skill4CooldownTimer = skill4Cooldown;
+    }
+
+    private void EndRobotBuddyBoost()
+    {
+        RobotBuddyPile[] pilers = FindObjectsByType<RobotBuddyPile>();
+        
+        foreach (RobotBuddyPile piler in pilers)
+        {
+            NavMeshAgent agent = piler.GetComponent<NavMeshAgent>();
+
+            agent.speed = initialSpeed;
+        }
+
+        robotBuddySpawner.robotBuddySpeed = initialSpeed;
+    }
+
+    public void BuySkill4()
+    {
+        if (skill4Level >= skill4LevelMax) return;
+
+        if (currencyAndShelvedManager.skillPoints < skill4CurrentPrice)
+            return;
+
+        currencyAndShelvedManager.ChangeSkillPoints(-skill4CurrentPrice);
+        totalPointsSpent += skill4CurrentPrice;
+
+        skill4Level++;
+
+        if (skill4Level == 1)
+        {
+            skill4Icon.SetActive(true);
+            skill4CooldownText.text = $"Cooldown: {skill4Cooldown}s";
+        }
+        else
+        {
+            skill4Cooldown -= 20f;
+            boostDuration += 5f;
+        }
+
+        skill4CurrentPrice += Mathf.CeilToInt(skill4CurrentPrice * 0.5f);
+
+        UpdateAllUI();
+
+        FillBuySlider(skill4BuySlider, skill4Level, skill4LevelMax);
+
+        if (SteamManager.instance != null)
+            SteamManager.instance.SkillPurchased(4, skill4Level, skill4LevelMax);
+
+        if (SaveManager.instance != null)
+            SaveManager.instance.SaveGame();
+    }
+    #endregion
+
     private void UpdateUIPrices(int currentPrice, TMP_Text text, Button btn, int skillLevel, int maxLevel)
     {
         if (skillLevel >= maxLevel)
@@ -1104,11 +1251,14 @@ public class PlayerSkills : MonoBehaviour
         UpdateUIPrices(skill1CurrentPrice, skill1PriceText, skill1BuyBtn, skill1Level, skill1LevelMax);
         UpdateUIPrices(skill2CurrentPrice, skill2PriceText, skill2BuyBtn, skill2Level, skill2LevelMax);
         UpdateUIPrices(skill3CurrentPrice, skill3PriceText, skill3BuyBtn, skill3Level, skill3LevelMax);
+        UpdateUIPrices(skill4CurrentPrice, skill4PriceText, skill4BuyBtn, skill4Level, skill4LevelMax);
 
         skill1DescriptionText.text = $"Highlights all items that are of the same type as the currently held item for {highlightDuration}s";
         skill1CooldownText.text = $"Cooldown: {skill1Cooldown}s";
         skill2CooldownText.text = $"Cooldown: {skill2Cooldown}s";
         skill3CooldownText.text = $"Cooldown: {skill3Cooldown}s";
+        skill4DescriptionText.text = $"Speeds up the robot buddies for {boostDuration}s";
+        skill4CooldownText.text = $"Cooldown: {skill4Cooldown}s";
     }
 
     #region Menu and Prompt Handling
@@ -1158,20 +1308,13 @@ public class PlayerSkills : MonoBehaviour
         if (skill3Level > 0) skill3Icon.SetActive(true);
         else skill3Icon.SetActive(false);
 
-        for (int i = 0; i < skill1Level; i++)
-        {
-            FillBuySlider(skill1BuySlider, skill1Level, skill1LevelMax);
-        }
+        if (skill4Level > 0) skill4Icon.SetActive(true);
+        else skill4Icon.SetActive(false);
 
-        for (int i = 0; i < skill2Level; i++)
-        {
-            FillBuySlider(skill2BuySlider, skill2Level, skill2LevelMax);
-        }
-
-        for (int i = 0; i < skill3Level; i++)
-        {
-            FillBuySlider(skill3BuySlider, skill3Level, skill3LevelMax);                
-        }
+        FillBuySlider(skill1BuySlider, skill1Level, skill1LevelMax);
+        FillBuySlider(skill2BuySlider, skill2Level, skill2LevelMax);
+        FillBuySlider(skill3BuySlider, skill3Level, skill3LevelMax);
+        FillBuySlider(skill4BuySlider, skill4Level, skill4LevelMax);
 
         UpdateAllUI();
 
@@ -1185,9 +1328,8 @@ public class PlayerSkills : MonoBehaviour
             SteamManager.instance.SkillPurchased(1, skill1Level, skill1LevelMax);
             SteamManager.instance.SkillPurchased(2, skill2Level, skill2LevelMax);
             SteamManager.instance.SkillPurchased(3, skill3Level, skill3LevelMax);
-            Debug.Log("Skills succeeded in loading save file for Steam Manager");
+            SteamManager.instance.SkillPurchased(4, skill4Level, skill4LevelMax);
         }
-        Debug.Log("Skills failed to load save file for Steam Manager");
     }
 
     public void UpdateCooldownSlider(Slider slider, float cooldownTime, float cooldownTimer)
@@ -1206,22 +1348,32 @@ public class PlayerSkills : MonoBehaviour
         skill1Level = 0;
         skill1Icon.SetActive(false);
         highlightDuration = 10f;
+        skill1Cooldown = 100f;
         skill1CurrentPrice = skill1InitialPrice;
         skill1BuySlider.value = 0f;
 
         //Skill 2
         skill2Level = 0;
         skill2Icon.SetActive(false); ;
-        skill2Cooldown = 20f;
+        skill2Cooldown = 110f;
         skill2CurrentPrice = skill2InitialPrice;
         skill2BuySlider.value = 0f;
 
         //Skill 3
         skill3Level = 0;
         skill3Icon.SetActive(false);
-        skill3Cooldown = 30f;
+        skill3Cooldown = 120f;
         skill3CurrentPrice = skill3InitialPrice;
         skill3BuySlider.value = 0f;
+        EndRobotBuddyBoost();
+
+        //Skill 4
+        skill4Level = 0;
+        skill4Icon.SetActive(false);
+        boostDuration = 15f;
+        skill4Cooldown = 120f;
+        skill4CurrentPrice = skill4InitialPrice;
+        skill4BuySlider.value = 0f;
 
         currencyAndShelvedManager.ChangeSkillPoints(totalPointsSpent);
         totalPointsSpent = 0;
@@ -1248,7 +1400,8 @@ public class PlayerSkills : MonoBehaviour
             }
             else
             {
-                highlightDuration += 2f;
+                skill1Cooldown -= 20f;
+                highlightDuration += 5f;
             }
 
             skill1CurrentPrice += Mathf.CeilToInt(skill1CurrentPrice * 0.5f);
@@ -1270,7 +1423,7 @@ public class PlayerSkills : MonoBehaviour
             }
             else
             {
-                skill2Cooldown -= 2f;
+                skill2Cooldown = Mathf.RoundToInt(skill2Cooldown - 16.25f);
             }
 
             skill2CurrentPrice += Mathf.CeilToInt(skill2CurrentPrice * 0.5f);
@@ -1292,7 +1445,7 @@ public class PlayerSkills : MonoBehaviour
             }
             else
             {
-                skill3Cooldown -= 2f;
+                skill3Cooldown -= 20f;
             }
 
             skill3CurrentPrice += Mathf.CeilToInt(skill3CurrentPrice * 0.5f);
@@ -1300,6 +1453,29 @@ public class PlayerSkills : MonoBehaviour
             FillBuySlider(skill3BuySlider, skill3Level, skill3LevelMax);
             if (SteamManager.instance != null)
                 SteamManager.instance.SkillPurchased(3, skill3Level, skill3LevelMax);
+        }
+
+        //Skill 4
+        for (int i = 0; i < 5; i++)
+        {
+            if (skill4Level >= 5) break;
+
+            skill4Level++;
+
+            if (skill4Level == 1)
+            {
+                skill4Icon.SetActive(true);
+            }
+            else
+            {
+                skill4Cooldown -= 20f;
+                boostDuration += 5f;
+            }
+
+            skill1CurrentPrice += Mathf.CeilToInt(skill4CurrentPrice * 0.5f);
+            FillBuySlider(skill4BuySlider, skill4Level, skill4LevelMax);
+            if (SteamManager.instance != null)
+                SteamManager.instance.SkillPurchased(4, skill4Level, skill4LevelMax);
         }
 
         UpdateAllUI();

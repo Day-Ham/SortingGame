@@ -16,6 +16,7 @@ public class UserInput : MonoBehaviour
     public bool Skill1Input { get; private set; }
     public bool Skill2Input { get; private set; }
     public bool Skill3Input { get; private set; }
+    public bool Skill4Input { get; private set; }
     public bool ScrollUpInput { get; private set; }
     public bool ScrollDownInput { get; private set; }
     public bool PlayerInputEnabled { get; private set; } = true;
@@ -53,6 +54,7 @@ public class UserInput : MonoBehaviour
     private InputAction skill1Action;
     private InputAction skill2Action;
     private InputAction skill3Action;
+    private InputAction skill4Action;
     private InputAction scrollUpAction;
     private InputAction scrollDownAction;
 
@@ -102,6 +104,7 @@ public class UserInput : MonoBehaviour
         skill1Action = playerInput.actions.FindAction("Skill1");
         skill2Action = playerInput.actions.FindAction("Skill2");
         skill3Action = playerInput.actions.FindAction("Skill3");
+        skill4Action = playerInput.actions.FindAction("Skill4");
         scrollUpAction = playerInput.actions.FindAction("ScrollUp");
         scrollDownAction = playerInput.actions.FindAction("ScrollDown");
 
@@ -132,6 +135,7 @@ public class UserInput : MonoBehaviour
         Skill1Input = PlayerInputEnabled && skill1Action.WasPressedThisFrame();
         Skill2Input = PlayerInputEnabled && skill2Action.WasPressedThisFrame();
         Skill3Input = PlayerInputEnabled && skill3Action.WasPressedThisFrame();
+        Skill4Input = PlayerInputEnabled && skill4Action.WasPressedThisFrame();
         ScrollUpInput = PlayerInputEnabled && scrollUpAction.WasPressedThisFrame();
         ScrollDownInput = PlayerInputEnabled && scrollDownAction.WasPressedThisFrame();
 

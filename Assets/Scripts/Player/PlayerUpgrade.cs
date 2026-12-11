@@ -356,10 +356,7 @@ public class PlayerUpgrade : MonoBehaviour
 
     public void OnLoading()
     {
-        for (int i = 0; i < upgradeCapacity; i += 2)
-        {
-            FillBuySlider(upgradeCapacitySlider, upgradeCapacity, maxCapacity);
-        }
+        FillBuySlider(upgradeCapacitySlider, upgradeCapacity, maxCapacity);
 
         if (canSprint)
         {
@@ -367,20 +364,9 @@ public class PlayerUpgrade : MonoBehaviour
             FillBuySlider(upgradeSprintSlider, 1, 1);                
         }
 
-        for (int i = 0; i < upgradeReach; i += 2)
-        {
-            FillBuySlider(upgradeReachSlider, upgradeReach, maxReach);
-        }
-
-        for (int i = 0; i < upgradeJump; i++)
-        {
-            FillBuySlider(upgradeJumpSlider, upgradeJump, maxJump);
-        }
-
-        for (int i = 0; i < boughtRobotBuddy; i++)
-        {
-            FillBuySlider(upgradeRobotBuddySlider, boughtRobotBuddy, maxRobotBuddy);
-        }
+        FillBuySlider(upgradeReachSlider, upgradeReach, maxReach);
+        FillBuySlider(upgradeJumpSlider, upgradeJump, maxJump);
+        FillBuySlider(upgradeRobotBuddySlider, boughtRobotBuddy, maxRobotBuddy);
 
         if (isSoftwareUpdated)
         {

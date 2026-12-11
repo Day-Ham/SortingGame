@@ -137,6 +137,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "Skill4",
+                    "type": "Button",
+                    "id": "5c398874-16eb-40d8-a6b5-6d02b213f2f7",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "ScrollUp",
                     "type": "Value",
                     "id": "55ba0197-b78c-4adb-a2bf-63baab0b5ec3",
@@ -463,6 +473,28 @@
                     "processors": "",
                     "groups": ";Gamepad",
                     "action": "Skill3",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ce8b1fdc-c358-4305-a1ae-bf8f4d45c8f7",
+                    "path": "<Keyboard>/4",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard",
+                    "action": "Skill4",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ea148b0c-6391-49fc-a0b2-fd6b2a603650",
+                    "path": "<Gamepad>/dpad/down",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "Skill4",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

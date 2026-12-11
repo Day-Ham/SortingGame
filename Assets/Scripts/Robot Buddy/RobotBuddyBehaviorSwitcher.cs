@@ -88,5 +88,6 @@ public class RobotBuddyBehaviorSwitcher : MonoBehaviour
         }
 
         robotBuddySpawner.isShelver = false;
+        robotBuddySpawner.robotBuddySpeed = 2f;
     }
 }

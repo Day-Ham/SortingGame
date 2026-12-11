@@ -4,7 +4,7 @@ using UnityEngine;
 namespace ES3Types
 {
 	[UnityEngine.Scripting.Preserve]
-	[ES3PropertiesAttribute("capacityCurrentPrice", "upgradeCapacity", "sprintCurrentPrice", "canSprint", "reachCurrentPrice", "upgradeReach", "jumpCurrentPrice", "upgradeJump", "robotBuddyCurrentPrice", "boughtRobotBuddy", "totalPointsSpent")]
+	[ES3PropertiesAttribute("capacityCurrentPrice", "upgradeCapacity", "sprintCurrentPrice", "canSprint", "reachCurrentPrice", "upgradeReach", "jumpCurrentPrice", "upgradeJump", "robotBuddyCurrentPrice", "boughtRobotBuddy", "softwareCurrentPrice", "isSoftwareUpdated", "totalPointsSpent")]
 	public class ES3UserType_PlayerUpgrade : ES3ComponentType
 	{
 		public static ES3Type Instance = null;
@@ -26,6 +26,8 @@ namespace ES3Types
 			writer.WritePrivateField("upgradeJump", instance);
 			writer.WritePrivateField("robotBuddyCurrentPrice", instance);
 			writer.WritePrivateField("boughtRobotBuddy", instance);
+			writer.WritePrivateField("softwareCurrentPrice", instance);
+			writer.WritePrivateField("isSoftwareUpdated", instance);
 			writer.WritePrivateField("totalPointsSpent", instance);
 		}
 
@@ -66,6 +68,12 @@ namespace ES3Types
 					break;
 					case "boughtRobotBuddy":
 					instance = (PlayerUpgrade)reader.SetPrivateField("boughtRobotBuddy", reader.Read<System.Int32>(), instance);
+					break;
+					case "softwareCurrentPrice":
+					instance = (PlayerUpgrade)reader.SetPrivateField("softwareCurrentPrice", reader.Read<System.Int32>(), instance);
+					break;
+					case "isSoftwareUpdated":
+					instance = (PlayerUpgrade)reader.SetPrivateField("isSoftwareUpdated", reader.Read<System.Boolean>(), instance);
 					break;
 					case "totalPointsSpent":
 					instance = (PlayerUpgrade)reader.SetPrivateField("totalPointsSpent", reader.Read<System.Int32>(), instance);

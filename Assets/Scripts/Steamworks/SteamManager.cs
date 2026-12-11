@@ -57,6 +57,7 @@ public class SteamManager : MonoBehaviour
     [SerializeField] private bool maxSkill1 = false;
     [SerializeField] private bool maxSkill2 = false;
     [SerializeField] private bool maxSkill3 = false;
+    [SerializeField] private bool maxSkill4 = false;
 
     private void Awake()
     {
@@ -269,11 +270,14 @@ public class SteamManager : MonoBehaviour
             case 3:
                 maxSkill3 = true;
                 break;
+            case 4:
+                maxSkill4 = true;
+                break;
             default:
                 break;
         }
 
-        if (maxSkill1 && maxSkill2 && maxSkill3)
+        if (maxSkill1 && maxSkill2 && maxSkill3 && maxSkill4)
         {
             UnlockAchievement(eAchievement.MaxSkills);
         }
