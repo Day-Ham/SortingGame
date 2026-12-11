@@ -16,8 +16,11 @@ MonoBehaviour:
   description: 
   type: 6
   preferredOrientation: {x: 0, y: 90, z: -90}
+  useRandomRotation: 0
+  randomRotationOffset: {x: 0, y: 0, z: 0}
   rows: 1
-  columns: 10
+  columns: 6
   spacing: {x: 0.2, y: 0, z: 0.5}
+  isWindowed: 0
   pickUpSFX: {fileID: 0}
   putDownSFX: {fileID: 0}
