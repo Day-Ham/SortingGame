@@ -50,6 +50,16 @@ public class PlayerUpgrade : MonoBehaviour
     [SerializeField] private Slider upgradeRobotBuddySlider;
     [SerializeField] private Button robotBuddyBuyBtn;
 
+    [Header("Software Update")]
+    [SerializeField] private GameObject softwareUpgradeObj;
+    [SerializeField] private int softwareInitialPrice;
+    [SerializeField] private int softwareCurrentPrice;
+    [SerializeField] private bool isSoftwareUpdated = false;
+    public bool IsSoftwareUpdated => isSoftwareUpdated;
+    [SerializeField] private TMP_Text softwarePriceTxt;
+    [SerializeField] private Slider upgradeSoftwareSlider;
+    [SerializeField] private Button softwareBuyBtn;
+
     [Header("Points")]
     [SerializeField] private int totalPointsSpent;
 
@@ -69,6 +79,7 @@ public class PlayerUpgrade : MonoBehaviour
     private PlayerInteraction playerInteraction;
     private RobotBuddySpawner robotBuddySpawner;
     private CurrencyAndShelvedCountManager currencyAndShelvedManager;
+    private RobotBuddyBehaviorSwitcher robotBuddyswitcher;
 
     private void Awake()
     {
@@ -76,6 +87,7 @@ public class PlayerUpgrade : MonoBehaviour
         playerInteraction = GetComponent<PlayerInteraction>();
         robotBuddySpawner = FindAnyObjectByType<RobotBuddySpawner>();
         currencyAndShelvedManager = FindAnyObjectByType<CurrencyAndShelvedCountManager>();
+        robotBuddyswitcher = FindAnyObjectByType<RobotBuddyBehaviorSwitcher>();
     }
 
     private void Start()
@@ -90,6 +102,7 @@ public class PlayerUpgrade : MonoBehaviour
         reachBuyBtn.onClick.AddListener(BuyUpgradeReach);
         jumpBuyBtn.onClick.AddListener(BuyUpgradeJump);
         robotBuddyBuyBtn.onClick.AddListener(BuyARobotBuddy);
+        softwareBuyBtn.onClick.AddListener(BuySoftwareUpdate);
 
         OnLoading();
         UpdateAllUIPrices();
@@ -273,9 +286,33 @@ public class PlayerUpgrade : MonoBehaviour
         UpdateAllUIPrices();
 
         FillBuySlider(upgradeRobotBuddySlider, boughtRobotBuddy, maxRobotBuddy);
-        
+
+        softwareUpgradeObj.SetActive(true);
+
         if (SteamManager.instance != null)
-            SteamManager.instance.UpgradePurchased(5, boughtRobotBuddy, maxRobotBuddy);
+            SteamManager.instance.UpgradePurchased(4, boughtRobotBuddy, maxRobotBuddy);
+
+        if (SaveManager.instance != null)
+            SaveManager.instance.SaveGame();
+    }
+
+    public void BuySoftwareUpdate()
+    {
+        if (isSoftwareUpdated)
+            return;
+
+        if (!TryBuyUpgrade(ref softwareCurrentPrice))
+            return;
+
+        isSoftwareUpdated = true;
+        robotBuddyswitcher.SwitchToShelver();
+
+        UpdateAllUIPrices();
+
+        FillBuySlider(upgradeSoftwareSlider, 1, 1);
+
+        if (SteamManager.instance != null)
+            SteamManager.instance.UpgradePurchased(5, 1, 1);
 
         if (SaveManager.instance != null)
             SaveManager.instance.SaveGame();
@@ -312,6 +349,7 @@ public class PlayerUpgrade : MonoBehaviour
         UpdateUIPrices(reachCurrentPrice, reachPriceTxt, reachBuyBtn, (upgradeReach >= maxReach));
         UpdateUIPrices(jumpCurrentPrice, jumpPriceTxt, jumpBuyBtn, (upgradeJump >= maxJump));
         UpdateUIPrices(robotBuddyCurrentPrice, robotBuddyPriceTxt, robotBuddyBuyBtn, (boughtRobotBuddy >= maxRobotBuddy));
+        UpdateUIPrices(softwareCurrentPrice, softwarePriceTxt, softwareBuyBtn, isSoftwareUpdated);
     }
 
     #endregion
@@ -344,6 +382,12 @@ public class PlayerUpgrade : MonoBehaviour
             FillBuySlider(upgradeRobotBuddySlider, boughtRobotBuddy, maxRobotBuddy);
         }
 
+        if (isSoftwareUpdated)
+        {
+            robotBuddyswitcher.SwitchToShelver();
+            FillBuySlider(upgradeSoftwareSlider, 1, 1);
+        }
+
         UpdateAllUIPrices();
 
         if (SteamManager.instance != null)
@@ -357,7 +401,13 @@ public class PlayerUpgrade : MonoBehaviour
 
             SteamManager.instance.UpgradePurchased(2, upgradeReach, maxReach);
             SteamManager.instance.UpgradePurchased(3, upgradeJump, maxJump);
-            SteamManager.instance.UpgradePurchased(5, boughtRobotBuddy, maxRobotBuddy);
+            SteamManager.instance.UpgradePurchased(4, boughtRobotBuddy, maxRobotBuddy);
+
+            if (isSoftwareUpdated)
+            {
+                SteamManager.instance.UpgradePurchased(5, 1, 1);
+            }
+
             Debug.Log("Upgrades succeeded in loading save file for Steam Manager");
             return;
         }
@@ -427,8 +477,19 @@ public class PlayerUpgrade : MonoBehaviour
 
 
         //RobotBuddy
-        ResetRobotBuddy();
+        //ResetRobotBuddy();
+        boughtRobotBuddy = 0;
+        upgradeRobotBuddySlider.value = 0f;
+        robotBuddyCurrentPrice = robotBuddyInitialPrice;
 
+        softwareUpgradeObj.SetActive(false);
+        isSoftwareUpdated = false;
+        upgradeSoftwareSlider.value = 0f;
+        softwareCurrentPrice = softwareInitialPrice;
+        
+        robotBuddyswitcher.ResetRobotBuddies();
+        
+        //Currency
         currencyAndShelvedManager.ChangeUpgradePoints(totalPointsSpent);
         totalPointsSpent = 0;
 
@@ -449,14 +510,6 @@ public class PlayerUpgrade : MonoBehaviour
             if (item != null)
             {
                 robot.isResetting = true;
-
-                //robot.targetItem = null;
-
-                //if (item.HeldBy == robot.transform)
-                //{
-                //    item.Held(false);
-                //    item.transform.SetParent(FindAnyObjectByType<ItemSpawner>().transform);
-                //}
             }
         }
 
@@ -494,8 +547,6 @@ public class PlayerUpgrade : MonoBehaviour
             playerInteraction.UpgradeCapacity(2);
 
             FillBuySlider(upgradeCapacitySlider, upgradeCapacity, maxCapacity);
-            if (SteamManager.instance != null)
-                SteamManager.instance.UpgradePurchased(0, upgradeCapacity, maxCapacity);
         }
 
         //Sprint
@@ -504,8 +555,6 @@ public class PlayerUpgrade : MonoBehaviour
             canSprint = true;
             playerMovement.UnlockSprint();
             FillBuySlider(upgradeSprintSlider, 1, 1);
-            if (SteamManager.instance != null)
-                SteamManager.instance.UpgradePurchased(1, 1, 1);
         }
 
         //Reach
@@ -519,8 +568,6 @@ public class PlayerUpgrade : MonoBehaviour
             playerInteraction.UpgradeReach(2);
 
             FillBuySlider(upgradeReachSlider, upgradeReach, maxReach);
-            if (SteamManager.instance != null)
-                SteamManager.instance.UpgradePurchased(2, upgradeReach, maxReach);
         }
 
         //Jump
@@ -533,8 +580,19 @@ public class PlayerUpgrade : MonoBehaviour
             playerMovement.UpgradeJump();
 
             FillBuySlider(upgradeJumpSlider, upgradeJump, maxJump);
-            if (SteamManager.instance != null)
-                SteamManager.instance.UpgradePurchased(3, upgradeJump, maxJump);
+        }
+
+        if (SteamManager.instance != null)
+        {
+            SteamManager.instance.UpgradePurchased(0, upgradeCapacity, maxCapacity);
+
+            if (canSprint)
+            {
+                SteamManager.instance.UpgradePurchased(1, 1, 1);
+            }
+
+            SteamManager.instance.UpgradePurchased(2, upgradeReach, maxReach);
+            SteamManager.instance.UpgradePurchased(3, upgradeJump, maxJump);
         }
     }
 
@@ -549,8 +607,25 @@ public class PlayerUpgrade : MonoBehaviour
             robotBuddySpawner.SpawnRobotBuddy();
 
             FillBuySlider(upgradeRobotBuddySlider, boughtRobotBuddy, maxRobotBuddy);
-            if (SteamManager.instance != null)
-                SteamManager.instance.UpgradePurchased(5, boughtRobotBuddy, maxRobotBuddy);
         }
+
+        //Software update
+        if (!isSoftwareUpdated)
+        {
+            isSoftwareUpdated = true;
+            robotBuddyswitcher.SwitchToShelver();
+            FillBuySlider(upgradeSoftwareSlider, 1, 1);
+        }
+
+        if (SteamManager.instance != null)
+        {
+            SteamManager.instance.UpgradePurchased(4, boughtRobotBuddy, maxRobotBuddy);
+
+            if (isSoftwareUpdated)
+            {
+                SteamManager.instance.UpgradePurchased(5, 1, 1);
+            }
+        }
+            
     }  
 }

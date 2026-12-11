@@ -47,10 +47,18 @@ public class SaveManager : MonoBehaviour
             checker.CleanAndReorganize();
         }
 
-        RobotBuddyPile[] robots = FindObjectsByType<RobotBuddyPile>();
-        foreach (RobotBuddyPile robot in robots)
+        RobotBuddyPile[] pilers = FindObjectsByType<RobotBuddyPile>();
+        foreach (RobotBuddyPile piler in pilers)
         {
-            robot.CleanAndReorganize();
+            if (piler.enabled)
+                piler.CleanAndReorganize();
+        }
+
+        RobotBuddy[] shelvers = FindObjectsByType<RobotBuddy>();
+        foreach (RobotBuddy shelver in shelvers)
+        {
+            if (shelver.enabled)
+                shelver.CleanAndReorganize();
         }
 
         PlayerInteraction playerInteraction = Object.FindAnyObjectByType<PlayerInteraction>();

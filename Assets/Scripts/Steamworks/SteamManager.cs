@@ -49,6 +49,7 @@ public class SteamManager : MonoBehaviour
     [SerializeField] private bool maxReach = false;
     [SerializeField] private bool maxJump = false;
     [SerializeField] private bool maxRobotBuddy = false;
+    [SerializeField] private bool maxSoftware = false;
     [SerializeField] private int stolenFromRobotBuddy; // global
 
     [Header("Skills")]
@@ -230,14 +231,17 @@ public class SteamManager : MonoBehaviour
             case 3:
                 maxJump = true;
                 break;
-            case 5:
+            case 4:
                 maxRobotBuddy = true;
+                break;
+            case 5:
+                maxSoftware = true;
                 break;
             default:
                 break;
         }
 
-        if (maxCapacity && maxSprint && maxReach && maxJump && maxRobotBuddy)
+        if (maxCapacity && maxSprint && maxReach && maxJump && maxRobotBuddy && maxSoftware)
         {
             UnlockAchievement(eAchievement.MaxUpgrades);
         }

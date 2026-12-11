@@ -18,7 +18,7 @@ public class RobotBuddyPile : MonoBehaviour
     private RobotAudio robotAudio;
 
     [Header("Pick Up")]
-    [SerializeField] private Transform holdPoint;
+    public Transform holdPoint;
     [SerializeField] private float pickupSpeed;
 
     [Header("Target Pile")]
@@ -36,7 +36,7 @@ public class RobotBuddyPile : MonoBehaviour
 
     [Header("Target Destination")]
     [SerializeField] private DestinationType destinationType;
-    private Vector3 targetDestination;
+    public Vector3 targetDestination;
 
     [Header("State")]
     [SerializeField] private bool isPickingUp;
@@ -55,7 +55,7 @@ public class RobotBuddyPile : MonoBehaviour
     private PlayerInteraction player;
 
     [Header("Tractor Beam")]
-    [SerializeField] private GameObject tractorBeamObject;
+    public GameObject tractorBeamObject;
     [SerializeField] private Renderer tractorBeamRenderer;
     [SerializeField] private string beamIntensityProperty = "_BeamIntensity";
     private Material beamMaterial;

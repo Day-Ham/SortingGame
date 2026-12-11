@@ -18,12 +18,12 @@ public class RobotBuddy : MonoBehaviour
     [SerializeField] private float stoppingDistFromShelf;
     [SerializeField] private float putDownSpeed;
 
-    private Vector3 targetDestination;
+    public Vector3 targetDestination;
 
     [Header("Target Item")]
     [SerializeField] private List<Item> foundItems = new List<Item>();
     public Item targetItem; /*{ get; private set; }*/
-    [SerializeField] private GameObject heldObject;
+    public GameObject heldObject;
     private Rigidbody heldRigidbody;
 
     [Header("Target Shelf")]
@@ -37,6 +37,8 @@ public class RobotBuddy : MonoBehaviour
     [SerializeField] private bool isResetingVertically;
     [SerializeField] private bool isChasingStolenItem;
     [SerializeField] private bool isRoaming;
+    public bool isResetting;
+
 
     [Header("Random Roaming")]
     //[SerializeField] private float roamRange = 25f;
@@ -73,12 +75,16 @@ public class RobotBuddy : MonoBehaviour
         {
             beamMaterial = tractorBeamRenderer.material;
         }
-
-        SetTractorBeamActive(false);
     }
 
     private void Update()
-    {     
+    {
+        if (isResetting)
+        {
+            StartCoroutine(ResetRobotBuddy());
+            return;
+        }
+
         if (targetItem != null && targetItem.HeldBy == player.transform && !isChasingStolenItem)
         {
             Debug.Log($"Robot lost {targetItem.name} to another holder. Initiating chase!");
@@ -104,6 +110,8 @@ public class RobotBuddy : MonoBehaviour
         {
             if (heldObject == null)
             {
+                CleanAndReorganize();
+
                 isChasingStolenItem = false;
                 FindItem();
 
@@ -422,19 +430,22 @@ public class RobotBuddy : MonoBehaviour
     {
         if (targetItem != null)
         {
-            if (targetItem.HeldBy == transform)
-            {
-                targetItem.Held(false);
-                targetItem = null;
-            }
-            else if (targetItem.HeldBy != player.transform && targetItem.HeldBy != null)
+            if (targetItem.HeldBy == transform || (targetItem.HeldBy != player.transform && targetItem.HeldBy != null))
             {
                 targetItem.Held(false);
                 targetItem = null;
             }
         }
 
+        if (targetItemChecker != null)
+        {
+            targetItemChecker.isAssignedToBuddy = false;
+            targetItemChecker.robotList.Clear();
+            targetItemChecker.moveSpeed = targetItemChecker.initialMoveSpeed;
+        }
+
         isPickingUp = false;
+        isResetting = false;
         SetTractorBeamActive(false);
 
         heldObject = null;
@@ -517,6 +528,14 @@ public class RobotBuddy : MonoBehaviour
         Gizmos.color = Color.green;
     }
 
+    private IEnumerator ResetRobotBuddy()
+    {      
+        DropItem();
+
+        yield return new WaitUntil(() => !isResetting);
+
+        Destroy(gameObject);
+    }
     public void CleanAndReorganize()
     {
         Debug.Log($"{name} has {transform.childCount} children before cleaning.");
@@ -540,9 +559,6 @@ public class RobotBuddy : MonoBehaviour
                 rb.isKinematic = true;
             }
 
-            //heldObject.transform.position = holdPoint.position;
-            //heldObject.transform.rotation = holdPoint.rotation;
-
             heldObject.transform.localPosition = Vector3.zero;
 
             if (targetItem.Data.type == ItemType.RackTools)
@@ -556,7 +572,7 @@ public class RobotBuddy : MonoBehaviour
         }
     }
 
-    private void SetTractorBeamActive(bool active)
+    public void SetTractorBeamActive(bool active)
     {
         if (tractorBeamObject != null)
         {
