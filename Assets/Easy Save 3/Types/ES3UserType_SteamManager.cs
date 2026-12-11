@@ -4,7 +4,7 @@ using UnityEngine;
 namespace ES3Types
 {
 	[UnityEngine.Scripting.Preserve]
-	[ES3PropertiesAttribute("instance", "itemsShelved", "shelvesCompleted", "stolenFromRobotBuddy")]
+	[ES3PropertiesAttribute("instance", "itemsShelved", "shelvesCompleted", "stolenFromRobotBuddy", "skillUsed")]
 	public class ES3UserType_SteamManager : ES3ComponentType
 	{
 		public static ES3Type Instance = null;
@@ -20,6 +20,7 @@ namespace ES3Types
 			writer.WritePrivateField("itemsShelved", instance);
 			writer.WritePrivateField("shelvesCompleted", instance);
 			writer.WritePrivateField("stolenFromRobotBuddy", instance);
+			writer.WritePrivateField("skillUsed", instance);
 		}
 
 		protected override void ReadComponent<T>(ES3Reader reader, object obj)
@@ -31,7 +32,7 @@ namespace ES3Types
 				{
 					
 					case "instance":
-						SteamManager.instance = reader.Read<SteamManager>();
+						SteamManager.instance = reader.Read<SteamManager>(ES3UserType_SteamManager.Instance);
 						break;
 					case "itemsShelved":
 					instance = (SteamManager)reader.SetPrivateField("itemsShelved", reader.Read<System.Int32>(), instance);
@@ -41,6 +42,9 @@ namespace ES3Types
 					break;
 					case "stolenFromRobotBuddy":
 					instance = (SteamManager)reader.SetPrivateField("stolenFromRobotBuddy", reader.Read<System.Int32>(), instance);
+					break;
+					case "skillUsed":
+					instance = (SteamManager)reader.SetPrivateField("skillUsed", reader.Read<System.Boolean>(), instance);
 					break;
 					default:
 						reader.Skip();

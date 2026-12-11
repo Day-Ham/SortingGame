@@ -210,6 +210,8 @@ public class SteamManager : MonoBehaviour
 
     public void UpgradePurchased(int upgradeIndex, int currentLevel, int maxLevel)
     {
+        if (currentLevel == 0) return;
+
         boughtUpgrade = true;
 
         if (currentLevel < maxLevel) return;

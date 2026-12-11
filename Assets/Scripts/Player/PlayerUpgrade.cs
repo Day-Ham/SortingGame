@@ -321,40 +321,47 @@ public class PlayerUpgrade : MonoBehaviour
         for (int i = 0; i < upgradeCapacity; i += 2)
         {
             FillBuySlider(upgradeCapacitySlider, upgradeCapacity, maxCapacity);
-            if (SteamManager.instance != null)
-                SteamManager.instance.UpgradePurchased(0, upgradeCapacity, maxCapacity);
         }
 
         if (canSprint)
         {
             playerMovement.UnlockSprint();
-            FillBuySlider(upgradeSprintSlider, 1, 1);
-            if (SteamManager.instance != null)
-                SteamManager.instance.UpgradePurchased(1, 1, 1);
+            FillBuySlider(upgradeSprintSlider, 1, 1);                
         }
 
         for (int i = 0; i < upgradeReach; i += 2)
         {
             FillBuySlider(upgradeReachSlider, upgradeReach, maxReach);
-            if (SteamManager.instance != null)
-                SteamManager.instance.UpgradePurchased(2, upgradeReach, maxReach);
         }
 
         for (int i = 0; i < upgradeJump; i++)
         {
             FillBuySlider(upgradeJumpSlider, upgradeJump, maxJump);
-            if (SteamManager.instance != null)
-                SteamManager.instance.UpgradePurchased(3, upgradeJump, maxJump);
         }
 
         for (int i = 0; i < boughtRobotBuddy; i++)
         {
             FillBuySlider(upgradeRobotBuddySlider, boughtRobotBuddy, maxRobotBuddy);
-            if (SteamManager.instance != null)
-                SteamManager.instance.UpgradePurchased(5, boughtRobotBuddy, maxRobotBuddy);
         }
 
         UpdateAllUIPrices();
+
+        if (SteamManager.instance != null)
+        {
+            SteamManager.instance.UpgradePurchased(0, upgradeCapacity, maxCapacity);
+            
+            if (canSprint)
+            {
+                SteamManager.instance.UpgradePurchased(1, 1, 1);
+            }
+
+            SteamManager.instance.UpgradePurchased(2, upgradeReach, maxReach);
+            SteamManager.instance.UpgradePurchased(3, upgradeJump, maxJump);
+            SteamManager.instance.UpgradePurchased(5, boughtRobotBuddy, maxRobotBuddy);
+            Debug.Log("Upgrades succeeded in loading save file for Steam Manager");
+            return;
+        }
+        Debug.Log("Upgrades failed to load save file for Steam Manager");
     }
 
     #region Menu and Prompt Handling

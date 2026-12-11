@@ -1149,12 +1149,6 @@ public class PlayerSkills : MonoBehaviour
 
     public void OnLoading()
     {
-        if (skillUsed)
-        {
-            if (SteamManager.instance != null)
-                SteamManager.instance.SkillWasUsed();
-        }
-
         if (skill1Level > 0) skill1Icon.SetActive(true);
         else skill1Icon.SetActive(false);
 
@@ -1167,25 +1161,33 @@ public class PlayerSkills : MonoBehaviour
         for (int i = 0; i < skill1Level; i++)
         {
             FillBuySlider(skill1BuySlider, skill1Level, skill1LevelMax);
-            if (SteamManager.instance != null)
-                SteamManager.instance.SkillPurchased(1, skill1Level, skill1LevelMax);
         }
 
         for (int i = 0; i < skill2Level; i++)
         {
             FillBuySlider(skill2BuySlider, skill2Level, skill2LevelMax);
-            if (SteamManager.instance != null)
-                SteamManager.instance.SkillPurchased(2, skill2Level, skill2LevelMax);
         }
 
         for (int i = 0; i < skill3Level; i++)
         {
-            FillBuySlider(skill3BuySlider, skill3Level, skill3LevelMax);
-            if (SteamManager.instance != null)
-                SteamManager.instance.SkillPurchased(3, skill3Level, skill3LevelMax);
+            FillBuySlider(skill3BuySlider, skill3Level, skill3LevelMax);                
         }
 
         UpdateAllUI();
+
+        if (SteamManager.instance != null)
+        {
+            if (skillUsed)
+            {
+                    SteamManager.instance.SkillWasUsed();
+            }
+
+            SteamManager.instance.SkillPurchased(1, skill1Level, skill1LevelMax);
+            SteamManager.instance.SkillPurchased(2, skill2Level, skill2LevelMax);
+            SteamManager.instance.SkillPurchased(3, skill3Level, skill3LevelMax);
+            Debug.Log("Skills succeeded in loading save file for Steam Manager");
+        }
+        Debug.Log("Skills failed to load save file for Steam Manager");
     }
 
     public void UpdateCooldownSlider(Slider slider, float cooldownTime, float cooldownTimer)
