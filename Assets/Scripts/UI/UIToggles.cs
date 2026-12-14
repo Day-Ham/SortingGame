@@ -98,11 +98,10 @@ public class UIToggles : MonoBehaviour
 
             toggles[i].onValueChanged.AddListener(state =>
             {
-                if (state)
-                {
-                    currentIndex = index;
-                    ShowPanel(index);
-                }
+                if (!state) return;
+
+                currentIndex = index;
+                ShowPanel(index);
             });
         }
     }
