@@ -361,17 +361,17 @@ public class RobotBuddy : MonoBehaviour
         {
             if (shelf.IsItemValid(targetItem))
             {
-                //if (shelf.isAssignedToBuddy)
-                //{
-                //    if (shelf.robotList[0].targetItem.Data.displayName != targetItem.Data.displayName)
-                //    {
-                //        continue;
-                //    }
-                //}
+                if (shelf.isAssignedToBuddy)
+                {
+                    if (shelf.robotList[0].targetItem.Data.displayName != targetItem.Data.displayName)
+                    {
+                        continue;
+                    }
+                }
 
                 targetItemChecker = shelf;
                 targetShelf = shelf.gameObject;
-                //targetItemChecker.AssignToBuddy(true, this);
+                targetItemChecker.AssignToBuddy(true, this);
                 break;
             }
         }
@@ -454,7 +454,7 @@ public class RobotBuddy : MonoBehaviour
 
     private void ResetTargetShelf()
     {
-        //targetItemChecker.AssignToBuddy(false, this);
+        targetItemChecker.AssignToBuddy(false, this);
         targetShelf = null;
         targetItemChecker = null;
     }
@@ -538,7 +538,7 @@ public class RobotBuddy : MonoBehaviour
     }
     public void CleanAndReorganize()
     {
-        Debug.Log($"{name} has {transform.childCount} children before cleaning.");
+        Debug.Log($"{name} has {holdPoint.transform.childCount} items before cleaning.");
         heldObject = null;
         targetItem = null;
 
@@ -569,6 +569,8 @@ public class RobotBuddy : MonoBehaviour
             {
                 heldObject.transform.localRotation = Quaternion.identity;
             }
+
+            SetTractorBeamActive(true);
         }
     }
 

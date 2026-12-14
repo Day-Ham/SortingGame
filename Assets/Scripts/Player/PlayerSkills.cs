@@ -366,7 +366,13 @@ public class PlayerSkills : MonoBehaviour
             return;
 
         if (skill1CooldownTimer > 0f)
+        {
+            if (promptText != null)
+                promptText.text = "Sonar Scan is on cooldown";
+
+            quickPrompt.SetActive(true);
             return;
+        }
 
         if (playerInteraction.heldObject == null)
             return;
@@ -522,7 +528,7 @@ public class PlayerSkills : MonoBehaviour
         if (skill2CooldownTimer > 0f)
         {
             if (promptText != null)
-                promptText.text = "Skill 3 is on cooldown";
+                promptText.text = "Tractor Beam is on cooldown";
 
             quickPrompt.SetActive(true);
             return;
@@ -949,7 +955,7 @@ public class PlayerSkills : MonoBehaviour
         if (skill3CooldownTimer > 0f)
         {
             if (promptText != null)
-                promptText.text = "Skill 3 is on cooldown";
+                promptText.text = "Quantum Portal is on cooldown";
 
             quickPrompt.SetActive(true);
             return;

@@ -370,7 +370,7 @@ public class PlayerUpgrade : MonoBehaviour
 
         if (isSoftwareUpdated)
         {
-            robotBuddyswitcher.SwitchToShelver();
+            //robotBuddyswitcher.SwitchToShelver();
             FillBuySlider(upgradeSoftwareSlider, 1, 1);
         }
 
@@ -599,6 +599,7 @@ public class PlayerUpgrade : MonoBehaviour
         if (!isSoftwareUpdated)
         {
             isSoftwareUpdated = true;
+            softwareUpgradeObj.SetActive(true);
             robotBuddyswitcher.SwitchToShelver();
             FillBuySlider(upgradeSoftwareSlider, 1, 1);
         }

@@ -4,7 +4,7 @@ using UnityEngine;
 namespace ES3Types
 {
 	[UnityEngine.Scripting.Preserve]
-	[ES3PropertiesAttribute("holdPoint", "pileFound", "targetItem", "heldItem", "destinationType", "targetDestination", "patrolPoints")]
+	[ES3PropertiesAttribute("pileFound", "targetItem", "heldItem", "destinationType", "targetDestination", "roamWaitTime", "roamTimer", "patrolPoints", "enabled")]
 	public class ES3UserType_RobotBuddyPile : ES3ComponentType
 	{
 		public static ES3Type Instance = null;
@@ -16,13 +16,15 @@ namespace ES3Types
 		{
 			var instance = (RobotBuddyPile)obj;
 			
-			writer.WritePrivateFieldByRef("holdPoint", instance);
 			writer.WritePrivateField("pileFound", instance);
 			writer.WritePropertyByRef("targetItem", instance.targetItem);
 			writer.WritePrivateFieldByRef("heldItem", instance);
 			writer.WritePrivateField("destinationType", instance);
-			writer.WritePrivateField("targetDestination", instance);
+			writer.WriteProperty("targetDestination", instance.targetDestination, ES3Type_Vector3.Instance);
+			writer.WritePrivateField("roamWaitTime", instance);
+			writer.WritePrivateField("roamTimer", instance);
 			writer.WriteProperty("patrolPoints", instance.patrolPoints, ES3Internal.ES3TypeMgr.GetOrCreateES3Type(typeof(System.Collections.Generic.List<UnityEngine.Transform>)));
+			writer.WriteProperty("enabled", instance.enabled, ES3Type_bool.Instance);
 		}
 
 		protected override void ReadComponent<T>(ES3Reader reader, object obj)
@@ -33,9 +35,6 @@ namespace ES3Types
 				switch(propertyName)
 				{
 					
-					case "holdPoint":
-					instance = (RobotBuddyPile)reader.SetPrivateField("holdPoint", reader.Read<UnityEngine.Transform>(), instance);
-					break;
 					case "pileFound":
 					instance = (RobotBuddyPile)reader.SetPrivateField("pileFound", reader.Read<System.Boolean>(), instance);
 					break;
@@ -49,10 +48,19 @@ namespace ES3Types
 					instance = (RobotBuddyPile)reader.SetPrivateField("destinationType", reader.Read<RobotBuddyPile.DestinationType>(), instance);
 					break;
 					case "targetDestination":
-					instance = (RobotBuddyPile)reader.SetPrivateField("targetDestination", reader.Read<UnityEngine.Vector3>(), instance);
+						instance.targetDestination = reader.Read<UnityEngine.Vector3>(ES3Type_Vector3.Instance);
+						break;
+					case "roamWaitTime":
+					instance = (RobotBuddyPile)reader.SetPrivateField("roamWaitTime", reader.Read<System.Single>(), instance);
+					break;
+					case "roamTimer":
+					instance = (RobotBuddyPile)reader.SetPrivateField("roamTimer", reader.Read<System.Single>(), instance);
 					break;
 					case "patrolPoints":
 						instance.patrolPoints = reader.Read<System.Collections.Generic.List<UnityEngine.Transform>>();
+						break;
+					case "enabled":
+						instance.enabled = reader.Read<System.Boolean>(ES3Type_bool.Instance);
 						break;
 					default:
 						reader.Skip();

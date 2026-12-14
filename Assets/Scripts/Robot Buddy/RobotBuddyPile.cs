@@ -76,8 +76,6 @@ public class RobotBuddyPile : MonoBehaviour
         {
             beamMaterial = tractorBeamRenderer.material;
         }
-
-        SetTractorBeamActive(false);
     }
 
     private void Update()
@@ -466,11 +464,15 @@ public class RobotBuddyPile : MonoBehaviour
 
     public void CleanAndReorganize()
     {
-        Debug.Log($"{name} has {transform.childCount} children before cleaning.");
+        Debug.Log($"{name} has {holdPoint.transform.childCount} items before cleaning.");
         heldItem = null;
         targetItem = null;
 
-        if (holdPoint.childCount == 0) return;
+        if (holdPoint.childCount == 0)
+        {
+            CancelPickup();
+            return;
+        }
 
         Item item = holdPoint.GetChild(0).GetComponent<Item>();
 
@@ -498,6 +500,12 @@ public class RobotBuddyPile : MonoBehaviour
             {
                 heldItem.transform.localRotation = Quaternion.identity;
             }
+
+            SetTractorBeamActive(true);
+        }
+        else
+        {
+            CancelPickup();
         }
     }
 
