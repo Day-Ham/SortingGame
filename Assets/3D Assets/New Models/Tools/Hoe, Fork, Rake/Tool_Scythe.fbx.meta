@@ -3,7 +3,27 @@ guid: dadef025dbc7c1a40b65bcc247ab2baf
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Battery_Color
+    second: {fileID: 2100000, guid: 71aafe222117a5243b799e1f35cd36a3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Battery_Emmision
+    second: {fileID: 2100000, guid: 94f4ce92f036bf34b8176db8179c68a2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Scythe_Text
+    second: {fileID: 2100000, guid: 1ff5383006d4e5647bd091a223f35503, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Tools_Emission
+    second: {fileID: 2100000, guid: 61fb3d3d9e3ab4d45b6fa731529276bd, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -3,7 +3,42 @@ guid: 51fc64892b0ada24fbc35dd239a2fc24
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Battery_Color
+    second: {fileID: 2100000, guid: e58831d66b8bf5144b7ea6bba0947ca1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Battery_Emmision
+    second: {fileID: 2100000, guid: a5f24ab769b891143a625ef25d38d889, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Gimble_Tex
+    second: {fileID: 2100000, guid: 261ce9133ef865f4da96ed1e15f818de, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Pitchfork_Text
+    second: {fileID: 2100000, guid: 83b38afc7dfcf584fa4615dde9dd8327, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Tools_Emission
+    second: {fileID: 2100000, guid: 7f591e1f930786d44b536ecc2d38c186, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Texture
+    second: {fileID: 2800000, guid: cc39f749db709a74cbc8f3f530961d80, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: gradient text battery big 6
+    second: {fileID: 2800000, guid: b63d754a2d1c12544a5740f37d163680, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0

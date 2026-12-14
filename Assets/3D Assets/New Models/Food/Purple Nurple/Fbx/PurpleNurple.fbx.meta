@@ -1,9 +1,19 @@
 fileFormatVersion: 2
-guid: bce9437e0cf38a34cbeb57dc9d49f700
+guid: 53b9a5fe06bd7d74787e7ef778b9cb67
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Purple Nurple
+    second: {fileID: 2100000, guid: 81093b3fecf48d7428121547b08c0014, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Purple Nurple
+    second: {fileID: 2800000, guid: 8d5dc6b73703883479d9728c31e1e809, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -76,9 +86,9 @@ ModelImporter:
     useFileScale: 1
     strictVertexDataChecks: 0
   tangentSpace:
-    normalSmoothAngle: 60
-    normalImportMode: 0
-    tangentImportMode: 3
+    normalSmoothAngle: 180
+    normalImportMode: 1
+    tangentImportMode: 2
     normalCalculationMode: 4
     legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
     blendShapeNormalImportMode: 1
