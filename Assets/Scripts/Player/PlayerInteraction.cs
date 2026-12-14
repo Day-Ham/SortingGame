@@ -35,6 +35,7 @@ public class PlayerInteraction : MonoBehaviour
     public GameObject heldObject;
     private Rigidbody heldRigidbody;
     private int activeItemIndex = -1;
+    public int ActiveItemIndex => activeItemIndex;
     public bool isPickingUp;
     private bool playPickUpSFX;
 

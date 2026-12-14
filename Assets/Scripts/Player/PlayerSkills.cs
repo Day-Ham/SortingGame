@@ -973,6 +973,7 @@ public class PlayerSkills : MonoBehaviour
 
         skill3Used = false;
         ShowStagingPoint();
+
         StartCoroutine(ActivateSkill3Routine());
     }
 
@@ -1016,18 +1017,23 @@ public class PlayerSkills : MonoBehaviour
         List<GameObject> backpackItems = new List<GameObject>(playerInteraction.heldItems);
         bool isShelved = false;
 
-        // Start with the item currently in hand.
-        if (playerInteraction.heldObject != null &&
+        for (int i = 0; i<backpackItems.Count; i++)
+        {
+            if (playerInteraction.heldObject != null &&
             backpackItems.Remove(playerInteraction.heldObject))
-        {
-            backpackItems.Insert(0, playerInteraction.heldObject);
-        }
+            {
+                backpackItems.Insert(0, playerInteraction.heldObject);
+            }
 
-        foreach (GameObject itemObject in backpackItems)
-        {
-            if (itemObject == null) continue;
+            GameObject heldItem = backpackItems[0];
 
-            Item item = itemObject.GetComponent<Item>();
+            if (heldItem == null)
+            {
+                backpackItems.Remove(heldItem);
+                continue;
+            }
+
+            Item item = heldItem.GetComponent<Item>();
 
             if (item == null || item.Data == null) continue;
 
@@ -1059,16 +1065,16 @@ public class PlayerSkills : MonoBehaviour
             // Tween the item to the staging point.
             if (skill3StagingPoint != null)
             {
-                itemObject.SetActive(true);
+                heldItem.SetActive(true);
 
-                yield return itemObject.transform
+                yield return heldItem.transform
                     .DOMove(skill3StagingPoint.position, skill3TravelDuration)
                     .SetEase(Ease.InOutSine)
-                    .SetLink(itemObject)
+                    .SetLink(heldItem)
                     .WaitForCompletion();
             }
 
-            playerInteraction.RemoveItemFromPlayer(itemObject);
+            playerInteraction.RemoveItemFromPlayer(heldItem);
             matchingShelf.PlaceItem(item);
 
             skill3Used = true;

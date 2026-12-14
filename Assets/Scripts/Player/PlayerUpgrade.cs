@@ -368,9 +368,13 @@ public class PlayerUpgrade : MonoBehaviour
         FillBuySlider(upgradeJumpSlider, upgradeJump, maxJump);
         FillBuySlider(upgradeRobotBuddySlider, boughtRobotBuddy, maxRobotBuddy);
 
+        if (boughtRobotBuddy > 0)
+        {
+            softwareUpgradeObj.SetActive(true);
+        }
+
         if (isSoftwareUpdated)
         {
-            //robotBuddyswitcher.SwitchToShelver();
             FillBuySlider(upgradeSoftwareSlider, 1, 1);
         }
 
