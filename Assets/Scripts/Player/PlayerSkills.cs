@@ -485,6 +485,18 @@ public class PlayerSkills : MonoBehaviour
     {
         if (skill1Level >= skill1LevelMax) return;
 
+        if(DemoManager.instance != null && DemoManager.instance.isDemo)
+        {
+            if (skill1Level >= DemoManager.instance.maxLevel)
+            {
+                if (promptText != null)
+                    promptText.text = "Get the full game to experience more!";
+
+                quickPrompt.SetActive(true);
+                return;
+            }
+        }
+
         if (currencyAndShelvedManager.skillPoints < skill1CurrentPrice)
             return;
 
@@ -913,6 +925,18 @@ public class PlayerSkills : MonoBehaviour
     {
         if (skill2Level >= skill2LevelMax) return;
 
+        if (DemoManager.instance != null && DemoManager.instance.isDemo)
+        {
+            if (skill2Level >= DemoManager.instance.maxLevel)
+            {
+                if (promptText != null)
+                    promptText.text = "Get the full game to experience more!";
+
+                quickPrompt.SetActive(true);
+                return;
+            }
+        }
+
         if (currencyAndShelvedManager.skillPoints < skill2CurrentPrice)
             return;
 
@@ -1107,6 +1131,18 @@ public class PlayerSkills : MonoBehaviour
     {
         if (skill3Level >= skill3LevelMax) return;
 
+        if (DemoManager.instance != null && DemoManager.instance.isDemo)
+        {
+            if (skill3Level >= DemoManager.instance.maxLevel)
+            {
+                if (promptText != null)
+                    promptText.text = "Get the full game to experience more!";
+
+                quickPrompt.SetActive(true);
+                return;
+            }
+        }
+
         if (currencyAndShelvedManager.skillPoints < skill3CurrentPrice)
             return;
 
@@ -1200,6 +1236,18 @@ public class PlayerSkills : MonoBehaviour
     public void BuySkill4()
     {
         if (skill4Level >= skill4LevelMax) return;
+
+        if (DemoManager.instance != null && DemoManager.instance.isDemo)
+        {
+            if (skill4Level >= DemoManager.instance.maxLevel)
+            {
+                if (promptText != null)
+                    promptText.text = "Get the full game to experience more!";
+
+                quickPrompt.SetActive(true);
+                return;
+            }
+        }
 
         if (currencyAndShelvedManager.skillPoints < skill4CurrentPrice)
             return;

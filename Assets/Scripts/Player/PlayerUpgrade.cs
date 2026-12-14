@@ -73,6 +73,9 @@ public class PlayerUpgrade : MonoBehaviour
     public GameObject upgradesMenu;
     [SerializeField] private Button closeButton;
     public bool isSecondarySelected;
+    [SerializeField] private GameObject quickPrompt;
+    private TMP_Text promptText;
+
 
     //Upgrade References
     private PlayerMovement playerMovement;
@@ -103,6 +106,8 @@ public class PlayerUpgrade : MonoBehaviour
         jumpBuyBtn.onClick.AddListener(BuyUpgradeJump);
         robotBuddyBuyBtn.onClick.AddListener(BuyARobotBuddy);
         softwareBuyBtn.onClick.AddListener(BuySoftwareUpdate);
+
+        promptText = quickPrompt.GetComponent<TMP_Text>(); 
 
         OnLoading();
         UpdateAllUIPrices();
@@ -184,6 +189,18 @@ public class PlayerUpgrade : MonoBehaviour
     public void BuyUpgradeCapacity()
     {
         if (upgradeCapacity >= 10) return;
+
+        if (DemoManager.instance != null && DemoManager.instance.isDemo)
+        {
+            if (upgradeCapacity >= DemoManager.instance.capacityMax)
+            {
+                if (promptText != null)
+                    promptText.text = "Get the full game to experience more!";
+
+                quickPrompt.SetActive(true);
+                return;
+            }
+        }
 
         if (!TryBuyUpgrade(ref capacityCurrentPrice))
             return;
@@ -273,6 +290,18 @@ public class PlayerUpgrade : MonoBehaviour
     public void BuyARobotBuddy()
     {
         if (boughtRobotBuddy >= 8) return;
+
+        if (DemoManager.instance != null && DemoManager.instance.isDemo)
+        {
+            if (boughtRobotBuddy >= DemoManager.instance.robotBuddyMax)
+            {
+                if (promptText != null)
+                    promptText.text = "Get the full game to experience more!";
+
+                quickPrompt.SetActive(true);
+                return;
+            }
+        }
 
         if (!TryBuyUpgrade(ref robotBuddyCurrentPrice)) return;
 

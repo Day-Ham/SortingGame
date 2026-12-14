@@ -17,17 +17,18 @@ public class CurrencyAndShelvedCountManager : MonoBehaviour
     [SerializeField] private TMP_Text maxItemText;
     [SerializeField] private int maxItemCount;
 
-    [Header("Demo")]
-    [SerializeField] private bool isDemo;
+    [Header("B-Roll")]
     [SerializeField] private CanvasGroup winUI;
-    [SerializeField] private GameObject robotBuddyIcon;
-    private Vector3 robotBuddyIconInitial;
+    //[SerializeField] private GameObject robotBuddyIcon;
+    //private Vector3 robotBuddyIconInitial;
+    [SerializeField] private GameObject bRollCamera;
+    [SerializeField] private GameObject playerUI;
 
     private void Start()
     {
         UpdateUI();
         maxItemText.text = maxItemCount.ToString("F0");
-        robotBuddyIconInitial = robotBuddyIcon.transform.localPosition;
+        //robotBuddyIconInitial = robotBuddyIcon.transform.localPosition;
     }
 
     public void ChangeSkillPoints(int value)
@@ -60,33 +61,7 @@ public class CurrencyAndShelvedCountManager : MonoBehaviour
             if(SteamManager.instance != null)
                 SteamManager.instance.CompleteStage(SceneManager.GetActiveScene().buildIndex);
 
-            if (isDemo)
-            {
-                winUI.gameObject.SetActive(true);
-
-                Sequence robotBuddySequence = DOTween.Sequence();
-                robotBuddySequence.Append(robotBuddyIcon.transform.DOMoveY(robotBuddyIcon.transform.position.y + 30f, 0.7f)
-                    .SetEase(Ease.InOutSine)
-                    .SetLoops(-1, LoopType.Yoyo));
-
-                Sequence playSequence = DOTween.Sequence();
-                playSequence.SetUpdate(true);
-
-                playSequence.Append(winUI.DOFade(1f, 1f).SetEase(Ease.Linear));
-                playSequence.AppendInterval(10f);
-                playSequence.Append(winUI.DOFade(0f, 1f).SetEase(Ease.Linear));
-
-                playSequence.OnComplete(() =>
-                {
-                    winUI.gameObject.SetActive(false);
-
-                    robotBuddyIcon.transform.DOKill();
-                    robotBuddyIcon.transform.localPosition = robotBuddyIconInitial;
-                    playSequence.SetUpdate(false);
-                });
-
-                
-            }
+            PlayCompleteBRoll();
         }
     }
 
@@ -94,5 +69,23 @@ public class CurrencyAndShelvedCountManager : MonoBehaviour
     {
         maxItemCount = maxCount;
         maxItemText.text = maxItemCount.ToString("F0");
+    }
+
+    private void PlayCompleteBRoll()
+    {
+        UserInput.instance.enabled = false;
+
+        winUI.gameObject.SetActive(true);
+        playerUI.SetActive(false);
+
+        Sequence playSequence = DOTween.Sequence();
+        playSequence.SetUpdate(true);
+
+        playSequence.Append(winUI.DOFade(1f, 1f).SetEase(Ease.Linear));
+        playSequence.OnComplete(() =>
+        {
+            bRollCamera.SetActive(true);
+            winUI.gameObject.SetActive(false);
+        });
     }
 }
