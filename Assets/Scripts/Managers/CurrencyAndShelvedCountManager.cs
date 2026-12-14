@@ -23,6 +23,7 @@ public class CurrencyAndShelvedCountManager : MonoBehaviour
     //private Vector3 robotBuddyIconInitial;
     [SerializeField] private GameObject bRollCamera;
     [SerializeField] private GameObject playerUI;
+    [SerializeField] private bool isPlayed = false;
 
     private void Start()
     {
@@ -61,7 +62,11 @@ public class CurrencyAndShelvedCountManager : MonoBehaviour
             if(SteamManager.instance != null)
                 SteamManager.instance.CompleteStage(SceneManager.GetActiveScene().buildIndex);
 
-            PlayCompleteBRoll();
+            if (!isPlayed)
+            {
+                isPlayed = true;
+                PlayCompleteBRoll();
+            }
         }
     }
 
