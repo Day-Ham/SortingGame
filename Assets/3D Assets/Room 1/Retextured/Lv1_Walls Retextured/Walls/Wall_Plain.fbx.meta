@@ -3,7 +3,12 @@ guid: 681a7bd27e4c8a6459a2796485eef831
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WallTexture
+    second: {fileID: 2100000, guid: d61d872130c344140aa1c5956e67e293, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
