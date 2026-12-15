@@ -146,6 +146,8 @@ public class PlayerSkills : MonoBehaviour
     public bool isSecondarySelected;
     [SerializeField] private GameObject quickPrompt;
     private TMP_Text promptText;
+    [SerializeField] private GameObject demoPrompt;
+    private TMP_Text demoPromptText;
 
     [Header("Steam Manager Check")]
     [SerializeField] private bool skillUsed;
@@ -189,6 +191,7 @@ public class PlayerSkills : MonoBehaviour
         skill4CooldownSlider.value = 1f;
 
         promptText = quickPrompt.GetComponent<TMP_Text>();
+        demoPromptText = demoPrompt.GetComponent<TMP_Text>();
 
         OnLoading();
         UpdateAllUI();
@@ -489,10 +492,10 @@ public class PlayerSkills : MonoBehaviour
         {
             if (skill1Level >= DemoManager.instance.maxLevel)
             {
-                if (promptText != null)
-                    promptText.text = "Get the full game to experience more!";
+                if (demoPromptText != null)
+                    demoPromptText.text = "Get the full game to experience more!";
 
-                quickPrompt.SetActive(true);
+                demoPrompt.SetActive(true);
                 return;
             }
         }
@@ -929,10 +932,10 @@ public class PlayerSkills : MonoBehaviour
         {
             if (skill2Level >= DemoManager.instance.maxLevel)
             {
-                if (promptText != null)
-                    promptText.text = "Get the full game to experience more!";
+                if (demoPromptText != null)
+                    demoPromptText.text = "Get the full game to experience more!";
 
-                quickPrompt.SetActive(true);
+                demoPrompt.SetActive(true);
                 return;
             }
         }
@@ -1135,10 +1138,10 @@ public class PlayerSkills : MonoBehaviour
         {
             if (skill3Level >= DemoManager.instance.maxLevel)
             {
-                if (promptText != null)
-                    promptText.text = "Get the full game to experience more!";
+                if (demoPromptText != null)
+                    demoPromptText.text = "Get the full game to experience more!";
 
-                quickPrompt.SetActive(true);
+                demoPrompt.SetActive(true);
                 return;
             }
         }
@@ -1241,10 +1244,10 @@ public class PlayerSkills : MonoBehaviour
         {
             if (skill4Level >= DemoManager.instance.maxLevel)
             {
-                if (promptText != null)
-                    promptText.text = "Get the full game to experience more!";
+                if (demoPromptText != null)
+                    demoPromptText.text = "Get the full game to experience more!";
 
-                quickPrompt.SetActive(true);
+                demoPrompt.SetActive(true);
                 return;
             }
         }

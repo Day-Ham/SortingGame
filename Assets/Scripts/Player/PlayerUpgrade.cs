@@ -75,6 +75,8 @@ public class PlayerUpgrade : MonoBehaviour
     public bool isSecondarySelected;
     [SerializeField] private GameObject quickPrompt;
     private TMP_Text promptText;
+    [SerializeField] private GameObject demoPrompt;
+    private TMP_Text demoPromptText;
 
 
     //Upgrade References
@@ -108,6 +110,7 @@ public class PlayerUpgrade : MonoBehaviour
         softwareBuyBtn.onClick.AddListener(BuySoftwareUpdate);
 
         promptText = quickPrompt.GetComponent<TMP_Text>(); 
+        demoPromptText = demoPrompt.GetComponent<TMP_Text>(); 
 
         OnLoading();
         UpdateAllUIPrices();
@@ -188,16 +191,16 @@ public class PlayerUpgrade : MonoBehaviour
     #region Buy Upgrade
     public void BuyUpgradeCapacity()
     {
-        if (upgradeCapacity >= 10) return;
+        if (upgradeCapacity >= maxCapacity) return;
 
         if (DemoManager.instance != null && DemoManager.instance.isDemo)
         {
             if (upgradeCapacity >= DemoManager.instance.capacityMax)
             {
-                if (promptText != null)
-                    promptText.text = "Get the full game to experience more!";
+                if (demoPromptText != null)
+                    demoPromptText.text = "Get the full game to experience more!";
 
-                quickPrompt.SetActive(true);
+                demoPrompt.SetActive(true);
                 return;
             }
         }
@@ -205,8 +208,16 @@ public class PlayerUpgrade : MonoBehaviour
         if (!TryBuyUpgrade(ref capacityCurrentPrice))
             return;
 
-        upgradeCapacity += 2;
-        playerInteraction.UpgradeCapacity(2);
+        if (DemoManager.instance != null && DemoManager.instance.isDemo && upgradeCapacity == 4)
+        {
+            upgradeCapacity += 1;
+            playerInteraction.UpgradeCapacity(1);
+        }
+        else
+        {
+            upgradeCapacity += 2;
+            playerInteraction.UpgradeCapacity(2);
+        }
 
         UpdateAllUIPrices();
 
@@ -243,7 +254,7 @@ public class PlayerUpgrade : MonoBehaviour
 
     public void BuyUpgradeReach()
     {
-        if (upgradeReach >= 10f)
+        if (upgradeReach >= maxReach)
             return;
 
         if (!TryBuyUpgrade(ref reachCurrentPrice))
@@ -266,7 +277,7 @@ public class PlayerUpgrade : MonoBehaviour
 
     public void BuyUpgradeJump()
     {
-        if (upgradeJump >= 3)
+        if (upgradeJump >= maxJump)
             return;
 
         if (!TryBuyUpgrade(ref jumpCurrentPrice))
@@ -289,16 +300,16 @@ public class PlayerUpgrade : MonoBehaviour
 
     public void BuyARobotBuddy()
     {
-        if (boughtRobotBuddy >= 8) return;
+        if (boughtRobotBuddy >= maxRobotBuddy) return;
 
         if (DemoManager.instance != null && DemoManager.instance.isDemo)
         {
             if (boughtRobotBuddy >= DemoManager.instance.robotBuddyMax)
             {
-                if (promptText != null)
-                    promptText.text = "Get the full game to experience more!";
+                if (demoPromptText != null)
+                    demoPromptText.text = "Get the full game to experience more!";
 
-                quickPrompt.SetActive(true);
+                demoPrompt.SetActive(true);
                 return;
             }
         }
@@ -558,7 +569,7 @@ public class PlayerUpgrade : MonoBehaviour
         //Capacity
         for (int i = 0; i < maxCapacity; i++)
         {
-            if (upgradeCapacity >= 10)
+            if (upgradeCapacity >= maxCapacity)
                 break;
 
             upgradeCapacity += 2;
@@ -579,7 +590,7 @@ public class PlayerUpgrade : MonoBehaviour
         //Reach
         for (int i = 0; i < maxReach; i++)
         {
-            if (upgradeReach >= 10f)
+            if (upgradeReach >= maxReach)
                 break;
 
             upgradeReach += 2;
@@ -592,7 +603,7 @@ public class PlayerUpgrade : MonoBehaviour
         //Jump
         for (int i = 0; i < maxJump; i++)
         {
-            if (upgradeJump >= 3) break;
+            if (upgradeJump >= maxJump) break;
 
             upgradeJump++;
 
