@@ -85,7 +85,18 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9192d524de271a049b4580c8be1ac140, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4909285206307026476}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9192d524de271a049b4580c8be1ac140, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3255523892836899433}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9192d524de271a049b4580c8be1ac140, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -3257048943831915612}
   m_SourcePrefab: {fileID: 100100000, guid: 9192d524de271a049b4580c8be1ac140, type: 3}
+--- !u!23 &691308429788083315 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 9192d524de271a049b4580c8be1ac140, type: 3}
+  m_PrefabInstance: {fileID: 2186938503812802807}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1340094850568017318 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9192d524de271a049b4580c8be1ac140, type: 3}
@@ -169,3 +180,47 @@ MonoBehaviour:
   isFinishPulsing: 0
   IsPlaced: 0
   isInShelf: 0
+--- !u!114 &3255523892836899433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1340094850568017318}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: baff8732cd3074ef88b34f9cc487846d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp-firstpass::ES3Internal.ES3Prefab
+  prefabId: 4008611121351527892
+  localRefs:
+    _Keys: []
+    _Values: 
+--- !u!114 &-3257048943831915612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1340094850568017318}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cfcc9ceea0bf419cb3bcaf548c2600d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp-firstpass::ES3AutoSave
+  saveLayer: 0
+  saveTag: 0
+  saveName: 0
+  saveHideFlags: 0
+  saveActive: 0
+  saveChildren: 0
+  saveDestroyed: 0
+  componentsToSave:
+  - {fileID: 1860876726668594972}
+  - {fileID: 4909285206307026476}
+  - {fileID: 691308429788083315}
+--- !u!4 &1860876726668594972 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9192d524de271a049b4580c8be1ac140, type: 3}
+  m_PrefabInstance: {fileID: 2186938503812802807}
+  m_PrefabAsset: {fileID: 0}
