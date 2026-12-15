@@ -85,7 +85,18 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: efeaced489120da42b5d7a1c657844bf, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8655431130462696992}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: efeaced489120da42b5d7a1c657844bf, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1398564137085452313}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: efeaced489120da42b5d7a1c657844bf, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -6007367100084835794}
   m_SourcePrefab: {fileID: 100100000, guid: efeaced489120da42b5d7a1c657844bf, type: 3}
+--- !u!23 &5560289996446132626 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: efeaced489120da42b5d7a1c657844bf, type: 3}
+  m_PrefabInstance: {fileID: 6551483924725822742}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &6209023779062663239 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: efeaced489120da42b5d7a1c657844bf, type: 3}
@@ -169,3 +180,64 @@ MonoBehaviour:
   isFinishPulsing: 0
   IsPlaced: 0
   isInShelf: 0
+--- !u!114 &1398564137085452313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6209023779062663239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: baff8732cd3074ef88b34f9cc487846d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp-firstpass::ES3Internal.ES3Prefab
+  prefabId: 3509249924417655759
+  localRefs:
+    _Keys:
+    - {fileID: 4800000, guid: da07703fcc09f8d4799221050659bd55, type: 3}
+    - {fileID: -6465566751694194690, guid: 4d25c0ccbe23646439f1660378463ea3, type: 3}
+    - {fileID: 6209023779062663239, guid: 8456cbfdefc9109408e5dbb974de9e0f, type: 3}
+    - {fileID: -5754084199372789682, guid: efeaced489120da42b5d7a1c657844bf, type: 3}
+    - {fileID: -7511558181221131132, guid: efeaced489120da42b5d7a1c657844bf, type: 3}
+    - {fileID: 5560289996446132626, guid: 8456cbfdefc9109408e5dbb974de9e0f, type: 3}
+    - {fileID: 8505904417223207130, guid: 8456cbfdefc9109408e5dbb974de9e0f, type: 3}
+    - {fileID: 746658283940677142, guid: 8456cbfdefc9109408e5dbb974de9e0f, type: 3}
+    - {fileID: 6728714939878052605, guid: 8456cbfdefc9109408e5dbb974de9e0f, type: 3}
+    - {fileID: -1665227753109739269, guid: efeaced489120da42b5d7a1c657844bf, type: 3}
+    - {fileID: 2800000, guid: 98b7b152ee10c5d4097dcd675361efab, type: 3}
+    - {fileID: 2100000, guid: 70ee377aa112ce9439ff6c5107c4eeff, type: 2}
+    - {fileID: 7696345013059624280, guid: 8456cbfdefc9109408e5dbb974de9e0f, type: 3}
+    - {fileID: 11400000, guid: 6794e0570533e104e8f7aa40da969acd, type: 2}
+    - {fileID: 8655431130462696992, guid: 8456cbfdefc9109408e5dbb974de9e0f, type: 3}
+    - {fileID: 919132149155446097, guid: efeaced489120da42b5d7a1c657844bf, type: 3}
+    - {fileID: -8679921383154817045, guid: efeaced489120da42b5d7a1c657844bf, type: 3}
+    _Values: 7623776239b04b71b74129f5d76b3c5deb76707ede50a1519581dedb93d70c76ac052b7b1522b36ea74332f24f314c632862705332cef1268226ccb7d16fde724f9fa2dd96b773373efddbde7d6c5e3933bd4cce9847bb21ecfb0711aa04631622a5a3b08e6ecc1f2b586ed056305c107bf915704352f407e481f29bb0628c38663b43273651553bl
+--- !u!114 &-6007367100084835794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6209023779062663239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cfcc9ceea0bf419cb3bcaf548c2600d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp-firstpass::ES3AutoSave
+  saveLayer: 0
+  saveTag: 0
+  saveName: 0
+  saveHideFlags: 0
+  saveActive: 0
+  saveChildren: 0
+  saveDestroyed: 0
+  componentsToSave:
+  - {fileID: 6728714939878052605}
+  - {fileID: 5560289996446132626}
+  - {fileID: 8655431130462696992}
+--- !u!4 &6728714939878052605 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: efeaced489120da42b5d7a1c657844bf, type: 3}
+  m_PrefabInstance: {fileID: 6551483924725822742}
+  m_PrefabAsset: {fileID: 0}

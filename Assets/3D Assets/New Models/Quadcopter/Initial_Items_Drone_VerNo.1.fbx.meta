@@ -3,7 +3,12 @@ guid: 4f90e3da0738480499f7508d7171df04
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Drone Final Texture
+    second: {fileID: 2100000, guid: 454fb9999f118784b860813372fb216c, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -111,6 +116,6 @@ ModelImporter:
   importBlendShapeDeformPercent: 1
   remapMaterialsIfMaterialImportModeIsNone: 0
   additionalBone: 0
-  userData: 
+  userData: ModelOrientationEuler=-90,0,0
   assetBundleName: 
   assetBundleVariant: 
