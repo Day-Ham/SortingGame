@@ -357,10 +357,13 @@ namespace UnityEngine.InputSystem.Samples.RebindUI
                     case "shift": return shift;
                     case "leftctrl": return leftCtrl != null ? leftCtrl : ctrl;
                     case "rightctrl": return rightCtrl != null ? rightCtrl : ctrl;
+                    case "ctrl": return ctrl;
                     case "leftalt": return leftAlt != null ? leftAlt : alt;
                     case "rightalt": return rightAlt != null ? rightAlt : alt;
+                    case "alt": return alt;
                     case "leftmeta": return leftMeta != null ? leftMeta : meta;
                     case "rightmeta": return rightMeta != null ? rightMeta : meta;
+                    case "meta": return meta;
 
                     case "uparrow": return upArrow;
                     case "downarrow": return downArrow;

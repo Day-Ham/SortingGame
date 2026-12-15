@@ -70,7 +70,7 @@ public class PlayerInteraction : MonoBehaviour
     [Header("Target Layers")]
     [SerializeField] private LayerMask throwTargetLayers;
 
-    public bool HasPlacedItem { get; private set; }
+    public bool HasPlacedItem;
 
     private void Start()
     {
@@ -665,21 +665,19 @@ public class PlayerInteraction : MonoBehaviour
         if (checker != null && heldObject != null)
         {
             Debug.Log("Trying to Place item");
-            //if (checker.isAssignedToBuddy)
-            //{
-            //    TMP_Text prompt = quickPrompt.GetComponent<TMP_Text>();
-            //    if (prompt != null)
-            //        prompt.text = "Robot Buddy is going to place something on that shelf. \r\nPlease choose a different shelf."; 
+            if (checker.isAssignedToBuddy)
+            {
+                TMP_Text prompt = quickPrompt.GetComponent<TMP_Text>();
+                if (prompt != null)
+                    prompt.text = "Robot Buddy is going to place something on that shelf. \r\nPlease choose a different shelf.";
 
-            //    quickPrompt.SetActive(true);
-            //    return;
-            //}
+                quickPrompt.SetActive(true);
+                return;
+            }
 
             if (checker.isPlacingItem) return;
             
-            Debug.Log("NOW PLACING THE ITEM");
             checker.PlaceItem();
-            HasPlacedItem = true;
             return;
         }
 

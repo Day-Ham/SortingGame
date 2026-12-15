@@ -379,6 +379,7 @@ public class ItemChecker : MonoBehaviour
             if(currencyAndShelvedManager != null)
                 currencyAndShelvedManager.UpdateShelvedCount(1);
 
+            player.HasPlacedItem = true;
             Debug.Log("Placed " + currentItem.name + " on the shelf.");
             currentItem = null;
         }

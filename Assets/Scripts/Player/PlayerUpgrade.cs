@@ -82,6 +82,7 @@ public class PlayerUpgrade : MonoBehaviour
     //Upgrade References
     private PlayerMovement playerMovement;
     private PlayerInteraction playerInteraction;
+    private PlayerTutorial playerTutorial;
     private RobotBuddySpawner robotBuddySpawner;
     private CurrencyAndShelvedCountManager currencyAndShelvedManager;
     private RobotBuddyBehaviorSwitcher robotBuddyswitcher;
@@ -90,6 +91,7 @@ public class PlayerUpgrade : MonoBehaviour
     {
         playerMovement = GetComponent<PlayerMovement>();
         playerInteraction = GetComponent<PlayerInteraction>();
+        playerTutorial = GetComponent<PlayerTutorial>();
         robotBuddySpawner = FindAnyObjectByType<RobotBuddySpawner>();
         currencyAndShelvedManager = FindAnyObjectByType<CurrencyAndShelvedCountManager>();
         robotBuddyswitcher = FindAnyObjectByType<RobotBuddyBehaviorSwitcher>();
@@ -240,6 +242,8 @@ public class PlayerUpgrade : MonoBehaviour
 
         canSprint = true;
         playerMovement.UnlockSprint();
+
+        playerTutorial.UpdateTutorialText(11);
 
         UpdateAllUIPrices();
 
