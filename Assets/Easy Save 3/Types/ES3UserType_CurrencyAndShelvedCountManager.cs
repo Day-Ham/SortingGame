@@ -4,7 +4,7 @@ using UnityEngine;
 namespace ES3Types
 {
 	[UnityEngine.Scripting.Preserve]
-	[ES3PropertiesAttribute("skillPoints", "upgradePoints", "skillTxt", "upgradeTxt", "shelvedItemText")]
+	[ES3PropertiesAttribute("skillPoints", "upgradePoints", "skillTxt", "upgradeTxt", "shelvedItemText", "isPlayed")]
 	public class ES3UserType_CurrencyAndShelvedCountManager : ES3ComponentType
 	{
 		public static ES3Type Instance = null;
@@ -21,6 +21,7 @@ namespace ES3Types
 			writer.WritePrivateFieldByRef("skillTxt", instance);
 			writer.WritePrivateFieldByRef("upgradeTxt", instance);
 			writer.WritePrivateFieldByRef("shelvedItemText", instance);
+			writer.WritePrivateField("isPlayed", instance);
 		}
 
 		protected override void ReadComponent<T>(ES3Reader reader, object obj)
@@ -45,6 +46,9 @@ namespace ES3Types
 					break;
 					case "shelvedItemText":
 					instance = (CurrencyAndShelvedCountManager)reader.SetPrivateField("shelvedItemText", reader.Read<TMPro.TMP_Text>(), instance);
+					break;
+					case "isPlayed":
+					instance = (CurrencyAndShelvedCountManager)reader.SetPrivateField("isPlayed", reader.Read<System.Boolean>(), instance);
 					break;
 					default:
 						reader.Skip();
