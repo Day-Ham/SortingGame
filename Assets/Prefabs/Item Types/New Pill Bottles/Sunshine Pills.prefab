@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: ced6f5d78c5b2a94e940bc673dc1b563, type: 3}
       propertyPath: m_LocalScale.x
-      value: 20
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ced6f5d78c5b2a94e940bc673dc1b563, type: 3}
       propertyPath: m_LocalScale.y
-      value: 20
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ced6f5d78c5b2a94e940bc673dc1b563, type: 3}
       propertyPath: m_LocalScale.z
-      value: 20
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ced6f5d78c5b2a94e940bc673dc1b563, type: 3}
       propertyPath: m_LocalPosition.x
@@ -164,6 +164,7 @@ MonoBehaviour:
   isFinishPulsing: 0
   IsPlaced: 0
   isInShelf: 0
+  inZeroGravity: 0
 --- !u!54 &5143372230764428720
 Rigidbody:
   m_ObjectHideFlags: 0
