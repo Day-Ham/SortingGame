@@ -974,7 +974,7 @@ public class PlayerSkills : MonoBehaviour
     #endregion
 
     #region Skill 3
-    private void ActivateSkill3()
+    public void ActivateSkill3()
     {
         if (skill3Level <= 0)
             return;

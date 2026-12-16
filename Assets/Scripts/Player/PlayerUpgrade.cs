@@ -45,6 +45,7 @@ public class PlayerUpgrade : MonoBehaviour
     [SerializeField] private int robotBuddyInitialPrice;
     [SerializeField] private int robotBuddyCurrentPrice;
     [SerializeField] private int boughtRobotBuddy = 0;
+    public int BoughtRobotBuddy => boughtRobotBuddy;
     [SerializeField] private int maxRobotBuddy = 8;
     [SerializeField] private TMP_Text robotBuddyPriceTxt;
     [SerializeField] private Slider upgradeRobotBuddySlider;

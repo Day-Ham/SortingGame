@@ -1,3 +1,7 @@
+using DG.Tweening;
+using NUnit.Framework;
+using System.Collections;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -29,10 +33,14 @@ public class QAEditor : MonoBehaviour
     [SerializeField] private Button newGameButton;
     [SerializeField] private Button loadSaveGameButton;
 
+    [Header("Auto Sort")]
+    [SerializeField] private Button autoSortButton;
+
     private PlayerSkills skills;
     private PlayerUpgrade upgrades;
     private CurrencyAndShelvedCountManager currencyAndShelvedManager;
     private PlayerInput playerInput;
+    private PlayerInteraction playerInteraction;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -41,6 +49,7 @@ public class QAEditor : MonoBehaviour
         upgrades = FindAnyObjectByType<PlayerUpgrade>();
         playerInput = FindAnyObjectByType<PlayerInput>();
         currencyAndShelvedManager = FindAnyObjectByType<CurrencyAndShelvedCountManager>();
+        playerInteraction = FindAnyObjectByType<PlayerInteraction>();
 
         openPanel = false;
         editorPanel.SetActive(false);
@@ -56,6 +65,8 @@ public class QAEditor : MonoBehaviour
 
         newGameButton.onClick.AddListener(NewGame);
         loadSaveGameButton.onClick.AddListener(LoadStage);
+
+        autoSortButton.onClick.AddListener(SortAll);
     }
 
     // Update is called once per frame
@@ -163,4 +174,127 @@ public class QAEditor : MonoBehaviour
         PauseManager.instance.ResumeGame();
         SaveManager.instance.LoadGame(1);
     }
+
+    public void SortAll()
+    {
+        RobotBuddy[] allShelver = FindObjectsByType<RobotBuddy>();
+        foreach (RobotBuddy buddy in allShelver)
+        {
+            if (!buddy.enabled) continue;
+
+            buddy.isResetting = true;
+        }
+
+        RobotBuddyPile[] allPilers = FindObjectsByType<RobotBuddyPile>();
+        foreach (RobotBuddyPile buddy in allPilers)
+        {
+            if (!buddy.enabled) continue;
+
+            buddy.isResetting = true;
+        }
+
+        Item[] allItems = FindObjectsByType<Item>();
+        foreach (Item item in allItems)
+        {
+            if (item == null) continue;
+            if (item.IsHeld) continue;
+            if (item.GetComponentInParent<ItemChecker>()) continue;
+
+            ItemSpawner spawner = item.GetComponentInParent<ItemSpawner>();
+            if (spawner == null) continue;
+
+            item.transform.SetParent(playerInteraction.HoldPoint);
+            item.gameObject.SetActive(false);
+            item.Held(true, playerInteraction.transform);
+            playerInteraction.heldItems.Add(item.gameObject);
+        }
+
+        playerInteraction.heldItems = playerInteraction.heldItems
+            .Where(item => item != null)
+            .OrderBy(item => item.name)
+            .ToList();
+
+        playerInteraction.heldObject = playerInteraction.heldItems[0];
+        playerInteraction.heldObject.SetActive(true);
+        openPanel = false;
+        OpenEditorPanel(openPanel);
+
+        StartCoroutine(ActivateSkill3Routine());
+    }
+
+    IEnumerator ActivateSkill3Routine()
+    {
+        ItemChecker[] shelves = FindObjectsByType<ItemChecker>()
+            .OrderByDescending(shelf => shelf.heldItems.Count)
+            .ToArray();
+
+        if (shelves.Length == 0) yield break;
+
+        playerInteraction.pickupSpeed = 1000;
+        playerInteraction.switchDelay = 0;
+
+        for (int i = 0; i < playerInteraction.heldItems.Count; i++)
+        {
+            if (playerInteraction.heldObject != null &&
+            playerInteraction.heldItems.Remove(playerInteraction.heldObject))
+            {
+                playerInteraction.heldItems.Insert(0, playerInteraction.heldObject);
+            }
+
+            GameObject heldItem = playerInteraction.heldItems[0];
+
+            if (heldItem == null)
+            {
+                playerInteraction.heldItems.Remove(heldItem);
+                continue;
+            }
+
+            Item item = heldItem.GetComponent<Item>();
+
+            if (item == null || item.Data == null) continue;
+
+            ItemChecker matchingShelf = null;
+
+            foreach (ItemChecker shelf in shelves)
+            {
+                if (shelf == null) continue;
+
+                if (shelf.IsItemValid(item))
+                {
+                    matchingShelf = shelf;
+                    break;
+                }
+                else
+                {
+                    continue;
+                }
+            }
+
+            if (matchingShelf == null) continue;
+
+            yield return new WaitUntil(() => !matchingShelf.isPlacingItem && !playerInteraction.isPickingUp && !playerInteraction.isSwitching);
+
+            // Small delay before placing each item.
+            yield return new WaitForSeconds(0.1f);
+
+            playerInteraction.RemoveItemFromPlayer(heldItem);
+            matchingShelf.moveSpeed = 1000f;
+            matchingShelf.PlaceItem(item);
+
+            yield return new WaitUntil(() => !matchingShelf.isPlacingItem && !playerInteraction.isPickingUp && !playerInteraction.isSwitching);
+            
+            matchingShelf.moveSpeed = matchingShelf.initialMoveSpeed;
+        }
+
+        playerInteraction.pickupSpeed = 25;
+        playerInteraction.switchDelay = 0.05f;
+
+        if (playerInteraction.heldItems.Count > 0)
+        {
+            SortAll();
+        }
+    }
 }
+
+
+

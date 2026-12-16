@@ -5,6 +5,9 @@ public class SaveManager : MonoBehaviour
 {
     public static SaveManager instance;
 
+    [SerializeField] private float autoSaveTimeInterval;
+    private float timeElapsed;
+
     private void Awake()
     {
         if (instance != null && instance != this)
@@ -15,6 +18,18 @@ public class SaveManager : MonoBehaviour
 
         instance = this;
         DontDestroyOnLoad(gameObject);
+    }
+
+    private void Update()
+    {
+        //Save every certain time
+        timeElapsed += Time.deltaTime;
+
+        if (timeElapsed >= autoSaveTimeInterval)
+        {
+            SaveGame();
+            timeElapsed = 0;
+        }
     }
 
     public void SaveGame()

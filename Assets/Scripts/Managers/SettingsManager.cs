@@ -2,7 +2,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.EventSystems;
-using UnityEngine.Rendering;
 using UnityEngine.UI;
 using System.Collections.Generic;
 
@@ -10,13 +9,32 @@ public class SettingsManager : MonoBehaviour
 {
     public static SettingsManager Instance;
 
-    [Header("Mouse Sensitivity")]
+    [Header("Game Settings")]
+    //Mouse sensitivity
     [SerializeField] private float mouseSensitivity = 5f;
     private const string MouseSensitivityKey = "MouseSensitivity";
     [SerializeField] private Slider sensitivitySlider;
     [SerializeField] private TMP_Text sensitivityText;
 
-    [Header("Audio")]
+    //Bobbing
+    [SerializeField] private Toggle bobbingToggle;
+    private const string BobbingKey = "Bobbing";
+    private Bobbing bobbing;
+
+    //Hand Swaying
+    [SerializeField] private Toggle handSwayToggle;
+    private const string HandSwayKey = "HandSway";
+    private HandSway handsway;
+
+    [Header("Video Settings")]
+    [SerializeField] private Toggle fullscreenToggle;
+    private const string FullscreenKey = "Fullscreen";
+    [SerializeField] private TMP_Dropdown resolutionDropdown;
+    private const string ResolutionWidthKey = "ResolutionWidth";
+    private const string ResolutionHeightKey = "ResolutionHeight";
+    Resolution[] allResolutions;
+
+    [Header("Audio Settings")]
     [SerializeField] private AudioMixer audioMixer;
 
     //Master volume
@@ -47,15 +65,8 @@ public class SettingsManager : MonoBehaviour
     [SerializeField] private Button cancelDefaultButton;
     public bool isSecondarySelected;
 
-    [Header("Video Settings")]
-    [SerializeField] private Toggle fullscreenToggle;
-    private const string FullscreenKey = "Fullscreen";
-    [SerializeField] private TMP_Dropdown resolutionDropdown;
-    private const string ResolutionWidthKey = "ResolutionWidth";
-    private const string ResolutionHeightKey = "ResolutionHeight";
-    Resolution[] allResolutions;
-
     private SetsUIElementToSelectOnInteraction pauseMenuSetUI;
+    
 
     private void Awake()
     {
@@ -74,14 +85,20 @@ public class SettingsManager : MonoBehaviour
         settingsBackButton.onClick.AddListener(CloseSettingsMenu);
         cancelDefaultButton.onClick.AddListener(CancelDefault);
 
-        InitializeAudioSettings();
+        bobbing = FindAnyObjectByType<Bobbing>();
+        handsway = FindAnyObjectByType<HandSway>();
+
+        InitializeBobbingSetting();
+        InitializeHandSwaySetting();
         InitializeMouseSensitivitySettings();
         InitializeVideoSettings();
-
+        InitializeAudioSettings();
+        
         isSecondarySelected = false;
 
         if(PauseManager.instance != null)
             pauseMenuSetUI = PauseManager.instance.pauseMenu.GetComponent<SetsUIElementToSelectOnInteraction>();
+
     }
 
     private void Update()
@@ -104,6 +121,186 @@ public class SettingsManager : MonoBehaviour
             }
         }
     }
+
+    #region Sensitivity
+    private void InitializeMouseSensitivitySettings()
+    {
+        sensitivitySlider.minValue = 1f;
+        sensitivitySlider.maxValue = 10f;
+
+        float sensitivityPref = PlayerPrefs.GetFloat(MouseSensitivityKey, mouseSensitivity);
+
+        sensitivitySlider.value = sensitivityPref;
+
+        //Apply to settings
+        SetMouseSensitivity(sensitivityPref);
+        UpdateSensitivityText(sensitivityPref);
+
+        sensitivitySlider.onValueChanged.AddListener(SetMouseSensitivity);
+    }
+
+    private void SetMouseSensitivity(float value)
+    {
+        mouseSensitivity = value;
+        PlayerPrefs.SetFloat(MouseSensitivityKey, value);
+        UpdateSensitivityText(value);
+    }
+
+    private void UpdateSensitivityText(float value)
+    {
+        sensitivityText.text = $"{value:F1}";
+    }
+
+    public float GetMouseSensitivity()
+    {
+        return mouseSensitivity;
+    }
+    #endregion
+
+    #region Bobbing
+    private void InitializeBobbingSetting()
+    {
+        bool isBobbing = PlayerPrefs.GetInt(BobbingKey, 1) == 1;
+
+        bobbingToggle.SetIsOnWithoutNotify(isBobbing);
+        BobbingToggle(isBobbing);
+
+        bobbingToggle.onValueChanged.AddListener(BobbingToggle);
+    }
+
+    public void BobbingToggle(bool isBobbing)
+    {
+        bobbing.enabled = isBobbing;
+
+        PlayerPrefs.SetInt(BobbingKey, isBobbing ? 1 : 0);
+        PlayerPrefs.Save();
+    }
+    #endregion
+
+    #region Hand Sway
+    private void InitializeHandSwaySetting()
+    {
+        bool isHandSwaying = PlayerPrefs.GetInt(HandSwayKey, 1) == 1;
+
+        handSwayToggle.SetIsOnWithoutNotify(isHandSwaying);
+        HandSwayToggle(isHandSwaying);
+
+        handSwayToggle.onValueChanged.AddListener(HandSwayToggle);
+    }
+
+    public void HandSwayToggle(bool isHandSwaying)
+    {
+        handsway.enabled = isHandSwaying;
+
+        PlayerPrefs.SetInt(HandSwayKey, isHandSwaying ? 1 : 0);
+        PlayerPrefs.Save();
+    }
+    #endregion
+
+    #region Video Settings
+
+    private List<Resolution> uniqueResolutions = new List<Resolution>();
+
+    private void InitializeVideoSettings()
+    {
+        // Fullscreen
+        bool isFullscreen = PlayerPrefs.GetInt(FullscreenKey, 1) == 1;
+
+        fullscreenToggle.SetIsOnWithoutNotify(isFullscreen);
+        FullscreenToggle(isFullscreen);
+
+        fullscreenToggle.onValueChanged.AddListener(FullscreenToggle);
+
+        //Resolution
+        allResolutions = Screen.resolutions;
+
+        uniqueResolutions.Clear();
+        resolutionDropdown.ClearOptions();
+
+        List<string> resolutionOptions = new List<string>();
+
+        int currentResolutionIndex = 0;
+        int savedResolutionIndex = -1;
+
+        int savedWidth = PlayerPrefs.GetInt(ResolutionWidthKey, Screen.width);
+        int savedHeight = PlayerPrefs.GetInt(ResolutionHeightKey, Screen.height);
+
+        for (int i = 0; i < allResolutions.Length; i++)
+        {
+            Resolution resolution = allResolutions[i];
+
+            bool alreadyExists = uniqueResolutions.Exists(r => r.width == resolution.width && r.height == resolution.height);
+
+            if (alreadyExists)
+            {
+                continue;
+            }
+
+            uniqueResolutions.Add(resolution);
+
+            resolutionOptions.Add(resolution.width + " x " + resolution.height);
+
+            int index = uniqueResolutions.Count - 1;
+
+            if (resolution.width == Screen.width && resolution.height == Screen.height)
+            {
+                currentResolutionIndex = index;
+            }
+
+            if (resolution.width == savedWidth && resolution.height == savedHeight)
+            {
+                savedResolutionIndex = index;
+            }
+        }
+
+        resolutionDropdown.AddOptions(resolutionOptions);
+
+        int selectedResolutionIndex;
+
+        if (savedResolutionIndex != -1)
+        {
+            selectedResolutionIndex = savedResolutionIndex;
+        }
+        else
+        {
+            selectedResolutionIndex = currentResolutionIndex;
+        }
+
+        resolutionDropdown.SetValueWithoutNotify(selectedResolutionIndex);
+        resolutionDropdown.RefreshShownValue();
+
+        SetResolution(selectedResolutionIndex);
+
+        resolutionDropdown.onValueChanged.AddListener(SetResolution);
+    }
+
+    public void FullscreenToggle(bool isFullscreen)
+    {
+        Screen.fullScreen = isFullscreen;
+
+        PlayerPrefs.SetInt(FullscreenKey, isFullscreen ? 1 : 0);
+        PlayerPrefs.Save();
+    }
+
+    public void SetResolution(int resolutionIndex)
+    {
+        if (resolutionIndex < 0 ||
+            resolutionIndex >= uniqueResolutions.Count)
+        {
+            return;
+        }
+
+        Resolution resolution = uniqueResolutions[resolutionIndex];
+
+        Screen.SetResolution(resolution.width, resolution.height, Screen.fullScreen);
+
+        PlayerPrefs.SetInt(ResolutionWidthKey, resolution.width);
+        PlayerPrefs.SetInt(ResolutionHeightKey, resolution.height);
+
+        PlayerPrefs.Save();
+    }
+
+    #endregion
 
     #region Audio
     private void InitializeAudioSettings()
@@ -168,41 +365,6 @@ public class SettingsManager : MonoBehaviour
     }
     #endregion
 
-    #region Sensitivity
-    private void InitializeMouseSensitivitySettings()
-    {
-        sensitivitySlider.minValue = 1f;
-        sensitivitySlider.maxValue = 10f;
-
-        float sensitivityPref = PlayerPrefs.GetFloat(MouseSensitivityKey, mouseSensitivity);
-
-        sensitivitySlider.value = sensitivityPref;
-
-        //Apply to settings
-        SetMouseSensitivity(sensitivityPref);
-        UpdateSensitivityText(sensitivityPref);
-
-        sensitivitySlider.onValueChanged.AddListener(SetMouseSensitivity);
-    }
-
-    private void SetMouseSensitivity(float value)
-    {
-        mouseSensitivity = value;
-        PlayerPrefs.SetFloat(MouseSensitivityKey, value);
-        UpdateSensitivityText(value);
-    }
-
-    private void UpdateSensitivityText(float value)
-    {
-        sensitivityText.text = $"{value:F1}";
-    }
-
-    public float GetMouseSensitivity()
-    {
-        return mouseSensitivity;
-    }
-    #endregion
-
     #region Settings Menu
     private void OpenSettingsMenu()
     {
@@ -260,112 +422,5 @@ public class SettingsManager : MonoBehaviour
                 title.TweenMenuClose(defaultPrompt);
         }
     }
-    #endregion
-
-
-
-    #region Video Settings
-
-    private List<Resolution> uniqueResolutions = new List<Resolution>();
-
-    private void InitializeVideoSettings()
-    {
-        // Fullscreen
-        bool isFullscreen = PlayerPrefs.GetInt(FullscreenKey, 1) == 1;
-
-        fullscreenToggle.SetIsOnWithoutNotify(isFullscreen);
-        FullscreenToggle(isFullscreen);
-
-        fullscreenToggle.onValueChanged.AddListener(FullscreenToggle);
-
-        //Resolution
-        allResolutions = Screen.resolutions;
-
-        uniqueResolutions.Clear();
-        resolutionDropdown.ClearOptions();
-
-        List<string> resolutionOptions = new List<string>();
-
-        int currentResolutionIndex = 0;
-        int savedResolutionIndex = -1;
-
-        int savedWidth = PlayerPrefs.GetInt(ResolutionWidthKey, Screen.width);
-        int savedHeight = PlayerPrefs.GetInt(ResolutionHeightKey, Screen.height);
-
-        for (int i = 0; i < allResolutions.Length; i++)
-        {
-            Resolution resolution = allResolutions[i];
-
-            bool alreadyExists = uniqueResolutions.Exists(r => r.width == resolution.width && r.height == resolution.height);
-
-            if (alreadyExists)
-            {
-                continue;
-            }
-
-            uniqueResolutions.Add(resolution);
-
-            resolutionOptions.Add( resolution.width + " x " + resolution.height);
-
-            int index = uniqueResolutions.Count - 1;
-
-            if (resolution.width == Screen.width && resolution.height == Screen.height)
-            {
-                currentResolutionIndex = index;
-            }
-
-            if (resolution.width == savedWidth && resolution.height == savedHeight)
-            {
-                savedResolutionIndex = index;
-            }
-        }
-
-        resolutionDropdown.AddOptions(resolutionOptions);
-
-        int selectedResolutionIndex;
-
-        if (savedResolutionIndex != -1)
-        {
-            selectedResolutionIndex = savedResolutionIndex;
-        }
-        else
-        {
-            selectedResolutionIndex = currentResolutionIndex;
-        }
-
-        resolutionDropdown.SetValueWithoutNotify(selectedResolutionIndex);
-        resolutionDropdown.RefreshShownValue();
-
-        SetResolution(selectedResolutionIndex);
-
-        resolutionDropdown.onValueChanged.AddListener(SetResolution);
-    }
-
-    public void FullscreenToggle(bool isFullscreen)
-    {
-        Screen.fullScreen = isFullscreen;
-
-        PlayerPrefs.SetInt(FullscreenKey, isFullscreen ? 1 : 0);
-        PlayerPrefs.Save();
-    }
-
-    public void SetResolution(int resolutionIndex)
-    {
-        if (resolutionIndex < 0 ||
-            resolutionIndex >= uniqueResolutions.Count)
-        {
-            return;
-        }
-
-        Resolution resolution = uniqueResolutions[resolutionIndex];
-
-        Screen.SetResolution( resolution.width, resolution.height, Screen.fullScreen);
-
-        PlayerPrefs.SetInt(ResolutionWidthKey, resolution.width);
-        PlayerPrefs.SetInt(ResolutionHeightKey, resolution.height);
-
-        PlayerPrefs.Save();
-    }
-
     #endregion
 }

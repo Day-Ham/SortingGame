@@ -31,7 +31,7 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private LayerMask interactLayer;
     [SerializeField] private LayerMask pickUpLayer;
     [SerializeField] private LayerMask obstacleLayer;
-    [SerializeField] private float pickupSpeed = 12f;
+    public float pickupSpeed = 12f;
     public GameObject heldObject;
     private Rigidbody heldRigidbody;
     private int activeItemIndex = -1;
@@ -48,7 +48,7 @@ public class PlayerInteraction : MonoBehaviour
     [Header("Backpack")]
     [SerializeField] private int maxHeldItems = 3;
     public int MaxHeldItems => maxHeldItems;
-    [SerializeField] private float switchDelay = 0.25f;
+    public float switchDelay = 0.05f;
     public bool isSwitching;
     public List<GameObject> heldItems = new List<GameObject>();
     public TMP_Text amountHeldText;
