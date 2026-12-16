@@ -214,6 +214,8 @@ public class QAEditor : MonoBehaviour
             .OrderBy(item => item.name)
             .ToList();
 
+        if (playerInteraction.heldItems[0] == null) return;
+
         playerInteraction.heldObject = playerInteraction.heldItems[0];
         playerInteraction.heldObject.SetActive(true);
         openPanel = false;
