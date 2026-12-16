@@ -18,6 +18,7 @@ public class ItemSpawner : MonoBehaviour
     [Header("Settings")]
     [SerializeField] private int maxAttempts = 30;
     [SerializeField] private LayerMask obstacleLayer;
+    [SerializeField] private bool inZeroGravity;
 
     private CurrencyAndShelvedCountManager currencyAndShelvedManager;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -52,6 +53,20 @@ public class ItemSpawner : MonoBehaviour
                     GameObject newItem = Instantiate(entry.item, spawnPoint, Quaternion.Euler(GetRandomRotation()));
                     newItem.transform.SetParent(transform);
                     
+                    if (inZeroGravity)
+                    {
+                        Rigidbody rb = newItem.GetComponent<Rigidbody>();
+                        Item itemScript = newItem.GetComponent<Item>();
+                        if (rb == null || itemScript == null)
+                        {
+                            Destroy(newItem.gameObject);
+                            break;
+                        }
+
+                        itemScript.inZeroGravity = true;
+                        rb.useGravity = false;
+                    }
+
                     maxItems++;
                     break;
                 }

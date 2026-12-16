@@ -29,6 +29,8 @@ public class Item : MonoBehaviour
     public bool isFinishPulsing;
     public bool IsPlaced;
     public bool isInShelf;
+    public bool inZeroGravity;
+
 
     private void Awake()
     {
@@ -43,6 +45,8 @@ public class Item : MonoBehaviour
             stoppedTimer = 0f;
             return;
         }
+
+        if (inZeroGravity) return;
 
         if (rb.linearVelocity.sqrMagnitude <= stopSpeed && rb.angularVelocity.sqrMagnitude < stopSpeed)
         {

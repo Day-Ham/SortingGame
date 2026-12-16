@@ -26,12 +26,7 @@ public class UIToggles : MonoBehaviour
 
     private void Awake()
     {
-        Debug.Log($"UIToggles Awake: {gameObject.name}");
-
         AddNormalSprites();
-
-        Debug.Log($"Normal Sprites Count: {normalSprites.Count}");
-        Debug.Log($"Toggles Count: {toggles.Count}");
     }
 
     private void OnEnable()
@@ -89,8 +84,6 @@ public class UIToggles : MonoBehaviour
         for (int i = 0; i < toggles.Count; i++)
         {
             Image image = toggles[i].targetGraphic as Image;
-
-            Debug.Log($"Toggle {i}: {toggles[i].name}, Image: {image}, Sprite: {(image != null ? image.sprite : null)}");
 
             normalSprites.Add(image != null ? image.sprite : null);
 
