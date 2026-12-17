@@ -14,6 +14,8 @@ GameObject:
   - component: {fileID: 7811868754434481177}
   - component: {fileID: 4367634445835273700}
   - component: {fileID: 7107780718107265598}
+  - component: {fileID: 1993713502701183113}
+  - component: {fileID: -1975788037234217044}
   m_Layer: 7
   m_Name: Winter's Decay
   m_TagString: Untagged
@@ -178,6 +180,82 @@ MonoBehaviour:
   IsPlaced: 0
   isInShelf: 0
   inZeroGravity: 0
+--- !u!114 &1993713502701183113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4657818050949353664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: baff8732cd3074ef88b34f9cc487846d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp-firstpass::ES3Internal.ES3Prefab
+  prefabId: 1584074959653577369
+  localRefs:
+    _Keys:
+    - {fileID: 4800000, guid: e6e9a19c3678ded42a3bc431ebef7dbd, type: 3}
+    - {fileID: 4800000, guid: da07703fcc09f8d4799221050659bd55, type: 3}
+    - {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
+    - {fileID: 4800000, guid: 36e335017ad71d54fbb10842863188ae, type: 3}
+    - {fileID: -6465566751694194690, guid: 4d25c0ccbe23646439f1660378463ea3, type: 3}
+    - {fileID: -6465566751694194690, guid: 19667cb38fbe44746b2d9a5f9f273899, type: 3}
+    - {fileID: 2100000, guid: c0e2ffccd3bd93549bee29bf40bc0e34, type: 2}
+    - {fileID: 2100000, guid: d51b7f730d569e54c9e9ce045e24d8a5, type: 2}
+    - {fileID: -8274133419916619345, guid: 197ba24a2b71fbc47a577c9148269f1a, type: 3}
+    - {fileID: -8307315168347946384, guid: ee7564d2f3ee4db4faa6996bbbec6bfd, type: 3}
+    - {fileID: 6996543432548945656, guid: 197ba24a2b71fbc47a577c9148269f1a, type: 3}
+    - {fileID: 2800000, guid: b13ffee6a58abd343b7da4fac5cafe9a, type: 3}
+    - {fileID: -5754084199372789682, guid: 197ba24a2b71fbc47a577c9148269f1a, type: 3}
+    - {fileID: 2800000, guid: 575071212cce32843974b4015f5aa33a, type: 3}
+    - {fileID: 7717652693554243619, guid: 0ca61f38a877e6a47b27940ed893f966, type: 3}
+    - {fileID: 4657818050949353664, guid: 0ca61f38a877e6a47b27940ed893f966, type: 3}
+    - {fileID: 6131480666220716078, guid: 0ca61f38a877e6a47b27940ed893f966, type: 3}
+    - {fileID: 4738423938982088352, guid: 0ca61f38a877e6a47b27940ed893f966, type: 3}
+    - {fileID: 7634566841842382129, guid: 0ca61f38a877e6a47b27940ed893f966, type: 3}
+    - {fileID: 3840288952200974093, guid: 0ca61f38a877e6a47b27940ed893f966, type: 3}
+    - {fileID: 6340671377403313468, guid: 0ca61f38a877e6a47b27940ed893f966, type: 3}
+    - {fileID: 9017974804816550847, guid: 0ca61f38a877e6a47b27940ed893f966, type: 3}
+    - {fileID: 6799509109720922772, guid: 0ca61f38a877e6a47b27940ed893f966, type: 3}
+    - {fileID: 5370986599499453466, guid: 0ca61f38a877e6a47b27940ed893f966, type: 3}
+    - {fileID: 6940412685227094681, guid: 0ca61f38a877e6a47b27940ed893f966, type: 3}
+    - {fileID: 7811868754434481177, guid: 0ca61f38a877e6a47b27940ed893f966, type: 3}
+    - {fileID: 7809492021245230756, guid: 0ca61f38a877e6a47b27940ed893f966, type: 3}
+    - {fileID: 7107780718107265598, guid: 0ca61f38a877e6a47b27940ed893f966, type: 3}
+    - {fileID: -7511558181221131132, guid: 197ba24a2b71fbc47a577c9148269f1a, type: 3}
+    - {fileID: 919132149155446097, guid: 197ba24a2b71fbc47a577c9148269f1a, type: 3}
+    - {fileID: 6539999648509308789, guid: 0ca61f38a877e6a47b27940ed893f966, type: 3}
+    - {fileID: 7303898796660842451, guid: 0ca61f38a877e6a47b27940ed893f966, type: 3}
+    - {fileID: 8077874761537718774, guid: 0ca61f38a877e6a47b27940ed893f966, type: 3}
+    - {fileID: 5627134889098559995, guid: 0ca61f38a877e6a47b27940ed893f966, type: 3}
+    - {fileID: 11400000, guid: c22f3ab54340da44e97dd2d227f2574f, type: 2}
+    - {fileID: 4367634445835273700, guid: 0ca61f38a877e6a47b27940ed893f966, type: 3}
+    - {fileID: -8679921383154817045, guid: 197ba24a2b71fbc47a577c9148269f1a, type: 3}
+    _Values: cb13549a9d6f986c353e475bf00a7b650985a4ae49083d0be0c314c26f5a2c7fae9a712fd9221d719c80edb7375a2271a7596a431f4dcb2b51607a60835adb26ee3851a966b4741968334bc9f6f44239e7861c15efe9605f31ba7ec663810a415c383701f786f45a317c2314fdfdca455d4cb9f6890ee92899b178ac35aeb5173f8c6ebdbd41425f6e3eb894f28aa23310c7dd50c5fe354c500e9aa9ffa0907c3af3ad759378fc1bf6a59b383882e40ef1bb440374fa233fa8dd915158679f0fce35cde63817c768353db99565927b2ef4a8b9435c8c083fd16e1d710a4e7371fa7396fc4a012a077d52c64d4c475b166263450020e36b5bc3f34859cac78d7cb12a8ed92978790d7eb1c0af53568b1736cb2c926c8b6e22200dc5a8472ec34420bc63de477e1216l
+--- !u!114 &-1975788037234217044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4657818050949353664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cfcc9ceea0bf419cb3bcaf548c2600d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp-firstpass::ES3AutoSave
+  saveLayer: 0
+  saveTag: 0
+  saveName: 0
+  saveHideFlags: 0
+  saveActive: 0
+  saveChildren: 0
+  saveDestroyed: 0
+  componentsToSave:
+  - {fileID: 7809492021245230756}
+  - {fileID: 7303898796660842451}
+  - {fileID: 7107780718107265598}
 --- !u!1001 &5549326060353565681
 PrefabInstance:
   m_ObjectHideFlags: 0

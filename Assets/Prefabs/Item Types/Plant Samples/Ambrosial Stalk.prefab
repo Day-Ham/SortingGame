@@ -14,6 +14,8 @@ GameObject:
   - component: {fileID: 841622928934300043}
   - component: {fileID: 1558864089979183265}
   - component: {fileID: 818344481391265961}
+  - component: {fileID: 1293685482730033483}
+  - component: {fileID: -5464628123881728704}
   m_Layer: 7
   m_Name: Ambrosial Stalk
   m_TagString: Untagged
@@ -176,6 +178,74 @@ MonoBehaviour:
   IsPlaced: 0
   isInShelf: 0
   inZeroGravity: 0
+--- !u!114 &1293685482730033483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5056023765830839250}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: baff8732cd3074ef88b34f9cc487846d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp-firstpass::ES3Internal.ES3Prefab
+  prefabId: 7971110092944437882
+  localRefs:
+    _Keys:
+    - {fileID: 4800000, guid: e6e9a19c3678ded42a3bc431ebef7dbd, type: 3}
+    - {fileID: 4800000, guid: da07703fcc09f8d4799221050659bd55, type: 3}
+    - {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
+    - {fileID: 4800000, guid: 36e335017ad71d54fbb10842863188ae, type: 3}
+    - {fileID: -6465566751694194690, guid: 4d25c0ccbe23646439f1660378463ea3, type: 3}
+    - {fileID: -6465566751694194690, guid: 19667cb38fbe44746b2d9a5f9f273899, type: 3}
+    - {fileID: 2100000, guid: c0e2ffccd3bd93549bee29bf40bc0e34, type: 2}
+    - {fileID: 2100000, guid: d51b7f730d569e54c9e9ce045e24d8a5, type: 2}
+    - {fileID: 919132149155446097, guid: 8b90f11a49ce71f4593efed2fe067b57, type: 3}
+    - {fileID: -380392760432105125, guid: ee7564d2f3ee4db4faa6996bbbec6bfd, type: 3}
+    - {fileID: 2800000, guid: b13ffee6a58abd343b7da4fac5cafe9a, type: 3}
+    - {fileID: -7249447943385048787, guid: 8b90f11a49ce71f4593efed2fe067b57, type: 3}
+    - {fileID: 2800000, guid: 575071212cce32843974b4015f5aa33a, type: 3}
+    - {fileID: 11400000, guid: ca4af46b9eb3ced4c9113bb8738d7f49, type: 2}
+    - {fileID: 7118997385309541538, guid: 8f04490c7e6c66e459601ca5df1f22b2, type: 3}
+    - {fileID: 5056023765830839250, guid: 8f04490c7e6c66e459601ca5df1f22b2, type: 3}
+    - {fileID: -8274133419916619345, guid: 8b90f11a49ce71f4593efed2fe067b57, type: 3}
+    - {fileID: 8550444800564229122, guid: 8f04490c7e6c66e459601ca5df1f22b2, type: 3}
+    - {fileID: 6786864572137472445, guid: 8f04490c7e6c66e459601ca5df1f22b2, type: 3}
+    - {fileID: -5754084199372789682, guid: 8b90f11a49ce71f4593efed2fe067b57, type: 3}
+    - {fileID: -8679921383154817045, guid: 8b90f11a49ce71f4593efed2fe067b57, type: 3}
+    - {fileID: 818344481391265961, guid: 8f04490c7e6c66e459601ca5df1f22b2, type: 3}
+    - {fileID: 7602096838367186456, guid: 8f04490c7e6c66e459601ca5df1f22b2, type: 3}
+    - {fileID: 1423572637141416567, guid: 8f04490c7e6c66e459601ca5df1f22b2, type: 3}
+    - {fileID: 841622928934300043, guid: 8f04490c7e6c66e459601ca5df1f22b2, type: 3}
+    - {fileID: 1558864089979183265, guid: 8f04490c7e6c66e459601ca5df1f22b2, type: 3}
+    - {fileID: 8776176568757187959, guid: 8f04490c7e6c66e459601ca5df1f22b2, type: 3}
+    - {fileID: 7977922515131063777, guid: 8f04490c7e6c66e459601ca5df1f22b2, type: 3}
+    - {fileID: -7511558181221131132, guid: 8b90f11a49ce71f4593efed2fe067b57, type: 3}
+    _Values: b5d15fce7b436e79ec806bc3d24f9a6f3f2deef25f22486ff7cf63835673407d990386120f36d6211353f4747e610429a8f42d6cfe6d32291bced8acdfea2377c012a32a2952810857cd05b216bcee6b34c6d3b45e52832b30a3d322f07dfe28d083cb6ffbd0ad55732515316880132943bc1e594227296d7288a533d95c072bcb2de193f07e7064197e40383d51c34fb7fc66ac9b586a57a7a11f7c891fd02fd4be9ac5607fc73b4bba40c3e6f02f3cb40a822309a5702498393a929eeced38b28ff30313774f36cad507a966d1c168d15c3094a2f33979d141a26545a5255ecd087476e433502bl
+--- !u!114 &-5464628123881728704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5056023765830839250}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cfcc9ceea0bf419cb3bcaf548c2600d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp-firstpass::ES3AutoSave
+  saveLayer: 0
+  saveTag: 0
+  saveName: 0
+  saveHideFlags: 0
+  saveActive: 0
+  saveChildren: 0
+  saveDestroyed: 0
+  componentsToSave:
+  - {fileID: 1423572637141416567}
+  - {fileID: 7977922515131063777}
+  - {fileID: 818344481391265961}
 --- !u!1001 &7929338894263413235
 PrefabInstance:
   m_ObjectHideFlags: 0
