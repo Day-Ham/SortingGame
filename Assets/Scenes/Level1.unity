@@ -11723,6 +11723,10 @@ PrefabInstance:
       value: 70
       objectReference: {fileID: 0}
     - target: {fileID: 5305841322806996349, guid: a2dec38d25e677a498b00ff4ae8fd6d9, type: 3}
+      propertyPath: robotBuddyDescription
+      value: 
+      objectReference: {fileID: 1978799874}
+    - target: {fileID: 5305841322806996349, guid: a2dec38d25e677a498b00ff4ae8fd6d9, type: 3}
       propertyPath: upgradeCapacitySlider
       value: 
       objectReference: {fileID: 1345266750}
@@ -89517,7 +89521,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Summons a little companion that helps tidy up the place
+  m_text: Summons a little companion that places items near the correct shelves
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b0ead7b6cf317b145b3254c06291d435, type: 2}
   m_sharedMaterial: {fileID: -7031233071489123266, guid: b0ead7b6cf317b145b3254c06291d435, type: 2}

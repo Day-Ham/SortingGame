@@ -50,6 +50,7 @@ public class PlayerUpgrade : MonoBehaviour
     [SerializeField] private TMP_Text robotBuddyPriceTxt;
     [SerializeField] private Slider upgradeRobotBuddySlider;
     [SerializeField] private Button robotBuddyBuyBtn;
+    [SerializeField] private TMP_Text robotBuddyDescription;
 
     [Header("Software Update")]
     [SerializeField] private GameObject softwareUpgradeObj;
@@ -356,6 +357,8 @@ public class PlayerUpgrade : MonoBehaviour
 
         FillBuySlider(upgradeSoftwareSlider, 1, 1);
 
+        robotBuddyDescription.text = "Summons a little companion that places items on the shelves";
+
         if (SteamManager.instance != null)
             SteamManager.instance.UpgradePurchased(5, 1, 1);
 
@@ -421,6 +424,7 @@ public class PlayerUpgrade : MonoBehaviour
         if (isSoftwareUpdated)
         {
             FillBuySlider(upgradeSoftwareSlider, 1, 1);
+            robotBuddyDescription.text = "Summons a little companion that places items on the shelves";
         }
 
         UpdateAllUIPrices();
@@ -516,6 +520,7 @@ public class PlayerUpgrade : MonoBehaviour
         boughtRobotBuddy = 0;
         upgradeRobotBuddySlider.value = 0f;
         robotBuddyCurrentPrice = robotBuddyInitialPrice;
+        robotBuddyDescription.text = "Summons a little companion that places items near the correct shelves";
 
         softwareUpgradeObj.SetActive(false);
         isSoftwareUpdated = false;
@@ -651,6 +656,7 @@ public class PlayerUpgrade : MonoBehaviour
             softwareUpgradeObj.SetActive(true);
             robotBuddyswitcher.SwitchToShelver();
             FillBuySlider(upgradeSoftwareSlider, 1, 1);
+            robotBuddyDescription.text = "Summons a little companion that places items on the shelves";
         }
 
         if (SteamManager.instance != null)
