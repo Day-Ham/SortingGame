@@ -594,7 +594,7 @@ public class PlayerInteraction : MonoBehaviour
         }
     }
 
-    void SwitchItem(int direction)
+    public void SwitchItem(int direction)
     {
         if (isSwitching || isPickingUp) return;
 

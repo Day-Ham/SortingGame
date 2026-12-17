@@ -1046,45 +1046,77 @@ public class PlayerSkills : MonoBehaviour
 
         for (int i = 0; i<backpackItems.Count; i++)
         {
-            if (playerInteraction.heldObject != null &&
-            backpackItems.Remove(playerInteraction.heldObject))
-            {
-                backpackItems.Insert(0, playerInteraction.heldObject);
-            }
+            GameObject heldItem = backpackItems[i];
 
-            GameObject heldItem = backpackItems[0];
-
-            if (heldItem == null)
-            {
-                backpackItems.Remove(heldItem);
-                continue;
-            }
-
+            if (heldItem == null) continue;
+            
             Item item = heldItem.GetComponent<Item>();
 
             if (item == null || item.Data == null) continue;
 
             ItemChecker matchingShelf = null;
 
+            bool assignedtoBuddy = false;
             foreach (ItemChecker shelf in shelves)
             {
                 if (shelf == null) continue;
 
-                if (shelf.IsItemValid(item))
+                if (!shelf.IsItemValid(item)) continue;
+
+                if (shelf.isAssignedToBuddy)
                 {
-                    matchingShelf = shelf;
-                    break;
-                }
-                else
-                {
+                    assignedtoBuddy = true;
                     continue;
+                }
+
+                matchingShelf = shelf;
+                break;
+            }
+
+            if (matchingShelf == null)
+            {
+                if (assignedtoBuddy)
+                    promptText.text = "Robot Buddy is using the shelf. Switching to next item";
+                else
+                    promptText.text = "No available shelf. Switching to next item";
+
+                if (i < backpackItems.Count - 1)
+                {
+                    quickPrompt.SetActive(true);
+
+                    playerInteraction.SwitchItem(i + 1);
+                    yield return new WaitUntil(() => !playerInteraction.isSwitching);
+                }
+
+                continue;
+            }
+
+            if (playerInteraction.heldObject != heldItem)
+            {
+                int itemIndex = playerInteraction.heldItems.IndexOf(heldItem);
+
+                if (itemIndex >= 0)
+                {
+                    int currentIndex = playerInteraction.heldItems.IndexOf(playerInteraction.heldObject);
+                    int targetIndex = playerInteraction.heldItems.IndexOf(heldItem);
+
+                    if (targetIndex >= 0 && currentIndex >= 0)
+                    {
+                        int direction = targetIndex - currentIndex;
+
+                        if (direction != 0)
+                        {
+                            playerInteraction.SwitchItem(direction > 0 ? 1 : -1);
+
+                            yield return new WaitUntil(() => !playerInteraction.isSwitching);
+                        }
+                    }
                 }
             }
 
-            if (matchingShelf == null) continue;
-
             yield return new WaitUntil(() => !matchingShelf.isPlacingItem && !playerInteraction.isPickingUp && !playerInteraction.isSwitching);
 
+           
             // Small delay before placing each item.
             if (skill3ItemDelay > 0f)
                 yield return new WaitForSeconds(skill3ItemDelay);
@@ -1105,16 +1137,13 @@ public class PlayerSkills : MonoBehaviour
             matchingShelf.PlaceItem(item);
 
             skill3Used = true;
-
             skillUsed = true;
-
             isShelved = true;
 
             if (SteamManager.instance != null)
                 SteamManager.instance.SkillWasUsed();
 
-            if (skill3Used)
-                skill3CooldownTimer = skill3Cooldown;
+            skill3CooldownTimer = skill3Cooldown;
 
             yield return new WaitUntil(() => !matchingShelf.isPlacingItem && !playerInteraction.isPickingUp && !playerInteraction.isSwitching);
         }

@@ -119,7 +119,7 @@ public class ItemChecker : MonoBehaviour
             return false;
         }
 
-        //is the container has items
+        //does the container have items
         if (heldItems.Count > 0)
         {
             //check if container display name is the same as held item display name
